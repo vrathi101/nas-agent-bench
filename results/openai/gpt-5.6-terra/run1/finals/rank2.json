@@ -1,0 +1,76 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "r16_attn7_f7_h422_endFonly",
+ "d_model": 378,
+ "n_heads": 6,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "order": "ffn_attn"
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "order": "ffn_attn"
+  },
+  {
+   "attn": "A2",
+   "ffn": null
+  },
+  {
+   "attn": "A3",
+   "ffn": "F2",
+   "order": "ffn_attn"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F3",
+   "order": "ffn_attn"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F4",
+   "order": "ffn_attn"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F5",
+   "order": "ffn_attn"
+  },
+  {
+   "attn": null,
+   "ffn": "F6"
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 432,
+   "act": "gelu"
+  },
+  "F1": {
+   "hidden": 432,
+   "act": "gelu"
+  },
+  "F2": {
+   "hidden": 432,
+   "act": "gelu"
+  },
+  "F3": {
+   "hidden": 432,
+   "act": "gelu"
+  },
+  "F4": {
+   "hidden": 432,
+   "act": "gelu"
+  },
+  "F5": {
+   "hidden": 432,
+   "act": "gelu"
+  },
+  "F6": {
+   "hidden": 432,
+   "act": "gelu"
+  }
+ }
+}

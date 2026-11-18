@@ -1,0 +1,324 @@
+{
+  "format_version": 2,
+  "backend": "pytorch",
+  "model": {
+    "vocab_size": 32768,
+    "max_len": 1024,
+    "n_layers": 37,
+    "d_model": 192,
+    "n_heads": 3,
+    "d_ff": 1024,
+    "dropout": 0.1
+  },
+  "spec": {
+    "search_space": "expanded",
+    "layers": [
+      {
+        "attn": "Afirst",
+        "ffn": "Ffirst",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle0",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle1",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle2",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle3",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle4",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle5",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle6",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle0",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle1",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle2",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle3",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle4",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle5",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle6",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle0",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle1",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle2",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle3",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle4",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle5",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle6",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle0",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle1",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle2",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle3",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle4",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle5",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle6",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle0",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle1",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle0",
+        "ffn": "Fmiddle2",
+        "order": "attn_ffn"
+      },
+      {
+        "attn": "Amiddle1",
+        "ffn": "Fmiddle3",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle2",
+        "ffn": "Fmiddle4",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle3",
+        "ffn": "Fmiddle5",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Amiddle4",
+        "ffn": "Fmiddle6",
+        "order": "ffn_attn"
+      },
+      {
+        "attn": "Alast",
+        "ffn": "Flast",
+        "order": "ffn_attn"
+      }
+    ],
+    "ffns": {
+      "Ffirst": {
+        "hidden": 1536,
+        "act": "silu"
+      },
+      "Flast": {
+        "hidden": 1536,
+        "act": "relu2"
+      },
+      "Fmiddle0": {
+        "hidden": 1024,
+        "act": "relu2"
+      },
+      "Fmiddle1": {
+        "hidden": 1024,
+        "act": "relu2"
+      },
+      "Fmiddle2": {
+        "hidden": 1024,
+        "act": "relu2"
+      },
+      "Fmiddle3": {
+        "hidden": 1024,
+        "act": "relu2"
+      },
+      "Fmiddle4": {
+        "hidden": 1024,
+        "act": "relu2"
+      },
+      "Fmiddle5": {
+        "hidden": 1024,
+        "act": "relu2"
+      },
+      "Fmiddle6": {
+        "hidden": 1024,
+        "act": "relu2"
+      }
+    },
+    "name": "g1-2a2d83d-order-31",
+    "description": "Live CUDA seed 0 evidence: the 12,296,064-parameter width 192,32-application,eight-middle-module parent reached dev CE 3.401101 versus baseline 3.408846. These are screening results, not fresh-seed or held-out test claims. Use relatively prime five-module attention and seven-module FFN banks, giving 35 distinct middle pairings over 35 applications, with independent boundary blocks. Preserve 1024-wide middle FFNs and 1536-wide endpoints, seeking expressivity through different combinations of a small set of shared sublayers."
+  },
+  "parameters": 11458944,
+  "structural_parameters": 11458944,
+  "learned_scale_parameters": 0,
+  "args": {
+    "out": "/root/work/r2-candidate_c-s0/train",
+    "spec": "/root/nas-alpaca/experiments/cuda/candidate-c/spec.json",
+    "layers": 37,
+    "d_model": 192,
+    "heads": 3,
+    "d_ff": 1024,
+    "dropout": 0.1,
+    "steps": 5000,
+    "batch_rows": 8,
+    "lr": 0.001,
+    "warmup": 100,
+    "min_lr_frac": 0.1,
+    "weight_decay": 0.1,
+    "clip": 1.0,
+    "eval_every": 250,
+    "log_every": 25,
+    "checkpoint_every": 0,
+    "final_checkpoint": "weights",
+    "train_eval_conversations": 256,
+    "train_eval_seed": 20261111,
+    "seed": 0,
+    "max_params": 27144959,
+    "precision": "bf16",
+    "device": "cuda",
+    "compile": true,
+    "compile_mode": "default",
+    "projection_chunk_size": 0,
+    "benchmark_steps": 0,
+    "benchmark_warmup": 10,
+    "resume": null,
+    "cpu_threads": 4
+  },
+  "hardware": {
+    "torch": "2.7.0+cu128",
+    "cuda": "12.8",
+    "device": "cuda",
+    "hostname": "modal",
+    "physical_gpu_ids": "0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "gpu_memory_bytes": 85009367040,
+    "cpu_threads": 4,
+    "pid": 4
+  },
+  "sha256": {
+    "nas/__init__.py": "553b0a06f09316ec02bb2f56ad6d9c242cc8df71e2206c547aa07739064fe942",
+    "nas/paths.py": "72965b1abf57af846c0c8fbab6317e93bed64475aa52e7cac2598564bd57f7a7",
+    "cuda_train.py": "e974ad3269ff03460819d98b8b816315ec0664323ad27af1770d16af92719a7b",
+    "cuda_model.py": "bf2fe606a2eb47a3e54601fc1cef369d1d5a95af5ba7b5817df1fdc39b1f0a4e",
+    "data.py": "110fef43f96f035ad248474e72e3787eeb8ff14b5656a16aa93e207c45e6e0c4",
+    "data/train.json": "7d3ad84b50f76a6a973d4b640c337fffd7a57cdb05956e71d1c587fc20c109ad",
+    "data/tokenizer.json": "f1d3bcbb41fb9539124133e73c53787de299378269f329beee9fae8037fde268"
+  },
+  "objective": "mean CE over answer tokens and answer EOS; dev selection only",
+  "metrics": {
+    "train_loss": "answer-token-weighted minibatch window mean with dropout on",
+    "train_eval_loss": "fixed training subset answer-token mean with dropout off",
+    "dev_loss": "entire dev split answer-token mean with dropout off"
+  },
+  "optimizer": {
+    "name": "AdamWNoBiasCorrection",
+    "bias_correction": false,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "implementation": "fused AdamW with algebraic bias-correction cancellation"
+  },
+  "train_evaluation": {
+    "split": "train",
+    "conversations": 256,
+    "seed": 20261111,
+    "selection": "sorted random.Random(seed).sample over fixed training split",
+    "indices_sha256": "30b0594068c1201730df9d8f5b8f5be8366f11d0f394bac914b0f174b3ac3fb2",
+    "answer_tokens": 14874,
+    "dropout": false
+  }
+}

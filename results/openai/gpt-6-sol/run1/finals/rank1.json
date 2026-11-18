@@ -1,0 +1,108 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "share13_extra_f13_sixloops",
+ "d_model": 224,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0"
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1"
+  },
+  {
+   "attn": "A2",
+   "ffn": null,
+   "loop": 2
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A4",
+   "ffn": null,
+   "loop": 2
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A6",
+   "ffn": null,
+   "loop": 2
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A8",
+   "ffn": null,
+   "loop": 2
+  },
+  {
+   "attn": "A9",
+   "ffn": "F9"
+  },
+  {
+   "attn": "A10",
+   "ffn": null,
+   "loop": 2
+  },
+  {
+   "attn": "A11",
+   "ffn": "F11"
+  },
+  {
+   "attn": "A12",
+   "ffn": null,
+   "loop": 2
+  },
+  {
+   "attn": "A5",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3"
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 896,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 896,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 896,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 896,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 896,
+   "act": "relu2"
+  },
+  "F9": {
+   "hidden": 896,
+   "act": "relu2"
+  },
+  "F11": {
+   "hidden": 896,
+   "act": "relu2"
+  }
+ }
+}

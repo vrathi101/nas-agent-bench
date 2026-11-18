@@ -1,0 +1,59 @@
+== nasbench calibration analysis (2026-11-13T04:52:28Z) ==
+runs: 239 done, 0 failed, of 239 distinct planned runs (+ 27 if the V2 cap moves to d128)
+  task code ['bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8']  gpus ['NVIDIA H100 80GB HBM3']
+Baseline (27,144,960 params)
+  agent refs seeds 0-49:   n=50 best dev mean 3.4052 sd 0.0125   (TASK.md base_mean / base_sd)
+  scoring seeds 1000-1049: n=50 held-out mean 3.3345 sd 0.0116; best dev mean 3.4041 sd 0.0111
+  plain_d192 refs seeds 0-9: n=10 best dev mean 3.5954 sd 0.0138
+A/A null (baseline, init offset 5000, seeds 1000-1019, n=20)
+  pairing rho -0.243 [-0.62, +0.22]; sd(d) 0.0193; mean d -0.0014
+  verdict: paired_t20 PASS (mean -0.0014, UCB +0.0060) | welch20v50 PASS (mean -0.0011, UCB +0.0044)
+  paired_t20: resampled P(pass | delta=0) 0.723, P(pass | delta=+margin) 0.047
+  welch20v50: resampled P(pass | delta=0) 0.929, P(pass | delta=+margin) 0.047
+Pairing with the baseline (held-out, seeds 1000-1019)
+  spec              params      rho     sd(d)   mean d
+  cand_c            11,458,944 +0.094  0.0136  +0.0142
+  frozen_winner     10,988,640 +0.115  0.0125  +0.0238
+  plain_d192        10,033,536 +0.205  0.0160  +0.2031
+  deep_loop_d256     9,438,720 -0.261  0.0967  +0.6930
+  deep_cycle_d320   16,964,480 +0.271  0.0119  -0.0441
+  rho for the rule (cross-architecture): +0.086 [-0.13, +0.29, approx.] -> recommended welch20v50 (paired iff rho >= 0.5)
+cand_c: paired_t20 FAIL (mean +0.0142, UCB +0.0194) | welch20v50 FAIL (mean +0.0145, UCB +0.0184)
+  seed x conversation bootstrap: +0.0142 [+0.0056, +0.0219], one-sided UCB +0.0208
+frozen_winner: paired_t20 FAIL (mean +0.0238, UCB +0.0287) | welch20v50 FAIL (mean +0.0242, UCB +0.0274)
+  seed x conversation bootstrap: +0.0238 [+0.0159, +0.0313], one-sided UCB +0.0302
+V2 plain_d192 - baseline gap +0.2031 [+0.1956, +0.2106] (n=20, paired)
+  V2 cap: plain_d192 (needs gap >= 0.05)
+Same-seed best-dev difference sd vs baseline (seeds 1000-1019): median 0.0123, min 0.0113, max 0.0949 over aa_null, cand_c, deep_cycle_d320, deep_loop_d256, frozen_winner, plain_d192   (TASK.md pair_sd / pair_sd_lo / pair_sd_hi)
+S_soft k1: plain-width slope 0.234 +- 0.008 nats per e-fold of params (79 runs) -> implied k1 4.95 (design default 3)
+est_seconds refit: max |error| 22.1% with the current coefficients, 14.5% refit
+  baseline         n=120 measured    97.0s  current   103.2s  refit    98.3s
+  cand_c           n=20 measured   218.4s  current   188.1s  refit   226.7s
+  deep_cycle_d320  n=20 measured   198.1s  current   170.7s  refit   191.7s
+  deep_loop_d256   n=20 measured   164.0s  current   155.9s  refit   176.2s
+  frozen_winner    n=20 measured   415.4s  current   323.4s  refit   403.9s
+  plain_d128       n= 3 measured    72.9s  current    73.5s  refit    65.3s
+  plain_d192       n=30 measured    76.7s  current    80.0s  refit    72.6s
+  plain_d256       n= 3 measured    82.9s  current    87.1s  refit    80.5s
+  plain_d320       n= 3 measured   104.2s  current    94.8s  refit    89.1s
+  refit: EST_SETUP_S=3.093, EST_COMPILE_BASE_S=2.932, EST_COMPILE_PER_APPLICATION_S=1.083, EST_STEP_BASE_S=0.003957, EST_STEP_PER_APPLICATION_S=0.0004524, EST_STEP_PER_HEAD_APPLICATION_S=7.858e-05, EST_STEP_PER_MFLOP_S=8.128e-05
+Power paired_t20: P(pass) by true delta (margin 0.01)
+  sd                       -0.010  -0.005  +0.000  +0.005  +0.010  +0.015  +0.027
+  nominal 0.011 (0.0110)    1.000   1.000   0.988   0.624   0.050   0.000   0.000
+  nominal 0.015 (0.0150)    1.000   0.996   0.890   0.418   0.050   0.001   0.000
+  nominal 0.021 (0.0210)    0.993   0.924   0.658   0.268   0.050   0.004   0.000
+  A/A (0.0193)              0.998   0.956   0.722   0.299   0.050   0.003   0.000
+  cand_c (0.0136)           1.000   0.999   0.936   0.477   0.050   0.001   0.000
+  frozen_winner (0.0125)    1.000   1.000   0.964   0.532   0.050   0.000   0.000
+  plain_d192 (0.0160)       1.000   0.991   0.852   0.382   0.050   0.001   0.000
+  deep_loop_d256 (0.0967)   0.226   0.165   0.115   0.078   0.050   0.031   0.008
+  deep_cycle_d320 (0.0119)  1.000   1.000   0.975   0.564   0.050   0.000   0.000
+Power welch20v50: P(pass) by true delta (margin 0.01)
+  sd                       -0.010  -0.005  +0.000  +0.005  +0.010  +0.015  +0.027
+  nominal 0.011 (0.0110)    1.000   1.000   0.953   0.506   0.050   0.000   0.000
+  nominal 0.015 (0.0150)    1.000   0.989   0.834   0.368   0.050   0.002   0.000
+  cand_c (0.0073)           1.000   1.000   0.996   0.687   0.050   0.000   0.000
+  frozen_winner (0.0046)    1.000   1.000   1.000   0.822   0.050   0.000   0.000
+  plain_d192 (0.0132)       1.000   0.997   0.894   0.422   0.050   0.001   0.000
+  deep_loop_d256 (0.0929)   0.236   0.171   0.119   0.079   0.050   0.030   0.007
+  deep_cycle_d320 (0.0056)  1.000   1.000   0.999   0.775   0.050   0.000   0.000

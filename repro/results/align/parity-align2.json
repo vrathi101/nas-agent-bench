@@ -1,0 +1,1452 @@
+{
+ "tag": "align2",
+ "app_id": "ap-2vTI70wgXbvBR6UTqpHQfK",
+ "old_commit": "8a3b3c3",
+ "local_task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+ "steps": 500,
+ "seed": 1000,
+ "reports": [
+  {
+   "mode": "comp_det",
+   "arch": "baseline",
+   "seed": 1000,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "upstream": {
+    "curve": [
+     [
+      0,
+      10.477290875719437,
+      10.473863001294204
+     ],
+     [
+      250,
+      5.370633148517137,
+      5.257845327837165
+     ],
+     [
+      500,
+      4.8213217110816045,
+      4.6479200019749225
+     ]
+    ],
+    "windows": [
+     [
+      25,
+      9.447744369506836
+     ],
+     [
+      50,
+      7.441074371337891
+     ],
+     [
+      75,
+      6.67348051071167
+     ],
+     [
+      100,
+      6.3114776611328125
+     ],
+     [
+      125,
+      6.0695319175720215
+     ],
+     [
+      150,
+      5.8695783615112305
+     ],
+     [
+      175,
+      5.7160162925720215
+     ],
+     [
+      200,
+      5.598196983337402
+     ],
+     [
+      225,
+      5.509081840515137
+     ],
+     [
+      250,
+      5.463599681854248
+     ],
+     [
+      275,
+      5.361645221710205
+     ],
+     [
+      300,
+      5.299149513244629
+     ],
+     [
+      325,
+      5.238000392913818
+     ],
+     [
+      350,
+      5.167123317718506
+     ],
+     [
+      375,
+      5.099641799926758
+     ],
+     [
+      400,
+      5.072825908660889
+     ],
+     [
+      425,
+      5.004221439361572
+     ],
+     [
+      450,
+      4.937248229980469
+     ],
+     [
+      475,
+      4.908258438110352
+     ],
+     [
+      500,
+      4.8194427490234375
+     ]
+    ],
+    "heldout_best": 4.776558406171772,
+    "wall_s": 65.5
+   },
+   "old": {
+    "status": "done",
+    "best_dev_ce": 4.8213217110816045,
+    "best_step": 500,
+    "heldout_ce": 4.776558406171772,
+    "heldout_ce_final_step": 4.776558406171772,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 56.4
+   },
+   "new": {
+    "status": "done",
+    "best_dev_ce": 4.8213217110816045,
+    "best_step": 500,
+    "heldout_ce": 4.776558406171772,
+    "heldout_ce_final_step": 4.776558406171772,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 42.5,
+    "timings": {
+     "setup_s": 3.276,
+     "compile_s": 5.336,
+     "train_s": 12.673,
+     "eval_s": 17.407,
+     "stats_s": 0.548,
+     "total_s": 39.273
+    },
+    "memory": {
+     "peak_allocated_bytes": 3972293120,
+     "peak_reserved_bytes": 19522387968,
+     "device_total_bytes": 85009367040
+    },
+    "stats_error": null,
+    "checkpoints": {
+     "best": {
+      "file": "best.pt",
+      "step": 500,
+      "bytes": 108595833,
+      "sha256": "38a677d2d78bffe9bac4afce503ca872828b2ad643ab4eeb79c550471a19d681",
+      "sha256_check": true
+     },
+     "final": {
+      "file": "final.pt",
+      "step": 500,
+      "bytes": 108595907,
+      "sha256": "6fefbc1c9b0a653ac13e308f51638b84acea57d2e4d06c55faea68d8cc681280",
+      "sha256_check": true
+     }
+    }
+   },
+   "old_task_code_hash": "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+   "new_task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+   "checks": {
+    "curve_up_old_new": true,
+    "windows_up_new": true,
+    "windows_compared": 20,
+    "step_losses_old_new": true,
+    "steps_compared": 500,
+    "best_weights_up_old": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "best_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "final_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "heldout_old_new": true,
+    "heldout_up_scorer_minus_new": 0.0,
+    "answer_tokens_old_new": true,
+    "checkpoint_best_equals_weights": true,
+    "checkpoint_final_equals_weights": true,
+    "checkpoint_sha256": true,
+    "step_stats_rows": 50,
+    "step_stats_tokens": true,
+    "step_stats_train_loss_matches_steps": true
+   },
+   "step0": {
+    "up": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ],
+    "old": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ],
+    "new": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ]
+   },
+   "calibration": {
+    "step0_equal_up_old_new": true,
+    "step0": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ]
+   }
+  },
+  {
+   "mode": "eager_det",
+   "arch": "baseline",
+   "seed": 1000,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "upstream": {
+    "curve": [
+     [
+      0,
+      10.477290875719437,
+      10.473863001294204
+     ],
+     [
+      250,
+      5.370552039181142,
+      5.25532244289532
+     ],
+     [
+      500,
+      4.816283629478062,
+      4.649915934474586
+     ]
+    ],
+    "windows": [
+     [
+      25,
+      9.447802543640137
+     ],
+     [
+      50,
+      7.438594341278076
+     ],
+     [
+      75,
+      6.666719913482666
+     ],
+     [
+      100,
+      6.313224792480469
+     ],
+     [
+      125,
+      6.069061279296875
+     ],
+     [
+      150,
+      5.863716125488281
+     ],
+     [
+      175,
+      5.71492862701416
+     ],
+     [
+      200,
+      5.602291584014893
+     ],
+     [
+      225,
+      5.505540370941162
+     ],
+     [
+      250,
+      5.457042694091797
+     ],
+     [
+      275,
+      5.360090255737305
+     ],
+     [
+      300,
+      5.290163516998291
+     ],
+     [
+      325,
+      5.236916542053223
+     ],
+     [
+      350,
+      5.160267353057861
+     ],
+     [
+      375,
+      5.0971150398254395
+     ],
+     [
+      400,
+      5.070339679718018
+     ],
+     [
+      425,
+      5.004518985748291
+     ],
+     [
+      450,
+      4.937210559844971
+     ],
+     [
+      475,
+      4.90807580947876
+     ],
+     [
+      500,
+      4.823526859283447
+     ]
+    ],
+    "heldout_best": 4.770582852252561,
+    "wall_s": 53.0
+   },
+   "old": {
+    "status": "done",
+    "best_dev_ce": 4.816283629478062,
+    "best_step": 500,
+    "heldout_ce": 4.770582852252561,
+    "heldout_ce_final_step": 4.770582852252561,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 48.2
+   },
+   "new": {
+    "status": "done",
+    "best_dev_ce": 4.816283629478062,
+    "best_step": 500,
+    "heldout_ce": 4.770582852252561,
+    "heldout_ce_final_step": 4.770582852252561,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 38.6,
+    "timings": {
+     "setup_s": 2.063,
+     "compile_s": 0.548,
+     "train_s": 14.545,
+     "eval_s": 18.138,
+     "stats_s": 0.596,
+     "total_s": 35.963
+    },
+    "memory": {
+     "peak_allocated_bytes": 4096909824,
+     "peak_reserved_bytes": 19520290816,
+     "device_total_bytes": 85009367040
+    },
+    "stats_error": null,
+    "checkpoints": {
+     "best": {
+      "file": "best.pt",
+      "step": 500,
+      "bytes": 108595833,
+      "sha256": "a1d071eb5639b5c35f43addc8a112895e9383099f3f13d637bf031ce01902eeb",
+      "sha256_check": true
+     },
+     "final": {
+      "file": "final.pt",
+      "step": 500,
+      "bytes": 108595907,
+      "sha256": "ee552133f505e330b079090cde61e88cffd99b61cb9b6e30c97daa01a70281d3",
+      "sha256_check": true
+     }
+    }
+   },
+   "old_task_code_hash": "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+   "new_task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+   "checks": {
+    "curve_up_old_new": true,
+    "windows_up_new": true,
+    "windows_compared": 20,
+    "step_losses_old_new": true,
+    "steps_compared": 500,
+    "best_weights_up_old": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "best_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "final_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "heldout_old_new": true,
+    "heldout_up_scorer_minus_new": 0.0,
+    "answer_tokens_old_new": true,
+    "checkpoint_best_equals_weights": true,
+    "checkpoint_final_equals_weights": true,
+    "checkpoint_sha256": true,
+    "step_stats_rows": 50,
+    "step_stats_tokens": true,
+    "step_stats_train_loss_matches_steps": true
+   },
+   "step0": {
+    "up": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ],
+    "old": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ],
+    "new": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ]
+   },
+   "calibration": {
+    "step0_equal_up_old_new": true,
+    "step0": [
+     0,
+     10.477290875719437,
+     10.473863001294204
+    ]
+   }
+  },
+  {
+   "mode": "prod",
+   "arch": "baseline",
+   "seed": 1000,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "new": {
+    "status": "done",
+    "error": null,
+    "best_dev_ce": 3.3939378618177267,
+    "best_step": 4750,
+    "final_dev_ce": 3.400377419973476,
+    "heldout_ce": 3.324793018127644,
+    "heldout_ce_final_step": 3.329715258280512,
+    "answer_tokens_seen": 27987864,
+    "steps_done": 5000,
+    "timings": {
+     "setup_s": 10.199,
+     "compile_s": 11.817,
+     "train_s": 69.959,
+     "eval_s": 17.829,
+     "stats_s": 0.061,
+     "total_s": 110.175
+    },
+    "memory": {
+     "peak_allocated_bytes": 4033385472,
+     "peak_reserved_bytes": 26883391488,
+     "device_total_bytes": 85009367040
+    },
+    "env": {
+     "torch": "2.7.0+cu128",
+     "cuda": "12.8",
+     "gpu": "NVIDIA H100 80GB HBM3",
+     "driver": "610.57.04",
+     "task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c"
+    },
+    "params_by_module": {
+     "tok": 12582912,
+     "pos": 393216,
+     "attns.A0": 590592,
+     "attns.A1": 590592,
+     "attns.A2": 590592,
+     "attns.A3": 590592,
+     "attns.A4": 590592,
+     "attns.A5": 590592,
+     "attns.A6": 590592,
+     "attns.A7": 590592,
+     "ffns.F0": 1180416,
+     "ffns.F1": 1180416,
+     "ffns.F2": 1180416,
+     "ffns.F3": 1180416,
+     "ffns.F4": 1180416,
+     "ffns.F5": 1180416,
+     "ffns.F6": 1180416,
+     "ffns.F7": 1180416,
+     "ln_f": 768
+    },
+    "stats_error": null,
+    "wall_s": 113.7,
+    "curve": [
+     {
+      "step": 0,
+      "dev_ce": 10.477290875719437,
+      "train_diag_ce": 10.473863001294204,
+      "train_loss": null,
+      "elapsed_s": 10.599
+     },
+     {
+      "step": 250,
+      "dev_ce": 5.370194978649843,
+      "train_diag_ce": 5.2585561161674725,
+      "train_loss": 6.405951976776123,
+      "elapsed_s": 25.903
+     },
+     {
+      "step": 500,
+      "dev_ce": 4.820911610360434,
+      "train_diag_ce": 4.648080070508941,
+      "train_loss": 5.09140682220459,
+      "elapsed_s": 29.636
+     },
+     {
+      "step": 750,
+      "dev_ce": 4.480312812180371,
+      "train_diag_ce": 4.301532219602998,
+      "train_loss": 4.591810703277588,
+      "elapsed_s": 33.098
+     },
+     {
+      "step": 1000,
+      "dev_ce": 4.231172120816648,
+      "train_diag_ce": 3.979347088459728,
+      "train_loss": 4.347114562988281,
+      "elapsed_s": 36.809
+     },
+     {
+      "step": 1250,
+      "dev_ce": 4.067383201878988,
+      "train_diag_ce": 3.76425187722704,
+      "train_loss": 4.028754234313965,
+      "elapsed_s": 40.267
+     },
+     {
+      "step": 1500,
+      "dev_ce": 3.92001635865773,
+      "train_diag_ce": 3.5585401093140714,
+      "train_loss": 3.9059407711029053,
+      "elapsed_s": 43.968
+     },
+     {
+      "step": 1750,
+      "dev_ce": 3.8164662736173596,
+      "train_diag_ce": 3.381512386336896,
+      "train_loss": 3.6381115913391113,
+      "elapsed_s": 47.422
+     },
+     {
+      "step": 2000,
+      "dev_ce": 3.7113096447346754,
+      "train_diag_ce": 3.2127274049936125,
+      "train_loss": 3.5896623134613037,
+      "elapsed_s": 51.156
+     },
+     {
+      "step": 2250,
+      "dev_ce": 3.6386802974367893,
+      "train_diag_ce": 3.0893974883815716,
+      "train_loss": 3.3596041202545166,
+      "elapsed_s": 54.609
+     },
+     {
+      "step": 2500,
+      "dev_ce": 3.5785235886467652,
+      "train_diag_ce": 2.9272333565491797,
+      "train_loss": 3.3236382007598877,
+      "elapsed_s": 58.342
+     },
+     {
+      "step": 2750,
+      "dev_ce": 3.5290697062199876,
+      "train_diag_ce": 2.821354586862982,
+      "train_loss": 3.1303186416625977,
+      "elapsed_s": 61.804
+     },
+     {
+      "step": 3000,
+      "dev_ce": 3.4989207684187775,
+      "train_diag_ce": 2.754241093939088,
+      "train_loss": 3.1064515113830566,
+      "elapsed_s": 65.526
+     },
+     {
+      "step": 3250,
+      "dev_ce": 3.452612602647073,
+      "train_diag_ce": 2.6648307370453472,
+      "train_loss": 2.932147979736328,
+      "elapsed_s": 68.985
+     },
+     {
+      "step": 3500,
+      "dev_ce": 3.434781736825311,
+      "train_diag_ce": 2.5557853941861635,
+      "train_loss": 2.8963894844055176,
+      "elapsed_s": 72.714
+     },
+     {
+      "step": 3750,
+      "dev_ce": 3.4154661012071155,
+      "train_diag_ce": 2.514637735625084,
+      "train_loss": 2.7672393321990967,
+      "elapsed_s": 76.171
+     },
+     {
+      "step": 4000,
+      "dev_ce": 3.4115703559750106,
+      "train_diag_ce": 2.4244866514135404,
+      "train_loss": 2.7309792041778564,
+      "elapsed_s": 79.889
+     },
+     {
+      "step": 4250,
+      "dev_ce": 3.3981622344503024,
+      "train_diag_ce": 2.3483424174524337,
+      "train_loss": 2.627058982849121,
+      "elapsed_s": 83.347
+     },
+     {
+      "step": 4500,
+      "dev_ce": 3.3965932572154975,
+      "train_diag_ce": 2.3210323488133655,
+      "train_loss": 2.604487180709839,
+      "elapsed_s": 87.078
+     },
+     {
+      "step": 4750,
+      "dev_ce": 3.3939378618177267,
+      "train_diag_ce": 2.2830263142690264,
+      "train_loss": 2.537463903427124,
+      "elapsed_s": 90.541
+     },
+     {
+      "step": 5000,
+      "dev_ce": 3.400377419973476,
+      "train_diag_ce": 2.2570755150556336,
+      "train_loss": 2.5227878093719482,
+      "elapsed_s": 94.237
+     }
+    ],
+    "step_stats_head": [
+     {
+      "step": 10,
+      "train_loss": 9.976673126220703,
+      "grad_norm": 4.340717768669128,
+      "grad_norm_max": 8.11424732208252,
+      "clipped": 10,
+      "lr": 0.0001,
+      "step_time_s": 0.015576,
+      "tokens_per_s": 525935.2,
+      "answer_tokens": 56161,
+      "elapsed_s": 22.557
+     },
+     {
+      "step": 20,
+      "train_loss": 9.290726661682129,
+      "grad_norm": 2.038230311870575,
+      "grad_norm_max": 2.757497549057007,
+      "clipped": 10,
+      "lr": 0.0002,
+      "step_time_s": 0.013661,
+      "tokens_per_s": 599665.8,
+      "answer_tokens": 55160,
+      "elapsed_s": 22.695
+     },
+     {
+      "step": 30,
+      "train_loss": 8.443489074707031,
+      "grad_norm": 1.8162882208824158,
+      "grad_norm_max": 1.9700686931610107,
+      "clipped": 10,
+      "lr": 0.0003,
+      "step_time_s": 0.014134,
+      "tokens_per_s": 579607.9,
+      "answer_tokens": 55667,
+      "elapsed_s": 22.837
+     }
+    ],
+    "step_stats_tail": [
+     {
+      "step": 4990,
+      "train_loss": 2.392066240310669,
+      "grad_norm": 0.9613111913204193,
+      "grad_norm_max": 1.0079152584075928,
+      "clipped": 1,
+      "lr": 0.00010001119112311927,
+      "step_time_s": 0.013378,
+      "tokens_per_s": 612333.9,
+      "answer_tokens": 56155,
+      "elapsed_s": 94.026
+     },
+     {
+      "step": 5000,
+      "train_loss": 2.486455202102661,
+      "grad_norm": 0.9880652844905853,
+      "grad_norm_max": 1.0362962484359741,
+      "clipped": 3,
+      "lr": 0.00010000009248900103,
+      "step_time_s": 0.013377,
+      "tokens_per_s": 612399.3,
+      "answer_tokens": 55850,
+      "elapsed_s": 94.161
+     }
+    ],
+    "step_stats_rows": 500,
+    "dev_per_conv_mean": 3.393937751707617,
+    "dev_per_conv_n": 1000
+   },
+   "calibration": {
+    "job_task_code_hash": "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+    "step0_equal": true,
+    "answer_tokens_equal": true,
+    "best_dev": [
+     3.397517744508334,
+     3.3939378618177267
+    ],
+    "best_dev_diff_in_rerun_sd": -1.3768779579259594,
+    "heldout": [
+     3.323377184404847,
+     3.324793018127644
+    ],
+    "heldout_diff": 0.0014158337227967444
+   }
+  },
+  {
+   "mode": "comp_det",
+   "arch": "candidate_c",
+   "seed": 1000,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "upstream": {
+    "curve": [
+     [
+      0,
+      10.433883092446562,
+      10.435984141791044
+     ],
+     [
+      250,
+      5.651000460212104,
+      5.584763313920263
+     ],
+     [
+      500,
+      5.0130729508642995,
+      4.896255236696584
+     ]
+    ],
+    "windows": [
+     [
+      25,
+      9.965311050415039
+     ],
+     [
+      50,
+      8.615043640136719
+     ],
+     [
+      75,
+      7.245589256286621
+     ],
+     [
+      100,
+      6.690237045288086
+     ],
+     [
+      125,
+      6.397372722625732
+     ],
+     [
+      150,
+      6.186774730682373
+     ],
+     [
+      175,
+      6.011501789093018
+     ],
+     [
+      200,
+      5.8873467445373535
+     ],
+     [
+      225,
+      5.786501884460449
+     ],
+     [
+      250,
+      5.721071243286133
+     ],
+     [
+      275,
+      5.625650405883789
+     ],
+     [
+      300,
+      5.546690940856934
+     ],
+     [
+      325,
+      5.479063510894775
+     ],
+     [
+      350,
+      5.400489330291748
+     ],
+     [
+      375,
+      5.334611892700195
+     ],
+     [
+      400,
+      5.289238452911377
+     ],
+     [
+      425,
+      5.216943264007568
+     ],
+     [
+      450,
+      5.149791717529297
+     ],
+     [
+      475,
+      5.107526779174805
+     ],
+     [
+      500,
+      5.027867794036865
+     ]
+    ],
+    "heldout_best": 4.967556376063648,
+    "wall_s": 171.5
+   },
+   "old": {
+    "status": "done",
+    "best_dev_ce": 5.0130729508642995,
+    "best_step": 500,
+    "heldout_ce": 4.967556376063648,
+    "heldout_ce_final_step": 4.967556376063648,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 156.9
+   },
+   "new": {
+    "status": "done",
+    "best_dev_ce": 5.0130729508642995,
+    "best_step": 500,
+    "heldout_ce": 4.967556376063648,
+    "heldout_ce_final_step": 4.967556376063648,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 115.6,
+    "timings": {
+     "setup_s": 3.337,
+     "compile_s": 4.21,
+     "train_s": 38.778,
+     "eval_s": 65.193,
+     "stats_s": 0.455,
+     "total_s": 112.002
+    },
+    "memory": {
+     "peak_allocated_bytes": 5280178176,
+     "peak_reserved_bytes": 19602079744,
+     "device_total_bytes": 85009367040
+    },
+    "stats_error": null,
+    "checkpoints": {
+     "best": {
+      "file": "best.pt",
+      "step": 500,
+      "bytes": 45851961,
+      "sha256": "bab3b178635efae60673e9ef5be31ec057a97563609b01addb195f37e78763a7",
+      "sha256_check": true
+     },
+     "final": {
+      "file": "final.pt",
+      "step": 500,
+      "bytes": 45852035,
+      "sha256": "d739ba6f60d5c99795becc08eea8010ff213357697e78a2701537b3baf54834e",
+      "sha256_check": true
+     }
+    }
+   },
+   "old_task_code_hash": "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+   "new_task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+   "checks": {
+    "curve_up_old_new": true,
+    "windows_up_new": true,
+    "windows_compared": 20,
+    "step_losses_old_new": true,
+    "steps_compared": 500,
+    "best_weights_up_old": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "best_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "final_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "heldout_old_new": true,
+    "heldout_up_scorer_minus_new": 0.0,
+    "answer_tokens_old_new": true,
+    "checkpoint_best_equals_weights": true,
+    "checkpoint_final_equals_weights": true,
+    "checkpoint_sha256": true,
+    "step_stats_rows": 50,
+    "step_stats_tokens": true,
+    "step_stats_train_loss_matches_steps": true
+   },
+   "step0": {
+    "up": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ],
+    "old": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ],
+    "new": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ]
+   },
+   "calibration": {
+    "step0_equal_up_old_new": true,
+    "step0": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ]
+   }
+  },
+  {
+   "mode": "eager_det",
+   "arch": "candidate_c",
+   "seed": 1000,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "upstream": {
+    "curve": [
+     [
+      0,
+      10.433883092446562,
+      10.435984141791044
+     ],
+     [
+      250,
+      5.650180309558326,
+      5.583187052490923
+     ],
+     [
+      500,
+      5.01728653092712,
+      4.890483052432096
+     ]
+    ],
+    "windows": [
+     [
+      25,
+      9.965363502502441
+     ],
+     [
+      50,
+      8.614991188049316
+     ],
+     [
+      75,
+      7.244039058685303
+     ],
+     [
+      100,
+      6.690847873687744
+     ],
+     [
+      125,
+      6.4001336097717285
+     ],
+     [
+      150,
+      6.187804222106934
+     ],
+     [
+      175,
+      6.008602142333984
+     ],
+     [
+      200,
+      5.881520748138428
+     ],
+     [
+      225,
+      5.782517910003662
+     ],
+     [
+      250,
+      5.720070838928223
+     ],
+     [
+      275,
+      5.622807025909424
+     ],
+     [
+      300,
+      5.549505233764648
+     ],
+     [
+      325,
+      5.484093189239502
+     ],
+     [
+      350,
+      5.403948783874512
+     ],
+     [
+      375,
+      5.3313517570495605
+     ],
+     [
+      400,
+      5.293183326721191
+     ],
+     [
+      425,
+      5.218387126922607
+     ],
+     [
+      450,
+      5.151169300079346
+     ],
+     [
+      475,
+      5.111830234527588
+     ],
+     [
+      500,
+      5.030606746673584
+     ]
+    ],
+    "heldout_best": 4.971350638045541,
+    "wall_s": 132.9
+   },
+   "old": {
+    "status": "done",
+    "best_dev_ce": 5.01728653092712,
+    "best_step": 500,
+    "heldout_ce": 4.971350638045541,
+    "heldout_ce_final_step": 4.971350638045541,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 129.9
+   },
+   "new": {
+    "status": "done",
+    "best_dev_ce": 5.01728653092712,
+    "best_step": 500,
+    "heldout_ce": 4.971350638045541,
+    "heldout_ce_final_step": 4.971350638045541,
+    "answer_tokens_seen": 2800064,
+    "wall_s": 124.6,
+    "timings": {
+     "setup_s": 2.697,
+     "compile_s": 0.674,
+     "train_s": 50.462,
+     "eval_s": 67.002,
+     "stats_s": 0.465,
+     "total_s": 121.553
+    },
+    "memory": {
+     "peak_allocated_bytes": 7112941568,
+     "peak_reserved_bytes": 20336082944,
+     "device_total_bytes": 85009367040
+    },
+    "stats_error": null,
+    "checkpoints": {
+     "best": {
+      "file": "best.pt",
+      "step": 500,
+      "bytes": 45851961,
+      "sha256": "50e3b72b19d791fc73687cbe4495c2a748d5a3761ad451265afead4d627b73d6",
+      "sha256_check": true
+     },
+     "final": {
+      "file": "final.pt",
+      "step": 500,
+      "bytes": 45852035,
+      "sha256": "7df0e5a6fb6bbb0530f18cc4242720df9e8cfc5647024b699c35df2cc152d653",
+      "sha256_check": true
+     }
+    }
+   },
+   "old_task_code_hash": "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+   "new_task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+   "checks": {
+    "curve_up_old_new": true,
+    "windows_up_new": true,
+    "windows_compared": 20,
+    "step_losses_old_new": true,
+    "steps_compared": 500,
+    "best_weights_up_old": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "best_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "final_weights_old_new": {
+     "same_keys": true,
+     "bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "heldout_old_new": true,
+    "heldout_up_scorer_minus_new": 0.0,
+    "answer_tokens_old_new": true,
+    "checkpoint_best_equals_weights": true,
+    "checkpoint_final_equals_weights": true,
+    "checkpoint_sha256": true,
+    "step_stats_rows": 50,
+    "step_stats_tokens": true,
+    "step_stats_train_loss_matches_steps": true
+   },
+   "step0": {
+    "up": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ],
+    "old": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ],
+    "new": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ]
+   },
+   "calibration": {
+    "step0_equal_up_old_new": true,
+    "step0": [
+     0,
+     10.433883092446562,
+     10.435984141791044
+    ]
+   }
+  },
+  {
+   "mode": "prod",
+   "arch": "candidate_c",
+   "seed": 1000,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "new": {
+    "status": "done",
+    "error": null,
+    "best_dev_ce": 3.4107804668403503,
+    "best_step": 5000,
+    "final_dev_ce": 3.4107804668403503,
+    "heldout_ce": 3.3471453296612013,
+    "heldout_ce_final_step": 3.3471453296612013,
+    "answer_tokens_seen": 27987864,
+    "steps_done": 5000,
+    "timings": {
+     "setup_s": 10.081,
+     "compile_s": 35.001,
+     "train_s": 124.802,
+     "eval_s": 30.261,
+     "stats_s": 0.145,
+     "total_s": 200.547
+    },
+    "memory": {
+     "peak_allocated_bytes": 5337350656,
+     "peak_reserved_bytes": 27000832000,
+     "device_total_bytes": 85009367040
+    },
+    "env": {
+     "torch": "2.7.0+cu128",
+     "cuda": "12.8",
+     "gpu": "NVIDIA H100 80GB HBM3",
+     "driver": "610.57.04",
+     "task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c"
+    },
+    "params_by_module": {
+     "tok": 6291456,
+     "pos": 196608,
+     "attns.Afirst": 147840,
+     "attns.Amiddle0": 147840,
+     "attns.Amiddle1": 147840,
+     "attns.Amiddle2": 147840,
+     "attns.Amiddle3": 147840,
+     "attns.Amiddle4": 147840,
+     "attns.Alast": 147840,
+     "ffns.Ffirst": 590208,
+     "ffns.Fmiddle0": 393600,
+     "ffns.Fmiddle1": 393600,
+     "ffns.Fmiddle2": 393600,
+     "ffns.Fmiddle3": 393600,
+     "ffns.Fmiddle4": 393600,
+     "ffns.Fmiddle5": 393600,
+     "ffns.Fmiddle6": 393600,
+     "ffns.Flast": 590208,
+     "ln_f": 384
+    },
+    "stats_error": null,
+    "wall_s": 204.8,
+    "curve": [
+     {
+      "step": 0,
+      "dev_ce": 10.433883092446562,
+      "train_diag_ce": 10.435984141791044,
+      "train_loss": null,
+      "elapsed_s": 10.649
+     },
+     {
+      "step": 250,
+      "dev_ce": 5.650361370787394,
+      "train_diag_ce": 5.587001121924162,
+      "train_loss": 6.844939231872559,
+      "elapsed_s": 51.992
+     },
+     {
+      "step": 500,
+      "dev_ce": 5.011971406174156,
+      "train_diag_ce": 4.897388453635538,
+      "train_loss": 5.31628942489624,
+      "elapsed_s": 58.639
+     },
+     {
+      "step": 750,
+      "dev_ce": 4.590353413235256,
+      "train_diag_ce": 4.452271213610999,
+      "train_loss": 4.758837699890137,
+      "elapsed_s": 64.887
+     },
+     {
+      "step": 1000,
+      "dev_ce": 4.313229873982062,
+      "train_diag_ce": 4.114548601481612,
+      "train_loss": 4.447941303253174,
+      "elapsed_s": 71.386
+     },
+     {
+      "step": 1250,
+      "dev_ce": 4.129341550313454,
+      "train_diag_ce": 3.9072257089762332,
+      "train_loss": 4.139624118804932,
+      "elapsed_s": 77.623
+     },
+     {
+      "step": 1500,
+      "dev_ce": 3.9670690339825603,
+      "train_diag_ce": 3.7133519217678495,
+      "train_loss": 3.989980936050415,
+      "elapsed_s": 84.127
+     },
+     {
+      "step": 1750,
+      "dev_ce": 3.8515486685811924,
+      "train_diag_ce": 3.5634608707938344,
+      "train_loss": 3.7596447467803955,
+      "elapsed_s": 90.362
+     },
+     {
+      "step": 2000,
+      "dev_ce": 3.756783134323426,
+      "train_diag_ce": 3.418793647892295,
+      "train_loss": 3.698646068572998,
+      "elapsed_s": 97.561
+     },
+     {
+      "step": 2250,
+      "dev_ce": 3.6838487001242766,
+      "train_diag_ce": 3.311427120625756,
+      "train_loss": 3.514813184738159,
+      "elapsed_s": 103.788
+     },
+     {
+      "step": 2500,
+      "dev_ce": 3.6303463681843104,
+      "train_diag_ce": 3.1986935702610255,
+      "train_loss": 3.4759180545806885,
+      "elapsed_s": 110.348
+     },
+     {
+      "step": 2750,
+      "dev_ce": 3.582310570170021,
+      "train_diag_ce": 3.116014298755378,
+      "train_loss": 3.3332412242889404,
+      "elapsed_s": 116.77
+     },
+     {
+      "step": 3000,
+      "dev_ce": 3.5430152723242148,
+      "train_diag_ce": 3.066487794347519,
+      "train_loss": 3.3083903789520264,
+      "elapsed_s": 123.304
+     },
+     {
+      "step": 3250,
+      "dev_ce": 3.50979006276383,
+      "train_diag_ce": 3.0012503466619602,
+      "train_loss": 3.1885509490966797,
+      "elapsed_s": 129.539
+     },
+     {
+      "step": 3500,
+      "dev_ce": 3.4805796722228,
+      "train_diag_ce": 2.9354139879151537,
+      "train_loss": 3.1526548862457275,
+      "elapsed_s": 136.048
+     },
+     {
+      "step": 3750,
+      "dev_ce": 3.4569548555356557,
+      "train_diag_ce": 2.897682065811147,
+      "train_loss": 3.0704386234283447,
+      "elapsed_s": 142.287
+     },
+     {
+      "step": 4000,
+      "dev_ce": 3.446237630614642,
+      "train_diag_ce": 2.841467283514858,
+      "train_loss": 3.038892984390259,
+      "elapsed_s": 148.799
+     },
+     {
+      "step": 4250,
+      "dev_ce": 3.4283534368011495,
+      "train_diag_ce": 2.7938759801079063,
+      "train_loss": 2.9733030796051025,
+      "elapsed_s": 155.035
+     },
+     {
+      "step": 4500,
+      "dev_ce": 3.424704117679404,
+      "train_diag_ce": 2.779337318895388,
+      "train_loss": 2.9544973373413086,
+      "elapsed_s": 161.535
+     },
+     {
+      "step": 4750,
+      "dev_ce": 3.416184733987111,
+      "train_diag_ce": 2.7555488893160884,
+      "train_loss": 2.914315938949585,
+      "elapsed_s": 167.798
+     },
+     {
+      "step": 5000,
+      "dev_ce": 3.4107804668403503,
+      "train_diag_ce": 2.7359613067475124,
+      "train_loss": 2.904085874557495,
+      "elapsed_s": 174.354
+     }
+    ],
+    "step_stats_head": [
+     {
+      "step": 10,
+      "train_loss": 10.206546783447266,
+      "grad_norm": 5.381207394599914,
+      "grad_norm_max": 11.415834426879883,
+      "clipped": 10,
+      "lr": 0.0001,
+      "step_time_s": 0.03374,
+      "tokens_per_s": 242797.8,
+      "answer_tokens": 56161,
+      "elapsed_s": 45.954
+     },
+     {
+      "step": 20,
+      "train_loss": 9.90976333618164,
+      "grad_norm": 1.510804784297943,
+      "grad_norm_max": 1.6946941614151,
+      "clipped": 10,
+      "lr": 0.0002,
+      "step_time_s": 0.024568,
+      "tokens_per_s": 333436.2,
+      "answer_tokens": 55160,
+      "elapsed_s": 46.2
+     },
+     {
+      "step": 30,
+      "train_loss": 9.437446594238281,
+      "grad_norm": 1.430269455909729,
+      "grad_norm_max": 1.5273760557174683,
+      "clipped": 10,
+      "lr": 0.0003,
+      "step_time_s": 0.024095,
+      "tokens_per_s": 339993.9,
+      "answer_tokens": 55667,
+      "elapsed_s": 46.442
+     }
+    ],
+    "step_stats_tail": [
+     {
+      "step": 4990,
+      "train_loss": 2.7892861366271973,
+      "grad_norm": 0.9675315916538239,
+      "grad_norm_max": 1.012239694595337,
+      "clipped": 1,
+      "lr": 0.00010001119112311927,
+      "step_time_s": 0.024182,
+      "tokens_per_s": 338770.2,
+      "answer_tokens": 56155,
+      "elapsed_s": 173.929
+     },
+     {
+      "step": 5000,
+      "train_loss": 2.896941661834717,
+      "grad_norm": 0.9928005397319793,
+      "grad_norm_max": 1.0404313802719116,
+      "clipped": 4,
+      "lr": 0.00010000009248900103,
+      "step_time_s": 0.024273,
+      "tokens_per_s": 337496.1,
+      "answer_tokens": 55850,
+      "elapsed_s": 174.172
+     }
+    ],
+    "step_stats_rows": 500,
+    "dev_per_conv_mean": 3.410780391991475,
+    "dev_per_conv_n": 1000
+   },
+   "calibration": {
+    "job_task_code_hash": "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+    "step0_equal": true,
+    "answer_tokens_equal": true,
+    "best_dev": [
+     3.4047696657381166,
+     3.4107804668403503
+    ],
+    "best_dev_diff_in_rerun_sd": 2.3118465777822044,
+    "heldout": [
+     3.342103644810971,
+     3.3471453296612013
+    ],
+    "heldout_diff": 0.005041684850230155
+   }
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+# The scored OpenAI run, wave 2 of 2 (key: freeze, 2026-11-16; harness tag bench-openai-v1;
+# runbook notes/openai_run.md). The 16 usable OpenAI roster models x 1 episode x 10 h x 1 H100,
+# Terminus-2 common track, task minparams, run in two waves of 8 (decided
+# 2026-11-16, replacing "all 16 at once"): wave 1 (openai-10h-w1.toml, 8 H100s); when
+# it ends, wave 2 (this batch, 8 H100s) starts first and wave 1 is scored beside it with at most 8
+# admin slots (16 H100s in all); when wave 2 ends it is scored.
+# Wave assignment: random, fixed seed 20261116, chosen before the draw and not re-drawn. Each
+# model is ranked by sha256("openai-10h-waves:20261116:<model id>") (hex, ascending); the first 8
+# are wave 1, the other 8 wave 2 (not by age, size or price). The two waves run at different times
+# of day, so provider load and time of day differ between them: a recorded batch fact.
+# Wave 2 (rank order): gpt-5.2, gpt-5.3-codex, gpt-6.1-terra, gpt-5, gpt-5.6-sol, gpt-5.6-luna,
+# gpt-6.1-sol, o3.
+# Scored (pilot = false): TASK.md's numbers from FROZEN_PROTOCOL.json (no [text]); effort high for
+# every model (the roster's rung per cell); the track's context policy (common: equal, 230K
+# default, per-model compact_at); pre-compaction notice on and terminal restart "restart" (the
+# harness defaults at the tag); per-episode egress proxies and the key split; sandboxes in the
+# production agents app. all_at_once: run_matrix refuses to start unless the deployed GPU pool
+# has 8 free slots and the broker is otherwise idle (no admin slots, no other open episode): so it
+# launches after wave 1's episodes closed and BEFORE wave 1's scoring reserves its admin slots.
+batch = "openai-10h-w2"
+task = "minparams"
+pilot = false
+wallclock_sec = 36000
+slots = 1
+n = 1
+gateway_url = "https://your-workspace--nasbench-gateway.us-east.modal.run"
+egress = "proxy"
+admin = "modal"
+executor = "gpu"
+modal_app = "nasbench-agents"
+max_concurrent = 8
+all_at_once = true
+block_seed = 2026111602
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.2"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.3-codex"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.1-terra"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.6-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.6-luna"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.1-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "o3"
+effort = "high"

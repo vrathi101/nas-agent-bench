@@ -1,0 +1,228 @@
+{
+ "format": "nas-bench.arch.v1",
+ "d_model": 224,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0"
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F8"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F9"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F10"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F11"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F12"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F8"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F9"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F10"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F11"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F12"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F8"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F9"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F10"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F11"
+  },
+  {
+   "attn": "A8",
+   "ffn": "F13"
+  },
+  {
+   "attn": "A9",
+   "ffn": "F14"
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F1": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F2": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F3": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F4": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F5": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F6": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F7": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F8": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F9": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F10": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F11": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F12": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F13": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  },
+  "F14": {
+   "act": "relu2",
+   "hidden": 448,
+   "transpose_tie": false
+  }
+ }
+}

@@ -1,0 +1,550 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "alloc08",
+ "d_model": 224,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A1",
+   "ffn": "F0",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A1",
+   "ffn": "F0",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A1",
+   "ffn": "F0",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A2",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A2",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A2",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A2",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A3",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A3",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A3",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A3",
+   "ffn": "F1",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A3",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A6",
+   "ffn": "F2",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A6",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A6",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A6",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A6",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A7",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A7",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A7",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A7",
+   "ffn": "F3",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A8",
+   "ffn": "F4",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A8",
+   "ffn": "F4",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A8",
+   "ffn": "F4",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A9",
+   "ffn": "F4",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A9",
+   "ffn": "F4",
+   "order": "attn_ffn",
+   "attn_scale": {
+    "init": 0.15,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 0.15,
+    "learned": true
+   }
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 1024,
+   "act": "relu2"
+  }
+ }
+}

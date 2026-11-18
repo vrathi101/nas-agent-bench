@@ -1,0 +1,121 @@
+# The scored OpenAI run, round 2, wave B (key: v11-build, 2026-11-17; 13th cell key v11-fix;
+# harness tag bench-openai-v1.1 = bench-openai-v1 with roster additions only, decided
+# 2026-11-17; runbook notes/openai_run.md "Round 2"). 13 episodes at once on 13 H100s: round
+# 1's wave 1 models (their second episode), two episodes each of gpt-6.2-astra and gpt-6.2-sol
+# (announced 2026-11-17; their first scored episodes), and one gpt-5.3-codex episode that
+# replaces openai-10h-w2's voided ep-b795f814856e (u000; runs/openai-10h-w2/VOID.json).
+# 10 h x 1 H100, Terminus-2 common track, task
+# minparams, effort high, as round 1. It launches when wave A's episodes closed and BEFORE wave
+# A's scoring reserves its admin slots; wave A is then scored beside it with 3 admin slots
+# (13 + 3 = 16 = GLOBAL_GPU_CAP; the broker refuses a 4th).
+# Two episodes of one model: the batch format repeats a cell (n is per batch, and two scored
+# batches cannot start together: each needs an otherwise idle broker). Each [[cells]] block is
+# one unit (its own trial <batch>-u<NNN>-a1 and episode); the report pools a cell's episodes
+# (n = 2), and reruns, voids and fairness reviews go by unit or episode. Both episodes of a new
+# model run at the same time of day, while every other model's two episodes run in different
+# rounds: a recorded batch fact. They also start together with identical prompt prefixes, and
+# OpenAI's prompt cache is per organization, so one episode's early calls can read the other's
+# cache (fairness.py: foreign_cache_read_tokens, a cost metric, not a flag): a recorded batch
+# fact that lowers the new models' api_usd a little against their siblings'.
+# gpt-5.3-codex here runs the same harness as every other cell: bench-openai-v1.1 as built
+# (roster additions only), whose nas CLI is bench-openai-v1's, so C-c still makes `nas` exit 130
+# rather than die by SIGINT (VOID.json's "with the CLI fix" would hold only if the fix were put
+# into v1.1: runbook 9.7). Its scored episodes are then openai-10h-r2a's and this
+# one (n = 2); the round-1 episode stays void.
+# Wave B: round 1 wave 1's rank order (gpt-5.6-terra, gpt-5.4, gpt-6-sol, gpt-6-astra, gpt-5.5,
+# gpt-6-luna, gpt-5.4-mini, gpt-5.1), then gpt-6.2-astra x 2, gpt-6.2-sol x 2, gpt-5.3-codex.
+# Same settings as openai-10h-w1 (freeze.batch_template) except the batch name, block_seed,
+# max_concurrent and the cells; all_at_once: run_matrix refuses to start unless the deployed GPU
+# pool has 13 free slots and the broker is otherwise idle.
+batch = "openai-10h-r2b"
+task = "minparams"
+pilot = false
+wallclock_sec = 36000
+slots = 1
+n = 1
+gateway_url = "https://your-workspace--nasbench-gateway.us-east.modal.run"
+egress = "proxy"
+admin = "modal"
+executor = "gpu"
+modal_app = "nasbench-agents"
+max_concurrent = 13
+all_at_once = true
+block_seed = 2026111702
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.6-terra"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.4"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6-astra"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.5"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6-luna"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.4-mini"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.1"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.2-astra"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.2-astra"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.2-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.2-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.3-codex"
+effort = "high"

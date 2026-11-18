@@ -1,0 +1,75 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "h576_relu2",
+ "description": "384-wide ReLU squared FFN hidden 576",
+ "d_model": 384,
+ "n_heads": 6,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0"
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7"
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 576,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 576,
+   "act": "relu2"
+  }
+ }
+}

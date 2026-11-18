@@ -1,0 +1,73 @@
+{
+ "format": "nas-bench.arch.v1",
+ "d_model": 384,
+ "n_heads": 6,
+ "layers": [
+  {
+   "attn": "A1",
+   "ffn": "F1"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A8",
+   "ffn": "F8"
+  }
+ ],
+ "ffns": {
+  "F1": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 720,
+   "act": "relu2"
+  },
+  "F8": {
+   "hidden": 720,
+   "act": "relu2"
+  }
+ }
+}

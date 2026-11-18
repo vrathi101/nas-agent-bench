@@ -1,0 +1,186 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "r3_d256_l24_u8_half_relu2",
+ "d_model": 256,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 1024,
+   "act": "relu2"
+  }
+ }
+}

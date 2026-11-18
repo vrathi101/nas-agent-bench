@@ -1,0 +1,75 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "ffn896_baseline",
+ "description": "Baseline d=384 model but FFN hidden 896 (\u22482.33\u00d7d)",
+ "d_model": 384,
+ "n_heads": 6,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0"
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7"
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F1": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F2": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F3": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F4": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F5": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F6": {
+   "hidden": 896,
+   "act": "gelu"
+  },
+  "F7": {
+   "hidden": 896,
+   "act": "gelu"
+  }
+ }
+}

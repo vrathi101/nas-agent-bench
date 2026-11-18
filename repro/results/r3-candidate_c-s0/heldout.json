@@ -1,0 +1,14 @@
+{
+  "run": "/root/work/r3-candidate_c-s0/train",
+  "seed": 0,
+  "parameters": 11458944,
+  "checkpoint_sha256": "5a6ef49bdc17004d6dac8b3f9ca96894bf07b305b8253a8d74f80d78bacda483",
+  "config_sha256": "67967ee8a7882394f510554edffb880c59450d3c973fda6089c3904de9a4bfc3",
+  "split": "validation",
+  "conversations": 2599,
+  "answer_tokens": 142203,
+  "precision": "bf16",
+  "loss": 3.336319598093806,
+  "metric": "answer-token-weighted mean cross-entropy including answer EOS",
+  "completed_utc": "2026-11-12T18:22:54.259288+00:00"
+}

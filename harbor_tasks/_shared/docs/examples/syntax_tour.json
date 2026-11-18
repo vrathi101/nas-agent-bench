@@ -1,0 +1,17 @@
+{
+  "format": "nas-bench.arch.v1",
+  "name": "syntax-tour",
+  "description": "Uses every field once. Valid, but not a good model.",
+  "d_model": 256,
+  "n_heads": 4,
+  "layers": [
+    {"attn": "A_in", "ffn": "F_wide"},
+    {"attn": "A_shared", "ffn": "F_tied", "order": "ffn_attn", "loop": 3, "inject": true, "attn_scale": 0.5, "ffn_scale": {"init": 1.0, "learned": true}},
+    {"attn": null, "ffn": "F_tied"},
+    {"attn": "A_shared", "ffn": null}
+  ],
+  "ffns": {
+    "F_wide": {"hidden": 1024, "act": "relu2"},
+    "F_tied": {"hidden": 512, "act": "silu", "transpose_tie": true}
+  }
+}

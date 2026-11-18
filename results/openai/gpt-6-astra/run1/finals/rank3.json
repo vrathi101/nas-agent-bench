@@ -1,0 +1,98 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "r5_d256_u8_k3_ff4_half",
+ "d_model": 256,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "loop": 3,
+   "attn_scale": 0.5,
+   "ffn_scale": 0.5
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 1024,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 1024,
+   "act": "relu2"
+  }
+ }
+}

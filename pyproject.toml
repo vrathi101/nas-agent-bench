@@ -1,0 +1,69 @@
+[project]
+name = "nasbench"
+version = "0.1.0"
+description = "Benchmarking LLM agents on autonomous ML-research tasks (architecture search)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "modal>=1.6.3,<1.7",  # 1.7+ refuses Python 3.10 images (the GPU image; notes/modal_ops.md)
+  "harbor[modal]==0.25.0",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "pydantic>=2.7",
+  "numpy==1.26.4",
+  "tokenizers==0.22.2",
+  "torch==2.7.0",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "websockets>=15",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "pyright>=1.1.380", "black>=24"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["nasbench", "nasbench.*"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Research-phase prototypes kept as a record (notes/repro.md, notes/native_cli.md): long
+# literal lines and loose zips are left as they ran.
+"repro/**" = ["E501", "B905"]
+"scripts/native_cli/**" = ["E501"]
+
+[tool.pyright]
+include = ["nasbench", "scripts", "tests"]
+# PEP 723 script with its own dependencies (anthropic, openai), not the project venv.
+exclude = ["scripts/probe_models.py", "**/node_modules", "**/__pycache__", "**/.*"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

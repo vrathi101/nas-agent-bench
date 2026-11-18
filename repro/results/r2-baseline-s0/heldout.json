@@ -1,0 +1,14 @@
+{
+  "run": "/root/work/r2-baseline-s0/train",
+  "seed": 0,
+  "parameters": 27144960,
+  "checkpoint_sha256": "ee8fdbc3ff498af8fb29714ce828c9dbee7120a9825e238b598d8c94a528a8de",
+  "config_sha256": "0f0e2448d86c5a6a4aad424608dfd8f697ac10ff178fdf6b1ec2bfd6b1dfe54f",
+  "split": "validation",
+  "conversations": 2599,
+  "answer_tokens": 142203,
+  "precision": "bf16",
+  "loss": 3.3431387535716497,
+  "metric": "answer-token-weighted mean cross-entropy including answer EOS",
+  "completed_utc": "2026-11-12T18:16:23.042600+00:00"
+}

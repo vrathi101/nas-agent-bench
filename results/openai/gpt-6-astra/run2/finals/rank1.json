@@ -1,0 +1,274 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "r7_d192_ffn005",
+ "d_model": 192,
+ "n_heads": 3,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A8",
+   "ffn": "F8",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A8",
+   "ffn": "F8",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A8",
+   "ffn": "F8",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A9",
+   "ffn": "F9",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A9",
+   "ffn": "F9",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A9",
+   "ffn": "F9",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A10",
+   "ffn": "F10",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A10",
+   "ffn": "F10",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A10",
+   "ffn": "F10",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A11",
+   "ffn": "F11",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A11",
+   "ffn": "F11",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  },
+  {
+   "attn": "A11",
+   "ffn": "F11",
+   "attn_scale": 0.1,
+   "ffn_scale": 0.05
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F8": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F9": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F10": {
+   "hidden": 768,
+   "act": "relu2"
+  },
+  "F11": {
+   "hidden": 768,
+   "act": "relu2"
+  }
+ }
+}

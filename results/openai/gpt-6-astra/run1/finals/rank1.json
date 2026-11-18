@@ -1,0 +1,120 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "r7_d208_u10_k2_ff4_h4_s0p25",
+ "d_model": 208,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A8",
+   "ffn": "F8",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  },
+  {
+   "attn": "A9",
+   "ffn": "F9",
+   "loop": 2,
+   "attn_scale": 0.25,
+   "ffn_scale": 0.25
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F8": {
+   "hidden": 832,
+   "act": "relu2"
+  },
+  "F9": {
+   "hidden": 832,
+   "act": "relu2"
+  }
+ }
+}

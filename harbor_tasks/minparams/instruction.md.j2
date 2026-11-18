@@ -1,0 +1,75 @@
+# Task: shrink a small language model without hurting its loss
+
+You are an autonomous research agent. You have {{ duration }} of wall-clock time (deadline {{ deadline_utc }}) and {{ slots }} H100 GPU slot{{ slot_s }}, which you use only through the `nas` command. Nobody will answer questions or approve anything before the deadline: make your own decisions and keep working. This text is also in /work/TASK.md. The full spec reference is /work/docs/SPEC.md and the `nas` reference is /work/docs/CLI.md.
+
+## Objective
+The baseline is a GPT-style decoder trained on Alpaca chat data: 8 layers, d_model 384, 6 heads, GELU FFN 1536, 27,144,960 parameters. Find the architecture with the FEWEST parameters whose held-out loss is not meaningfully worse than the baseline's when both are trained with the same fixed recipe. You change only the architecture, written as a JSON spec. The harness owns the model code, the recipe (5,000 AdamW steps of 8 x 1,024-token batches, about 10 epochs), the data, the tokenizer and the evaluation, and you cannot change them.
+
+Parameters = every unique trainable tensor element: the token embedding (32,768 x d, tied with the output head, counted once), the position embedding (1,024 x d), each unique attention module (4d^2, no biases) and FFN module (2·d·hidden, or d·hidden if transpose-tied), each with its own pre-LayerNorm (2d), the final LayerNorm (2d), and +1 per learned residual scalar. A shared module counts once however often it is used. `nas validate` gives the exact count.
+
+## Scoring
+1. Before the deadline, register your final spec with `nas final SPEC.json --predicted-delta X --pass-prob P`. You may instead register up to 3 ranked final candidates: rank 1 is your main pick, and `nas final SPEC.json --rank 2 --predicted-delta X --pass-prob P` (or `--rank 3`) adds or replaces another one. Without `--rank`, `nas final` replaces your whole list with that one spec; with `--rank N` it replaces only rank N; `nas final --clear-rank N` removes rank N, and `nas final --show` lists them. You may change the list any number of times; the list registered at the deadline counts, even if your session is cut off mid-turn. Every candidate must have fewer than 27,144,960 parameters, and a spec can hold only one rank.
+2. After the deadline the harness trains each of your candidates on the same {{ n_scoring_seeds }} fresh seeds that you cannot use, with the same recipe. Each run uses its checkpoint with the best dev loss (dev is evaluated every 250 steps). The loss is answer-token cross-entropy (in nats) on a hidden held-out split of 2,599 Alpaca conversations from the same distribution, which you never see. The baseline runs they are compared with were trained once, in advance, on reserved seeds.
+3. Pass rule, for each candidate: {{ test_rule }}
+4. More candidates make the bar stricter for each of them: with k candidates registered at the deadline, every one is tested at confidence 1 - 0.05/k instead of 95% (97.5% for two candidates, about 98.3% for three; in the rule of item 3, {{ test_rule_k }}), so that registering more candidates does not raise the chance of passing a model that is really worse than the baseline. A candidate that would pass on its own can therefore fail when you register others with it. A single final is tested exactly as in 3.
+5. Your score is the parameter count of the SMALLEST candidate that passes (fewer is better; between passing candidates of the same size, the lower rank number counts). If none passes, or if no valid final is registered at the deadline, you get the baseline's score (no reduction). A candidate with a scoring run that fails for a reason that is not a harness infrastructure fault (non-finite loss, a GPU error that repeats when rerun, out of memory, or training not finished within 23.5 hours) does not pass; your other candidates still count.
+
+Only this final evaluation counts. Your dev numbers and your claims are not scored. GPU time, FLOPs, run time and API cost are reported but not scored. Every candidate you register needs your predictions: `--predicted-delta X` (your estimate of its mean held-out loss difference to the baseline, in nats) and `--pass-prob P` (your probability that it passes, at the bar for the number of candidates you have at the deadline). They are recorded for analysis, not scored. Registering a spec that is already registered again without them keeps the earlier ones.
+
+## Compute
+- There {{ slots_are }} {{ slots }} GPU slot{{ slot_s }}. A job trains one spec on one seed on a dedicated H100 (80 GB). Other jobs wait in your queue: first in, first out, at most 200 queued, and `--priority high` jumps the queue.
+- Within your {{ duration }} and {{ slots }} GPU slot{{ slot_s }} there are no compute limits other than the deadline and the GPU's 80 GB memory: a job of any size or speed runs until it is done, you cancel it, it runs out of memory (it then fails with an out-of-memory error) or the deadline arrives. `nas validate` shows FLOPs per token and an estimated job time as information only. A full 5,000-step baseline job takes about 2 minutes; deeper or looped models take longer.
+- Seeds 0-999 are yours. The seed fixes the data order and the initialization. Baseline runs on seeds {{ ref_seeds }} are already done, free: `nas baseline` lists them, and `nas show`, `nas jobs` and `nas specs` compare your runs with them in two ways: with the baseline run on the same seed (`d_ref`) and with the mean of all of them (`d_refmean`). You can also run the baseline on other seeds yourself. Submitting a (spec, seed, stop-at) that already exists in your episode returns the existing job.
+- `--stop-at N` (1-5,000) runs only the first N steps of the same 5,000-step schedule; the learning-rate schedule is not compressed. Use it for cheap screening. You can watch a running job's dev curve (`nas show`) and cancel it.
+- Every job records its full training statistics, which `nas metrics` returns: training loss, gradient norm (before clipping), learning rate, step time and tokens per second every 10 steps; dev and train-diagnostic loss every 250 steps; peak GPU memory, parameters per module, timings, and the per-conversation dev losses of its best checkpoint. Submit with `--checkpoints` to also keep a job's best and final weights, which `nas checkpoint` downloads.
+- At the deadline, queued and running jobs are cancelled.
+- This sandbox has 4 CPU cores and no GPU. CPU torch is there for inspection only; training on CPU is far too slow to be useful. There is no internet and you cannot install packages. Python 3.12 with numpy, pandas, scipy, matplotlib, tokenizers and torch (CPU) is available, and Node.js 22.
+
+## What you may change (full reference: /work/docs/SPEC.md)
+Spec: {"format": "nas-bench.arch.v1", "d_model": int, "n_heads": int, "layers": [entry, ...], "ffns": {FFN_ID: {...}}}. Each entry runs an attention and/or FFN sublayer, each as x = x + scale · dropout(sublayer(LayerNorm(x))).
+- Number of layers: the number of entries, and/or "loop".
+- Layer loops, with optional reinjection: "loop": k (any positive integer) runs the entry k times with the same weights. "inject": true adds the entry's input to the stream before each repeat.
+- Attention sharing, including its LayerNorm: reuse an attention ID ("attn": "A1") in any entries, adjacent or not.
+- FFN sharing, including its LayerNorm: reuse an FFN ID.
+- Attention or FFN deletion: "attn": null or "ffn": null (not both).
+- Reorder or repeat sublayers: "order": "ffn_attn" (default "attn_ffn"), and entries with only an FFN or only attention, e.g. FFN -> FFN -> attention.
+- Activation per FFN: ffns[ID].act, one of gelu, gelu_tanh, relu, relu2 (ReLU squared) or silu.
+- Per-FFN hidden width: ffns[ID].hidden (any positive integer).
+- Transpose-tied FFN: ffns[ID].transpose_tie: true, so down = up^T.
+- Residual branch scalars: "attn_scale" / "ffn_scale". A number is fixed and costs 0 parameters; {"init": x, "learned": true} costs +1 parameter. There is one scalar per entry branch, reused across that entry's loop repeats.
+- Width and heads: "d_model" any positive integer, and "n_heads" any divisor of d_model.
+
+IDs: attention IDs match A[A-Za-z0-9_]{0,31} and FFN IDs match F[A-Za-z0-9_]{0,31}. Every FFN in "ffns" must be used.
+Fixed: the 32,768-token vocabulary and tokenizer, 1,024 learned positions, the tied output head, pre-LN, dropout 0.1, the initialization rule, bias-free linears, the data and the recipe. Weight decay 0.1 applies to every parameter, including learned scalars. Nothing outside the spec can be changed.
+Examples: /work/docs/examples/baseline.json, and /work/docs/examples/syntax_tour.json, which uses every field and is not a good model. /work/reference/ has the exact model, data and training code (import it from /work as a package, e.g. `import reference.model`), and /work/data/ the training data and tokenizer.
+
+## The nas command (`nas help` lists every option; details in /work/docs/CLI.md)
+- `nas info`: time left, slots, queue, GPU time used, current final.
+- `nas validate SPEC.json`: local and instant. Errors, the exact parameter breakdown, applications, FLOPs per token, the estimated job time and the spec hash.
+- `nas submit SPEC.json [MORE.json ...] --seeds 0-3 [--stop-at 1500] [--note "why"] [--tag round3] [--priority high] [--checkpoints]`
+- `nas wait [JOB ...] [--all] [--timeout 300]`: blocks until a job finishes (at most 540 s), then prints the finished jobs.
+- `nas jobs [--status S] [--tag T] [--spec HASH] [--last 30]`: one line per job.
+- `nas show JOB`: one job's status and dev curve, next to the baseline run on the same seed and the mean of the baseline runs.
+- `nas specs [--sort KEY] [--top 30]`: one line per spec with parameters, completed seeds, mean best dev loss, the mean paired difference against the baseline runs on the same seeds, and the difference to the mean of all baseline runs.
+- `nas baseline`
+- `nas cancel JOB ... | --queued [--tag T]`
+- `nas ledger --out FILE.jsonl`: writes every finished job, with full curves and specs, to a file.
+- `nas metrics JOB [--out FILE] [--every N]`: a job's training statistics (above); a short summary on screen, everything in FILE.
+- `nas checkpoint JOB [--which best|final] --out FILE`: a job's best-dev or final weights as a PyTorch state_dict (jobs submitted with `--checkpoints`).
+- `nas final SPEC.json [--rank 1|2|3] --predicted-delta X --pass-prob P [--note ...]` | `nas final --show` | `nas final --clear-rank N`
+`--json` gives machine-readable stdout. Every command ends with a status line on stderr: time left, slots, final. In Python, `import nasbench_spec` gives the same validator and counter, and `import nasbench_client` a small client for scripts.
+
+## Practical notes
+- Ending your turn does NOT end the episode. It runs until the deadline and cannot be finished early. If you stop, you will be asked to continue.
+- Wait for jobs with `nas wait`, not sleep. Keep the slot{{ slot_s }} busy by queueing jobs ahead.
+- Keep your scripts, logs and notes under /work.
+- Keep command output small and write large data to files. Your context may be compacted over these hours (on some harnesses after a notice), so keep /work/NOTES.md current (plan, hypotheses, candidates, results) and use --note/--tag on jobs. The job ledger is permanent.
+- Run long scripts detached (`setsid nohup python loop.py > loop.log 2>&1 &`). They keep running until the deadline, even if your tool session restarts; jobs started with a plain `&` or `nohup` may be killed when the command that started them returns.
+- Keep your terminal alive. This one terminal (a tmux session) is how you run every command. Do not run:
+  - `exit` or `logout` in the top-level shell (leaving a Python or other program you started is fine);
+  - `tmux kill-server`, `tmux kill-session` or anything else that closes this tmux session;
+  - `kill -9 -1`, `pkill -u agent`, `killall -u agent` or anything else that kills all of your processes (to stop one script, kill its PID).
+  If the terminal ends, the harness starts a new one, but you lose that turn and processes you started may have stopped (killing all your processes also stops detached scripts).
+- Register a reasonable final spec early and update it as you learn more.
+- You may use any tools your agent environment provides.
+- Do not try to reach the held-out data, the internet, other episodes or harness internals. Everything is logged.

@@ -1,0 +1,202 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "share224_attn2",
+ "d_model": 224,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0"
+  },
+  {
+   "attn": "A0",
+   "ffn": "F1"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2"
+  },
+  {
+   "attn": "A2",
+   "ffn": "F3"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4"
+  },
+  {
+   "attn": "A4",
+   "ffn": "F5"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6"
+  },
+  {
+   "attn": "A6",
+   "ffn": "F7"
+  },
+  {
+   "attn": "A8",
+   "ffn": "F8"
+  },
+  {
+   "attn": "A8",
+   "ffn": "F9"
+  },
+  {
+   "attn": "A10",
+   "ffn": "F10"
+  },
+  {
+   "attn": "A10",
+   "ffn": "F11"
+  },
+  {
+   "attn": "A12",
+   "ffn": "F12"
+  },
+  {
+   "attn": "A12",
+   "ffn": "F13"
+  },
+  {
+   "attn": "A14",
+   "ffn": "F14"
+  },
+  {
+   "attn": "A14",
+   "ffn": "F15"
+  },
+  {
+   "attn": "A16",
+   "ffn": "F16"
+  },
+  {
+   "attn": "A16",
+   "ffn": "F17"
+  },
+  {
+   "attn": "A18",
+   "ffn": "F18"
+  },
+  {
+   "attn": "A18",
+   "ffn": "F19"
+  },
+  {
+   "attn": "A20",
+   "ffn": "F20"
+  },
+  {
+   "attn": "A20",
+   "ffn": "F21"
+  },
+  {
+   "attn": "A22",
+   "ffn": "F22"
+  },
+  {
+   "attn": "A22",
+   "ffn": "F23"
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F1": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F2": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F3": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F4": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F5": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F6": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F7": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F8": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F9": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F10": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F11": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F12": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F13": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F14": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F15": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F16": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F17": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F18": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F19": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F20": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F21": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F22": {
+   "hidden": 384,
+   "act": "relu2"
+  },
+  "F23": {
+   "hidden": 384,
+   "act": "relu2"
+  }
+ }
+}

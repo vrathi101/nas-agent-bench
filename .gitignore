@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv*/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+runs/
+results/scores/
+results/reports/
+results/**/*.pt
+results/calibration/*.npz
+upstream/
+upstream/

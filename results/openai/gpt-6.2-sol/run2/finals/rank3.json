@@ -1,0 +1,169 @@
+{
+ "format": "nas-bench.arch.v1",
+ "d_model": 224,
+ "n_heads": 4,
+ "layers": [
+  {
+   "attn": "AE0",
+   "ffn": "FE0"
+  },
+  {
+   "attn": "AE1",
+   "ffn": "FE1"
+  },
+  {
+   "attn": "AE2",
+   "ffn": "FE2"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC4"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC5"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC6"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC7"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC4"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC5"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC6"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC7"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AE23",
+   "ffn": "FE23"
+  },
+  {
+   "attn": "AE24",
+   "ffn": "FE24"
+  },
+  {
+   "attn": "AE25",
+   "ffn": "FE25"
+  }
+ ],
+ "ffns": {
+  "FE0": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FE1": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FE2": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC0": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC1": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC2": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC3": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC4": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC5": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC6": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FC7": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FE23": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FE24": {
+   "act": "relu2",
+   "hidden": 608
+  },
+  "FE25": {
+   "act": "relu2",
+   "hidden": 608
+  }
+ }
+}

@@ -1,0 +1,2666 @@
+# nasbench model roster (v2): the one place to add a model. Loaded by nasbench/roster.py.
+#
+# Used by the gateway (prices, OpenRouter provider pin, effort mapping, allowed routes),
+# Terminus-2 (context window, max output, reply adapters) and run_matrix (cell validation).
+# Field reference and statuses: notes/roster_v2.md. Prices are USD per million tokens at the
+# pinned endpoint's standard tier; `released` is the provider's date where known, else the
+# OpenRouter listing date. Checked 2026-11-13. `state_kept` and `upstream_sampling` (OpenRouter
+# entries) measured 2026-11-15 with scripts/roster_check.py --checks echo state
+# (results/roster_check_r7.jsonl; hardening round 7, fairness-r7 FR7-1 / FR7-2).
+
+schema = 2
+checked = "2026-11-13"
+
+# ================================================================================================
+# Anthropic: direct API (route anthropic) and via OpenRouter
+# ================================================================================================
+
+[[model]]
+id = "claude-opus-5-5"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["anthropic"]
+released = "2026-09-21"
+tier = "flagship"
+open_weights = false
+price = { input = 4.0, cache_read = 0.2, cache_write = 5.0, output = 20.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+interactions = [
+  "terminus-2: both harnesses keep every earlier thinking block (measured from Claude Code's transcripts: it resends every block with clear_thinking keep: all; Terminus-2 the same); the per-call effect of the kept blocks depends on the harness's turn structure: on each harness's own later contexts, kept vs stripped earlier blocks gave Terminus-2 x0.77-0.78 thinking (Haiku 5.5 [0.64, 0.93], Opus 5.5 [0.53, 1.09]) and Claude Code x1.22-1.34 (CIs include 1); the chain measure x0.57 (Opus) / x0.68 (Haiku) applies to Terminus-2 chains only; a model-harness interaction, reported, not a state-handling difference (fairness-r5 FR5-2; measured on Opus and Haiku 5.5; notes/roster_v2.md issue 9)",
+  "terminus-2: occasional XML tool-call or prose turns in text replies, each recovered by the parse-error message: 2 of 59 turns lost in soak-r8-2h (1 XML, 1 no JSON), the same failure as Sonnet 5.5's at a far lower rate; the per-cell lost_turn_share is reported next to the scores (hardening round 8, soak-r8 SOAK-R8-1)",
+]
+prompt_overhead = 0
+status = "usable"
+notes = "Effort default medium; thinking cannot be disabled; forced tool_choice 400s. Terminus-2 text: every reply parsed; the respond tool cuts its thinking (x0.57 first turn, x0.35 later) (notes/format_adapters.md)."
+
+[[model]]
+id = "claude-sonnet-5-5"
+lab = "Anthropic"
+family = "claude-sonnet"
+routes = ["anthropic"]
+released = "2026-09-28"
+tier = "mid"
+open_weights = false
+price = { input = 2.0, cache_read = 0.1, cache_write = 2.5, output = 10.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+interactions = [
+  "terminus-2: turns lost to XML tool-call text in text replies, each recovered by the parse-error message (notes/format_adapters.md 9): about 1 in 4 in the format pilots; 18 of 43 (42%: 17 XML, 1 no JSON) in soak-r7-2h, where the first 36 turns strictly alternated XML and JSON (every XML reply answered by the parse-error message, the next reply JSON), so the cell made about twice the calls per executed turn; the XML turns reasoned more than the parsed ones (61% vs 4% of turns, mean 181 vs 2 tokens; hardening round 7, soak-r7 SOAK-R7-3 / fairness-r7 FR7-3); 25 of 53 (47%: 19 XML, 6 no JSON) in soak-r8-2h, with 2 runaway replies to the 32,768-token cap, the lost turns 44% of the cell's API spend (hardening round 8, soak-r8 SOAK-R8-1). The per-cell lost_turn_share is reported next to the scores; text vs reply_tool_auto (notes/format_adapters.md 9.2) is left as an open protocol decision",
+  "terminus-2: both harnesses keep every earlier thinking block (measured from Claude Code's transcripts: it resends every block with clear_thinking keep: all; Terminus-2 the same); the per-call effect of the kept blocks depends on the harness's turn structure: on each harness's own later contexts, kept vs stripped earlier blocks gave Terminus-2 x0.77-0.78 thinking (Haiku 5.5 [0.64, 0.93], Opus 5.5 [0.53, 1.09]) and Claude Code x1.22-1.34 (CIs include 1); the chain measure x0.57 (Opus) / x0.68 (Haiku) applies to Terminus-2 chains only; a model-harness interaction, reported, not a state-handling difference (fairness-r5 FR5-2; measured on Opus and Haiku 5.5; notes/roster_v2.md issue 9)",
+]
+notes = "Terminus-2 text, reported not adapted. Text replies are often XML tool-call text: paired replays usable 23 of 96 (0 of 48 first turns); episodes lost 17 of 73 turns, each recovered by Terminus-2's parse-error message. The reply tool with tool_choice auto (`reply_tool_auto`; a forced tool call is a 400 or turns thinking off) parsed 92 of 96 but cut thinking on the same contexts: later turns x0.59 [0.28, 1.00] paired by context, no thinking at all on two later contexts in 16 of 16 samples over two runs (text 144-641 tokens there), first turns about x0.5-0.7, and refusal stops on one context (10 of 13 samples). Not shown to come from failed replies: on a context where every text reply parsed, 553 -> 178 and 480 -> 291 in two runs. The strict respond tool with auto (`respond_tool_auto`, built by key rosterfix) parsed 96 of 96 on the 24 design contexts x 4, but also cut thinking: first turns x0.29 [0.21, 0.40], later x0.76 [0.60, 0.86], paired by context (notes/format_adapters.md 11). Known harness-model interaction on the common track: about 1 in 4 turns lost to XML tool-call text, reported with its scores."
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "claude-haiku-5-5"
+lab = "Anthropic"
+family = "claude-haiku"
+routes = ["anthropic"]
+released = "2026-10-07"
+tier = "small"
+open_weights = false
+price = { input = 0.1, cache_read = 0.01, cache_write = 0.125, output = 0.5 }
+long_context = { threshold = 100_000, input_mult = 5.0, output_mult = 5.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+interactions = [
+  "terminus-2: both harnesses keep every earlier thinking block (measured from Claude Code's transcripts: it resends every block with clear_thinking keep: all; Terminus-2 the same); the per-call effect of the kept blocks depends on the harness's turn structure: on each harness's own later contexts, kept vs stripped earlier blocks gave Terminus-2 x0.77-0.78 thinking (Haiku 5.5 [0.64, 0.93], Opus 5.5 [0.53, 1.09]) and Claude Code x1.22-1.34 (CIs include 1); the chain measure x0.57 (Opus) / x0.68 (Haiku) applies to Terminus-2 chains only; a model-harness interaction, reported, not a state-handling difference (fairness-r5 FR5-2; measured on Opus and Haiku 5.5; notes/roster_v2.md issue 9)",
+  "claude-code: carries about 20K tokens of system and tool prompt and compacts at about 967K, so its prompts pass the 100K 5x price step after about 1.5 h (soak-r3: the hour-2 cost rate was 3.5x hour 1; use hour-2 or later rates in cost projections; cost only, no harness change; soak-r3 SOAK-R3-3)",
+  "terminus-2: a degenerate first reply that repeats itself to the 32,768-token output cap in about 15% of episodes (about 135 s each; Terminus-2 tells the model it was cut and the next reply parses), flagged per episode as output_truncated / runaway_output and reported, not adapted (hardening round 8, soak-r8 SOAK-R8-1)",
+]
+prompt_overhead = 0
+status = "usable"
+notes = "Prompts over 100K tokens bill 5x ($0.50 / $2.50). Terminus-2 text, reported not adapted: replays parse 11 of 16 first turns (3 XML, 2 runaways) and 36 of 36 later turns, episodes 110 of 112; every adapter costs it reasoning (respond tool first turn x0.49, structured outputs own history x0.35, reply tool 19/28 usable) (notes/format_adapters.md)."
+
+[[model]]
+id = "claude-opus-5"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["anthropic"]
+released = "2026-07-24"
+tier = "legacy"
+open_weights = false
+price = { input = 5.0, cache_read = 0.5, cache_write = 6.25, output = 25.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "claude-sonnet-5"
+lab = "Anthropic"
+family = "claude-sonnet"
+routes = ["anthropic"]
+released = "2026-06-29"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.2, cache_write = 2.5, output = 10.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+prompt_overhead = 0
+status = "usable"
+notes = "Terminus-2 text, reported not adapted: 6 empty replies after thinking in 28 replays (0 of 17 episode calls); respond tool and structured outputs cut its first-turn thinking (x0.59, x0.33) (notes/format_adapters.md)."
+
+[[model]]
+id = "claude-opus-4-8"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["anthropic"]
+released = "2026-05-28"
+tier = "legacy"
+open_weights = false
+price = { input = 5.0, cache_read = 0.5, cache_write = 6.25, output = 25.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+prompt_overhead = 0
+status = "usable"
+notes = "Omitting `thinking` runs without thinking; the gateway always sends adaptive."
+
+[[model]]
+id = "claude-opus-4-7"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["anthropic"]
+released = "2026-04-14"
+tier = "legacy"
+open_weights = false
+price = { input = 5.0, cache_read = 0.5, cache_write = 6.25, output = 25.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+prompt_overhead = 0
+status = "usable"
+notes = "Omitting `thinking` runs without thinking; the gateway always sends adaptive."
+
+[[model]]
+id = "claude-sonnet-4-6"
+lab = "Anthropic"
+family = "claude-sonnet"
+routes = ["anthropic"]
+released = "2026-02-17"
+tier = "legacy"
+open_weights = false
+price = { input = 3.0, cache_read = 0.3, cache_write = 3.75, output = 15.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "max"]
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "claude-opus-4-6"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["anthropic"]
+released = "2026-02-04"
+tier = "legacy"
+open_weights = false
+price = { input = 5.0, cache_read = 0.5, cache_write = 6.25, output = 25.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "max"]
+prompt_overhead = 0
+status = "usable"
+notes = "Model limitation (notes/roster_mock/anthropic.md 2.1): on its first turn it writes further Terminus JSON turns after its reply (3 of 3 replays, about 600 tokens; in the roster mock 29.5K visible tokens and 288 s, with 55 thinking tokens, so not adaptive thinking); Terminus runs only the first object."
+
+[[model]]
+id = "claude-opus-4-5-20251101"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["anthropic"]
+released = "2025-11-24"
+tier = "legacy"
+open_weights = false
+price = { input = 5.0, cache_read = 0.5, cache_write = 6.25, output = 25.0 }
+context = 200_000
+max_output = 64_000
+effort = "budget"
+levels = ["low", "medium", "high"]
+effort_param = true
+prompt_overhead = 37
+status = "usable"
+notes = "Pre-adaptive: extended thinking with budget_tokens, plus output_config.effort (low/medium/high)."
+
+[[model]]
+id = "claude-haiku-4-5-20251001"
+lab = "Anthropic"
+family = "claude-haiku"
+routes = ["anthropic"]
+released = "2025-10-15"
+tier = "legacy"
+open_weights = false
+price = { input = 1.0, cache_read = 0.1, cache_write = 1.25, output = 5.0 }
+context = 200_000
+max_output = 64_000
+effort = "budget"
+levels = ["low", "medium", "high"]
+prompt_overhead = 37
+status = "usable"
+notes = "Pre-adaptive: extended thinking with budget_tokens; no effort parameter."
+
+[[model]]
+id = "claude-sonnet-4-5-20250929"
+lab = "Anthropic"
+family = "claude-sonnet"
+routes = ["anthropic"]
+released = "2025-09-29"
+tier = "legacy"
+open_weights = false
+price = { input = 3.0, cache_read = 0.3, cache_write = 3.75, output = 15.0 }
+context = 200_000
+max_output = 64_000
+effort = "budget"
+levels = ["low", "medium", "high"]
+prompt_overhead = 37
+status = "usable"
+notes = "Deprecated, retires 2026-11-30. Pre-adaptive: budget_tokens, no effort parameter; 200K window (the 1M beta header is not sent)."
+
+[[model]]
+id = "claude-fable-5-2"
+lab = "Anthropic"
+family = "claude-fable"
+routes = ["anthropic"]
+released = "2026-11-09"
+tier = "flagship"
+open_weights = false
+price = { input = 8.0, cache_read = 0.2, cache_write = 10.0, output = 40.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+status = "broken:the direct API route answered HTTP 400 for this model; use anthropic/claude-fable-5.2 via OpenRouter"
+notes = "notes/model_roster.md (probe 2026-11-12)."
+
+[[model]]
+id = "anthropic/claude-fable-5.2"
+lab = "Anthropic"
+family = "claude-fable"
+routes = ["openrouter"]
+released = "2026-11-09"
+tier = "flagship"
+open_weights = false
+price = { input = 8.0, cache_read = 0.2, cache_write = 10.0, output = 40.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["anthropic"]
+interactions = [
+  "terminus-2: through OpenRouter OpenRouter sets thinking adaptive with display summarized, output_config effort high and max_tokens = the cell's cap (debug echo, fairness-r6); the kept thinking (the post-4.5 API default; a state echo measured +12 input tokens with the blocks resent) went with fewer thinking calls later in the roster rerun (Fable 5.1: later calls without thinking 1/8 -> 8/12 with the state resent; notes/roster_v2.md issue 9; fairness-r6 FR6-10)",
+]
+state_kept = "kept"
+upstream_sampling = { served_by = "Anthropic" }
+prompt_overhead = 0
+status = "usable"
+notes = "Anthropic's top tier; via OpenRouter (the direct API route was refused)."
+
+[[model]]
+id = "anthropic/claude-fable-5.1"
+lab = "Anthropic"
+family = "claude-fable"
+routes = ["openrouter"]
+released = "2026-09-01"
+tier = "legacy"
+open_weights = false
+price = { input = 10.0, cache_read = 0.25, cache_write = 12.5, output = 50.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["anthropic"]
+interactions = [
+  "terminus-2: through OpenRouter OpenRouter sets thinking adaptive with display summarized, output_config effort high and max_tokens = the cell's cap (debug echo, fairness-r6); the kept thinking (the post-4.5 API default; a state echo measured +12 input tokens with the blocks resent) went with fewer thinking calls later in the roster rerun (Fable 5.1: later calls without thinking 1/8 -> 8/12 with the state resent; notes/roster_v2.md issue 9; fairness-r6 FR6-10)",
+]
+upstream_sampling = { served_by = "Anthropic" }
+prompt_overhead = 0
+status = "usable"
+notes = "Like 5.2, the direct API route was refused, so via OpenRouter."
+
+[[model]]
+id = "anthropic/claude-fable-5"
+lab = "Anthropic"
+family = "claude-fable"
+routes = ["openrouter"]
+released = "2026-06-09"
+tier = "legacy"
+open_weights = false
+price = { input = 10.0, cache_read = 1.0, cache_write = 12.5, output = 50.0 }
+context = 1_000_000
+max_output = 128_000
+effort = "adaptive"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["anthropic"]
+interactions = [
+  "terminus-2: through OpenRouter OpenRouter sets thinking adaptive with display summarized, output_config effort high and max_tokens = the cell's cap (debug echo, fairness-r6); the kept thinking (the post-4.5 API default; a state echo measured +12 input tokens with the blocks resent) went with fewer thinking calls later in the roster rerun (Fable 5.1: later calls without thinking 1/8 -> 8/12 with the state resent; notes/roster_v2.md issue 9; fairness-r6 FR6-10)",
+]
+state_kept = "kept"
+upstream_sampling = { served_by = "Anthropic" }
+status = "usable"
+notes = "Like 5.2, the direct API route was refused, so via OpenRouter."
+
+[[model]]
+id = "anthropic/claude-opus-4.1"
+lab = "Anthropic"
+family = "claude-opus"
+routes = ["openrouter"]
+released = "2025-08-05"
+tier = "legacy"
+open_weights = false
+price = { input = 15.0, cache_read = 1.5, cache_write = 18.75, output = 75.0 }
+context = 200_000
+max_output = 32_000
+effort = "budget"
+levels = ["low", "medium", "high"]
+provider = ["amazon-bedrock"]
+cache_ttl = "5m"
+interactions = [
+  "Bedrock: 5-minute prompt cache only and about 20 output tok/s",
+  "terminus-2: by Anthropic's API default for models before Opus 4.5 the provider strips earlier turns' thinking blocks that Terminus-2 resends (Terminus-2 sends clear_thinking keep: all on the anthropic route only; this model is on OpenRouter, unverified whether OpenRouter forwards it), so its common-track reasoning state is not kept as Claude Code would keep it (fairness-r4 FR4-3)",
+]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Amazon Bedrock" }
+prompt_overhead = 0
+status = "usable"
+notes = "Retired from the Anthropic API on 2026-08-05; OpenRouter serves it only from Amazon Bedrock. OpenRouter turns reasoning.effort into a thinking budget. Provider property (roster mock, notes/roster_mock/anthropic.md 5): Bedrock streams about 20 output tok/s (median call 33 s; 63% of the 15-min episode inside LLM calls) and refuses the cache ttl, so only the 5-minute cache: a call after a `nas wait` over 5 min rewrites the prompt (about $1.5 more per miss at the 88K mean 4-h prompt; 10-30% misses add about $40-120 per 4-h episode, not in the projection). The only endpoint; reported, not fixed."
+
+# ================================================================================================
+# OpenAI: direct API (route openai, Responses)
+# ================================================================================================
+
+[[model]]
+id = "gpt-6.2-astra"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-11-17"
+tier = "flagship"
+open_weights = false
+price = { input = 8.0, cache_read = 0.4, cache_write = 10.0, output = 40.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+notes = "Added 2026-11-17 for round 2 of the OpenAI run (harness v1.1, tag bench-openai-v1.1: roster additions only, decided 2026-11-17; FROZEN_PROTOCOL.json freeze.roster_additions), modelled on gpt-6-astra: the same GPT-6.x settings (openai route, Responses API, text replies, reasoning context all_turns, max_input = window - max output, the long-context step at 272K). Prices as announced and as OpenRouter lists them on 2026-11-17 (cache write 1.25x input, the GPT-6 convention). A direct API probe (results/probe_gpt62_v11.jsonl) accepted effort low, medium, high, xhigh and max (none and minimal: 400) and answered the Terminus-2 prompt in its JSON command format at high; scripts/roster_check.py basic, tool, stream, terminus, chain and overhead passed (results/roster_check.jsonl; overhead measured 0). Terminus-2 sends it the same requests as gpt-6-astra, model id aside (tests/test_roster_additions.py)."
+
+[[model]]
+id = "gpt-6.2-sol"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-11-17"
+tier = "mid"
+open_weights = false
+price = { input = 2.0, cache_read = 0.1, cache_write = 2.5, output = 10.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+notes = "Added 2026-11-17 for round 2 of the OpenAI run (harness v1.1, tag bench-openai-v1.1: roster additions only, decided 2026-11-17; FROZEN_PROTOCOL.json freeze.roster_additions), modelled on gpt-6.1-sol: the same GPT-6.x settings (openai route, Responses API, text replies, reasoning context all_turns, max_input = window - max output, the long-context step at 272K). Prices as announced and as OpenRouter lists them on 2026-11-17 (cache write 1.25x input, the GPT-6 convention). A direct API probe (results/probe_gpt62_v11.jsonl) accepted effort low, medium, high, xhigh and max (none and minimal: 400) and answered the Terminus-2 prompt in its JSON command format at high; scripts/roster_check.py basic, tool, stream, terminus, chain and overhead passed (results/roster_check.jsonl; overhead measured 0). Terminus-2 sends it the same requests as gpt-6.1-sol, model id aside (tests/test_roster_additions.py)."
+
+[[model]]
+id = "gpt-6-astra"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-08-27"
+tier = "flagship"
+open_weights = false
+price = { input = 10.0, cache_read = 1.0, cache_write = 12.5, output = 50.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+notes = "The model in Anish's nas-alpaca run (Codex)."
+
+[[model]]
+id = "gpt-6.1-sol"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-09-27"
+tier = "mid"
+open_weights = false
+price = { input = 2.0, cache_read = 0.1, cache_write = 2.5, output = 10.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-6.1-terra"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-10-13"
+tier = "mid"
+open_weights = false
+price = { input = 1.0, cache_read = 0.05, cache_write = 1.25, output = 5.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+notes = "Cache write 1.25 (30-min retention; 2.50 for 12-h)."
+
+[[model]]
+id = "gpt-6-sol"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-09-14"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.2, cache_write = 2.5, output = 10.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-6-luna"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-09-14"
+tier = "small"
+open_weights = false
+price = { input = 0.1, cache_read = 0.01, cache_write = 0.125, output = 0.5 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.6-sol"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-06-23"
+tier = "legacy"
+open_weights = false
+price = { input = 4.0, cache_read = 0.4, cache_write = 5.0, output = 20.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+price_changes = [{ label = "promo until 2026-11-30", until = 2026-11-30, input = 3.2, cache_read = 0.32, cache_write = 4.0, output = 13.4 }]
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+notes = "Promo -20% input / -33% output until 2026-11-30: a dated price_changes row, so the gateway prices each call at the rate in effect on its date (the roster mock logged it at the base list price, about 26% above the bill; notes/roster_mock/openai.md 5)."
+
+[[model]]
+id = "gpt-5.6-terra"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-06-23"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.2, cache_write = 2.5, output = 12.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.6-luna"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-06-23"
+tier = "legacy"
+open_weights = false
+price = { input = 0.2, cache_read = 0.02, cache_write = 0.25, output = 1.2 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.5"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-04-22"
+tier = "legacy"
+open_weights = false
+price = { input = 5.0, cache_read = 0.5, cache_write = 5.0, output = 30.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.4"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-03-05"
+tier = "legacy"
+open_weights = false
+price = { input = 2.5, cache_read = 0.25, cache_write = 2.5, output = 15.0 }
+long_context = { threshold = 272_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_050_000
+max_input = 922_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.4-mini"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-03-14"
+tier = "legacy"
+open_weights = false
+price = { input = 0.75, cache_read = 0.075, cache_write = 0.75, output = 4.5 }
+context = 400_000
+max_input = 272_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+reasoning_context = "all_turns"
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.3-codex"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2026-02-08"
+tier = "legacy"
+open_weights = false
+price = { input = 1.75, cache_read = 0.175, cache_write = 1.75, output = 14.0 }
+context = 400_000
+max_input = 272_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+prompt_overhead = 0
+status = "usable"
+notes = "Last Codex-tuned model; deprecated."
+
+[[model]]
+id = "gpt-5.2"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2025-12-09"
+tier = "legacy"
+open_weights = false
+price = { input = 1.75, cache_read = 0.175, cache_write = 1.75, output = 14.0 }
+context = 400_000
+max_input = 272_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5.1"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2025-11-10"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.125, cache_write = 1.25, output = 10.0 }
+context = 400_000
+max_input = 272_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "gpt-5"
+lab = "OpenAI"
+family = "gpt"
+routes = ["openai"]
+released = "2025-08-05"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.125, cache_write = 1.25, output = 10.0 }
+context = 400_000
+max_input = 272_000
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "o3"
+lab = "OpenAI"
+family = "o-series"
+routes = ["openai"]
+released = "2025-04-09"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.5, cache_write = 2.0, output = 8.0 }
+context = 200_000
+max_output = 100_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+prompt_overhead = 0
+status = "usable"
+notes = "200K window: the common track compacts at 95,635 (adaptations.common_limits, since 2026-11-16; 170K in the roster mock). OpenAI's prompt cache is unreliable for o3 (notes/roster_mock/openai.md 5): 31% cache share in the roster mock against 76-95% for the other OpenAI cells; 7 of 11 follow-up calls read 0 cached tokens; a probe sending the same 3,429-token prompt 3 times got 0, 0, 3,328 cached tokens (also with a fixed prompt_cache_key; gpt-5.1 control 0, 3,200). Cost reported as measured: $23 central 4-h projection, against $12 at the lab-median cache share."
+
+# ================================================================================================
+# Google: Gemini via OpenRouter (Terminus-2) and the gateway's Gemini route (Gemini CLI)
+# ================================================================================================
+
+[[model]]
+id = "google/gemini-4-carbon"
+lab = "Google"
+family = "gemini-4"
+routes = ["openrouter", "gemini"]
+released = "2026-11-10"
+tier = "flagship"
+open_weights = false
+price = { input = 2.0, cache_read = 0.1, cache_write = 2.0, output = 10.0 }
+price_changes = [{ label = "from 2026-12-01", from = 2026-12-01, input = 4.0, cache_read = 0.2, cache_write = 4.0, output = 20.0 }]
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+adapters = ["reply_tool"]
+state_kept = "signature"
+upstream_sampling = { served_by = "Google AI Studio" }
+interactions = [
+  "terminus-2: the first soak on the common track (soak-r7-2h, 2 h): the slowest cell (median call 60 s, first byte 10.6 s, 75 output tok/s; mean reasoning 3,145 tokens per call) and implicit-cache misses on large calls: 4 large calls without a cache read, 27.6% of its API $ (one after a 5-min gap, 6.7%), cache share 74%; reported, the per-provider cache-loss term of the cost-model refit (notes/roster_report.md 1) includes it; sending cache breakpoints to Gemini on OpenRouter is left open (fairness-r6 FR6-6; hardening round 7, soak-r7 SOAK-R7-4)",
+]
+prompt_overhead = 31
+status = "usable"
+notes = "Intro price; $4 / $0.20 / $20 from 2026-12-01. Reply tool: replays usable 21/24 -> 20/24, every failure a provider 'blocked: OTHER' in every arm; MALFORMED_FUNCTION_CALL 19 -> 0; later-call reasoning 0 -> 2,306 tokens (notes/format_adapters.md). Terminus-2 provider blocks (roster mock, notes/roster_mock/google.md 2.2): Google's filters blocked an ordinary Terminus-2 conversation (13 of 22 and 8 of 16 calls, all served by AI Studio; both attempts voided). Choice (key rosterfix): retry later, then decide. The retry with the reasoning state sent back (roster-mock-rerun, 22:31 UTC) had 1 block in 19 calls (Vertex, 'blocked the request: SAFETY', 8 s lost; every call served by Vertex): clean under the void rule. So it stays on both tracks; if blocks recur, its scored episodes run on the native track (Gemini CLI, no blocks in 21 calls) only. Re-check before the full run (notes/roster_v2.md 8, issue 8)."
+
+[[model]]
+id = "google/gemini-4-argon"
+lab = "Google"
+family = "gemini-4"
+routes = ["openrouter", "gemini"]
+released = "2026-10-13"
+tier = "flagship"
+open_weights = false
+price = { input = 2.0, cache_read = 0.1, cache_write = 2.0, output = 10.0 }
+price_changes = [{ label = "from 2026-12-01", from = 2026-12-01, input = 4.0, cache_read = 0.2, cache_write = 4.0, output = 20.0 }]
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+adapters = ["reply_tool"]
+state_kept = "signature"
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 31
+status = "usable"
+notes = "Intro price; $4 / $0.20 / $20 from 2026-12-01. Safety false positive on a `cat` prompt (notes/model_roster.md). Reply tool: replays usable 23/24 -> 24/24 (MALFORMED 5 -> 0), later-call reasoning 11 -> 1,431 tokens (notes/format_adapters.md)."
+
+[[model]]
+id = "google/gemini-4-hydrogen"
+lab = "Google"
+family = "gemini-4"
+routes = ["openrouter", "gemini"]
+released = "2026-11-12"
+tier = "mid"
+open_weights = false
+price = { input = 1.5, cache_read = 0.075, cache_write = 1.5, output = 7.5 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["google-vertex", "google-ai-studio"]
+adapters = ["reply_tool"]
+interactions = [
+  "the implicit prompt cache misses or reads part of the prompt on about 20-40% of large calls after long waits (soak-r6-4h; 2-3% for Gemini 3.8 Flash; cost only; soak-r6 SOAK-R6-3)",
+]
+state_kept = "signature"
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 31
+status = "usable"
+notes = "Reply tool: replays usable 7/23 -> 23/24 (MALFORMED 16 -> 0), later-call reasoning 4 -> 916 tokens (notes/format_adapters.md). Reasoning state sent back with the reply tool (key rosterfix): paired live chains, tool with vs without the state (6 per arm): usable 46/48 vs 45/48, later reasoning x0.89 [0.58, 1.19]; no change (notes/format_adapters.md 12)."
+
+[[model]]
+id = "google/gemini-3.8-flash"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2026-09-02"
+tier = "small"
+open_weights = false
+price = { input = 0.75, cache_read = 0.075, cache_write = 0.75, output = 3.75 }
+price_changes = [{ label = "from 2027-01-01", from = 2027-01-01, input = 1.5, cache_read = 0.15, cache_write = 1.5, output = 7.5 }]
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+interactions = [
+  "terminus-2: at the real summarization trigger (soak-r6-4h, 230K) its summary step came back without reasoning, and 2 of its 19 answers steps on disk were a Terminus-JSON plan to look the answers up instead of answers (the harness interaction of the summarization's answers step; soak-r6 SOAK-R6-2, SOAK-R6-6)",
+]
+state_kept = "signature"
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+notes = "$1.50 / $7.50 from 2027-01-01. OpenRouter lists Vertex `us` at +10%. Terminus-2 text with the reasoning state sent back (key rosterfix; notes/format_adapters.md 12). Paired live chains (6 per arm, 8 calls): usable text 47/48 vs reply tool 42/48 (4 bad JSON, 2 prose), later calls with reasoning 36/36 in both (text without the state: 2 of 29 in the roster mock, and 16 empty error finishes in earlier text-only chains, none with the state); the tool parses worse, so text under the rule. Raw newlines in JSON strings are taken by the parser's auto-fix."
+
+[[model]]
+id = "google/gemini-3.7-flash"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2026-08-13"
+tier = "legacy"
+open_weights = false
+price = { input = 0.75, cache_read = 0.075, cache_write = 0.75, output = 3.75 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+notes = "Terminus-2 reply tool, required, kept after the reasoning-state fix (key rosterfix; notes/format_adapters.md 12): paired live chains with the state sent back in both arms (6 per arm, 8 calls): usable tool 41/48 vs text 40/48 (unescaped quotes in heredocs either way), later reasoning x0.90 [0.65, 1.29], later calls with reasoning 36/36 in both. First turns: in text 35 of 36 replies write further imagined turns after the JSON and 3 of 36 run past 10K tokens (whole imagined episodes); without those runaways the tool's first-turn reasoning is x0.96 [0.69, 1.31] (36 per arm), and the tool has none. Passes the rule; text fails reproducibly on first turns."
+adapters = ["reply_tool"]
+state_kept = "signature"
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "google/gemini-3.6-flash"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2026-07-21"
+tier = "legacy"
+open_weights = false
+price = { input = 0.75, cache_read = 0.075, cache_write = 0.75, output = 3.75 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+adapters = ["reply_tool"]
+notes = "Terminus-2 text replies end MALFORMED_FUNCTION_CALL in 4 of 5 first turns (like Gemini 4); with the reply tool 4 of 4 parse (scratch/roster/terminus_trials.jsonl). Replays: usable 20/24 -> 22/24, later-call reasoning 11 -> 405 tokens (x37), first turn x0.95 [0.53, 1.81] (notes/format_adapters.md). Reasoning state sent back with the reply tool (key rosterfix): paired live chains, tool with vs without the state (6 per arm): usable 43/48 vs 40/48, later reasoning x1.09 [0.82, 1.39]; no change (notes/format_adapters.md 12)."
+state_kept = "signature"
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "google/gemini-3.5-flash"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2026-05-19"
+tier = "legacy"
+open_weights = false
+price = { input = 1.5, cache_read = 0.15, cache_write = 1.5, output = 9.0 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+state_kept = "signature"
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+notes = "Terminus-2 text with the reasoning state sent back (key rosterfix; notes/format_adapters.md 12). Its reply tool (fmt-implement) mainly restored later-turn reasoning, which text mode had lost because Terminus-2 dropped the thought signatures; with them sent back, paired live chains (6 per arm, 8 calls): usable text 47/48 vs reply tool 45/48, later calls with reasoning 36/36 in both, later reasoning tool/text x1.30 [0.75, 2.12]; the tool parses no better, so text (the default) under the rule. Earlier: text without the state 0 of 16 later calls reasoned (roster mock)."
+
+[[model]]
+id = "google/gemini-3.5-flash-lite"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2026-07-21"
+tier = "legacy"
+open_weights = false
+price = { input = 0.3, cache_read = 0.03, cache_write = 0.3, output = 2.5 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+adapters = ["reply_tool"]
+interactions = [
+  "terminus-2: reasons on few later calls, even with the reasoning state sent back (notes/format_adapters.md 12)",
+]
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+notes = "OpenRouter's default effort for it is `minimal`. Terminus-2 reply tool, required, kept after the reasoning-state fix (key rosterfix; notes/format_adapters.md 12): paired live chains with the state sent back in both arms (6 per arm, 8 calls): usable tool 48/48 vs text 45/48; later calls with reasoning tool 22/36 vs text 7/36, later reasoning x4.37 [1.72, inf]; first turns (no history, so the state plays no part) x0.92 [0.78, 1.11] over 36 samples per arm (design replays x0.93 [0.82, 1.07]). Text mode stays without reasoning on most later calls even with the thought signatures back, and the tool parses at least as well, so it passes the rule."
+
+[[model]]
+id = "google/gemini-3.1-pro-preview"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2026-02-19"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.2, cache_write = 2.0, output = 12.0 }
+long_context = { threshold = 200_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+notes = "Last Gemini 'Pro'; prompts over 200K bill 2x input / 1.5x output. Terminus-2 text (no adapter; the Gemini 3+/4 family rule dropped for it): text replies parse (replays 96/96, episode 0 of 6 lost), and the reply tool cut later-turn reasoning x0.77 [0.60, 0.94] in paired replays (pilot episode 2,406 -> 859 per later call) (notes/format_adapters.md)."
+
+[[model]]
+id = "google/gemini-3-flash-preview"
+lab = "Google"
+family = "gemini-3"
+routes = ["openrouter", "gemini"]
+released = "2025-12-17"
+tier = "legacy"
+open_weights = false
+price = { input = 0.5, cache_read = 0.05, cache_write = 0.5, output = 3.0 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["google-vertex", "google-ai-studio"]
+upstream_sampling = { served_by = "Google" }
+prompt_overhead = 0
+status = "usable"
+notes = "Terminus-2 text (no adapter; the Gemini 3+/4 family rule dropped for it): text replies parse (replays 96/96, episode 0 of 10 lost), and the reply tool halved first-turn reasoning, x0.45 [0.30, 0.63] (10 of 48 first turns without reasoning vs 0 of 48), with no text runaways to explain it (notes/format_adapters.md)."
+
+[[model]]
+id = "google/gemini-2.5-pro"
+lab = "Google"
+family = "gemini-2.5"
+routes = ["openrouter", "gemini"]
+released = "2025-06-17"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.125, cache_write = 1.25, output = 10.0 }
+long_context = { threshold = 200_000, input_mult = 2.0, output_mult = 1.5 }
+context = 1_048_576
+max_output = 65_536
+effort = "budget"
+levels = ["low", "medium", "high"]
+provider = ["google-ai-studio"]
+upstream_sampling = { served_by = "Google AI Studio" }
+prompt_overhead = 0
+status = "usable"
+notes = "Thinking budget (OpenRouter maps reasoning.effort to it); only Google AI Studio serves it. Prompts over 200K bill 2x input / 1.5x output. Terminus-2 text (no adapter): with the reply tool only 2 of 24 replays were usable (prose in `text`) and first-turn reasoning fell x0.31 (notes/format_adapters.md)."
+
+# ================================================================================================
+# Other labs via OpenRouter (route openrouter; Terminus-2 and other non-vendor scaffolds)
+# ================================================================================================
+
+[[model]]
+id = "deepseek/deepseek-v4.1-flash-1017"
+lab = "DeepSeek"
+family = "deepseek-v4"
+routes = ["openrouter"]
+released = "2026-10-17"
+tier = "small"
+open_weights = true
+price = { input = 0.105, cache_read = 0.0021, cache_write = 0.105, output = 0.42 }
+context = 1_000_000
+max_output = 393_216
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["alibaba"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 31
+status = "usable"
+notes = "Alibaba prices halve 14:00-24:00 UTC; listed at the off-peak price at fetch time (16:50 UTC), peak price is about 2x. Billed exactly this price at 18:43 UTC (off-peak; notes/roster_mock/cn1.md P1): outside 14:00-24:00 UTC expect up to about 2x."
+
+[[model]]
+id = "deepseek/deepseek-v4.1-flash"
+lab = "DeepSeek"
+family = "deepseek-v4"
+routes = ["openrouter"]
+released = "2026-09-10"
+tier = "small"
+open_weights = true
+price = { input = 0.21, cache_read = 0.0042, cache_write = 0.21, output = 0.84 }
+context = 1_000_000
+max_output = 393_216
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["alibaba"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 31
+status = "usable"
+notes = "Alibaba prices halve 14:00-24:00 UTC (peak price listed). Billed by the hour (roster mock, notes/roster_mock/cn1.md P1): at 18:43 UTC (off-peak) it billed 0.50x this price; projections use the billed rates; outside 14:00-24:00 UTC expect this list price (roster_v2 open issue 4)."
+
+[[model]]
+id = "deepseek/deepseek-v4-pro-0813"
+lab = "DeepSeek"
+family = "deepseek-v4"
+routes = ["openrouter"]
+released = "2026-08-12"
+tier = "flagship"
+open_weights = true
+price = { input = 1.122, cache_read = 0.1122, cache_write = 1.122, output = 3.366 }
+context = 1_000_000
+max_output = 393_216
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["alibaba"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba", temperature = 1, top_p = 1 }
+prompt_overhead = 84
+status = "usable"
+notes = "Alibaba prices halve 14:00-24:00 UTC (peak price listed). Billed 0.588x this price at 18:43 UTC (off-peak; notes/roster_mock/cn1.md P1); outside 14:00-24:00 UTC expect this list price."
+
+[[model]]
+id = "deepseek/deepseek-v4-flash-0731"
+lab = "DeepSeek"
+family = "deepseek-v4"
+routes = ["openrouter"]
+released = "2026-07-31"
+tier = "legacy"
+open_weights = true
+price = { input = 0.176, cache_read = 0.0176, cache_write = 0.176, output = 0.528 }
+context = 1_000_000
+max_output = 393_216
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["alibaba"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 84
+status = "usable"
+notes = "Alibaba prices halve 14:00-24:00 UTC; listed at the off-peak price at fetch time, peak price is about 2x. Billed exactly this price at 18:43 UTC (off-peak; notes/roster_mock/cn1.md P1): outside 14:00-24:00 UTC expect up to about 2x."
+
+[[model]]
+id = "deepseek/deepseek-v4-pro"
+lab = "DeepSeek"
+family = "deepseek-v4"
+routes = ["openrouter"]
+released = "2026-04-24"
+tier = "legacy"
+open_weights = true
+price = { input = 1.416, cache_read = 0.118, cache_write = 1.416, output = 2.832 }
+context = 1_000_000
+max_output = 393_216
+effort = "reasoning_effort"
+levels = ["high", "xhigh"]
+provider = ["alibaba"]
+precision = "fp8"
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba", temperature = 1, top_p = 1 }
+prompt_overhead = 0
+status = "usable"
+notes = "Alibaba fp8 endpoint; prices may halve 14:00-24:00 UTC (listed at fetch time). Billed exactly this price at 18:43 UTC (off-peak; notes/roster_mock/cn1.md P1): outside 14:00-24:00 UTC expect up to about 2x."
+
+[[model]]
+id = "deepseek/deepseek-v4-flash"
+lab = "DeepSeek"
+family = "deepseek-v4"
+routes = ["openrouter"]
+released = "2026-04-24"
+tier = "legacy"
+open_weights = true
+price = { input = 0.09, cache_read = 0.018, cache_write = 0.09, output = 0.18 }
+context = 1_048_576
+max_output = 393_216
+effort = "reasoning_effort"
+levels = ["high", "xhigh"]
+provider = ["deepinfra"]
+precision = "fp8"
+state_kept = "dropped"
+upstream_sampling = { served_by = "DeepInfra" }
+prompt_overhead = 0
+status = "usable"
+notes = "No Alibaba endpoint: DeepInfra fp8."
+
+[[model]]
+id = "moonshotai/kimi-k3.1-pro"
+lab = "Moonshot AI"
+family = "kimi"
+routes = ["openrouter"]
+released = "2026-10-23"
+tier = "flagship"
+open_weights = true
+price = { input = 2.0, cache_read = 0.2, cache_write = 2.0, output = 10.0 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["moonshotai"]
+interactions = [
+  "Moonshot's implicit prompt cache is shorter than the job-paced waits: in soak-r6-4h about every call after a wait of 5 min or more missed it (a provider property, cost only; soak-r6 SOAK-R6-3; the checker's `uncached_after_gap_*` counts them)",
+]
+state_kept = "kept"
+upstream_sampling = { served_by = "Moonshot AI" }
+prompt_overhead = 87
+status = "usable"
+precision = "MXFP4"
+notes = "Standard mxfp4 endpoint (not `highspeed`)."
+
+[[model]]
+id = "moonshotai/kimi-k3"
+lab = "Moonshot AI"
+family = "kimi"
+routes = ["openrouter"]
+released = "2026-07-16"
+tier = "legacy"
+open_weights = true
+price = { input = 3.0, cache_read = 0.3, cache_write = 3.0, output = 15.0 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["moonshotai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Moonshot AI" }
+prompt_overhead = 87
+status = "usable"
+
+[[model]]
+id = "moonshotai/kimi-k2.7-code"
+lab = "Moonshot AI"
+family = "kimi"
+routes = ["openrouter"]
+released = "2026-06-12"
+tier = "legacy"
+open_weights = true
+price = { input = 0.95, cache_read = 0.19, cache_write = 0.95, output = 4.0 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["moonshotai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Moonshot AI" }
+prompt_overhead = 0
+status = "usable"
+notes = "Coding-tuned K2.7; reasoning always on."
+
+[[model]]
+id = "moonshotai/kimi-k2.6"
+lab = "Moonshot AI"
+family = "kimi"
+routes = ["openrouter"]
+released = "2026-04-20"
+tier = "legacy"
+open_weights = true
+price = { input = 0.95, cache_read = 0.16, cache_write = 0.95, output = 4.0 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["moonshotai"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Moonshot AI" }
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "moonshotai/kimi-k2.5"
+lab = "Moonshot AI"
+family = "kimi"
+routes = ["openrouter"]
+released = "2026-01-27"
+tier = "legacy"
+open_weights = true
+price = { input = 0.5, cache_read = 0.15, cache_write = 0.5, output = 2.5 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["siliconflow"]
+cap_scope = "reply"
+precision = "int4"
+interactions = [
+  "slow endpoint: SiliconFlow serves 23-30 tok/s (median call 44 s)",
+]
+state_kept = "dropped"
+upstream_sampling = { served_by = "SiliconFlow" }
+prompt_overhead = 0
+status = "usable"
+notes = "No Moonshot endpoint: SiliconFlow int4 (the release precision). Slow endpoint (roster mock, notes/roster_mock/cn1.md P3): SiliconFlow serves it at 23-30 tok/s (median call 44 s, max 205 s; first job at T+9.1 min), against 43-50 tok/s for Moonshot's own K2.6/K2.7; the chosen endpoint, no errors."
+
+[[model]]
+id = "moonshotai/kimi-k2-thinking"
+lab = "Moonshot AI"
+family = "kimi"
+routes = ["openrouter"]
+released = "2025-11-06"
+tier = "legacy"
+open_weights = true
+price = { input = 0.6, cache_read = 0.15, cache_write = 0.6, output = 2.5 }
+context = 262_144
+max_output = 98_304
+effort = "on_off"
+levels = ["high"]
+provider = ["novita"]
+cap_scope = "reply"
+precision = "bf16"
+state_kept = "dropped"
+upstream_sampling = { served_by = "Novita" }
+prompt_overhead = 0
+status = "usable"
+notes = "Only Novita serves it (bf16)."
+
+[[model]]
+id = "z-ai/glm-5.3"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-08-18"
+tier = "flagship"
+open_weights = true
+price = { input = 1.4, cache_read = 0.26, cache_write = 1.4, output = 4.4 }
+context = 1_048_576
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["z-ai"]
+precision = "fp8"
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+status = "usable"
+notes = "Z.AI fp8; Alibaba's listing includes the `prime` SKU at 2x."
+
+[[model]]
+id = "z-ai/glm-5.3-prime"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-09-23"
+tier = "other"
+open_weights = false
+price = { input = 2.8, cache_read = 0.56, cache_write = 2.8, output = 8.8 }
+context = 1_000_000
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["alibaba"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Alibaba", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+status = "usable"
+notes = "Alibaba's high-speed SKU of the GLM 5.3 weights (2x price); same weights as z-ai/glm-5.3."
+
+[[model]]
+id = "z-ai/glm-5.3-flashx"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-09-18"
+tier = "mid"
+open_weights = false
+price = { input = 0.37, cache_read = 0.075, cache_write = 0.37, output = 1.25 }
+context = 1_048_576
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["z-ai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+
+[[model]]
+id = "z-ai/glm-5.3-flash"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-08-26"
+tier = "small"
+open_weights = true
+price = { input = 0.15, cache_read = 0.03, cache_write = 0.15, output = 0.5 }
+context = 1_048_576
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "high", "max"]
+provider = ["z-ai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+
+[[model]]
+id = "z-ai/glm-5.2"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-06-16"
+tier = "legacy"
+open_weights = true
+price = { input = 1.4, cache_read = 0.26, cache_write = 1.4, output = 4.4 }
+context = 1_048_576
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["high", "xhigh"]
+provider = ["z-ai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+
+[[model]]
+id = "z-ai/glm-5.1"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-04-07"
+tier = "legacy"
+open_weights = true
+price = { input = 1.4, cache_read = 0.26, cache_write = 1.4, output = 4.4 }
+context = 202_752
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["z-ai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "202,752-token window: the common track compacts at 97,148 (adaptations.common_limits, since 2026-11-16; 172,339 before fairness-r1)."
+
+[[model]]
+id = "z-ai/glm-5"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2026-02-11"
+tier = "legacy"
+open_weights = true
+price = { input = 1.0, cache_read = 0.2, cache_write = 1.0, output = 3.2 }
+context = 202_752
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["z-ai"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "202,752-token window: the common track compacts at 97,148 (adaptations.common_limits, since 2026-11-16; 172,339 before fairness-r1)."
+
+[[model]]
+id = "z-ai/glm-4.7"
+lab = "Zhipu AI"
+family = "glm"
+routes = ["openrouter"]
+released = "2025-12-22"
+tier = "legacy"
+open_weights = true
+price = { input = 0.6, cache_read = 0.11, cache_write = 0.6, output = 2.2 }
+context = 202_752
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["z-ai"]
+precision = "fp4"
+state_kept = "kept"
+upstream_sampling = { served_by = "Z.AI", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+status = "usable"
+notes = "Z.AI serves it at fp4; 202,752-token window."
+
+[[model]]
+id = "xiaomi/mimo-v2.6-pro"
+lab = "Xiaomi"
+family = "mimo"
+routes = ["openrouter"]
+released = "2026-09-21"
+tier = "flagship"
+open_weights = true
+price = { input = 0.435, cache_read = 0.0036, cache_write = 0.435, output = 0.87 }
+context = 1_048_576
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["xiaomi"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Xiaomi", temperature = 1, top_p = 0.95, frequency_penalty = 0 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "No effort parameter: high = reasoning on."
+
+[[model]]
+id = "xiaomi/mimo-v2.6-flash"
+lab = "Xiaomi"
+family = "mimo"
+routes = ["openrouter"]
+released = "2026-09-21"
+tier = "small"
+open_weights = true
+price = { input = 0.14, cache_read = 0.0028, cache_write = 0.14, output = 0.28 }
+context = 1_048_576
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["xiaomi"]
+interactions = [
+  "slow endpoint: about 26 tok/s on Xiaomi's endpoint (first reply 187 s)",
+]
+state_kept = "kept"
+upstream_sampling = { served_by = "Xiaomi", temperature = 1, top_p = 0.95, frequency_penalty = 0 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "No effort parameter: high = reasoning on. Slow first turns on Xiaomi's endpoint (about 26 tok/s; first reply 187 s, first command at T+3.2 min; notes/roster_mock/cn2.md P3): a provider property, not a fault."
+
+[[model]]
+id = "xiaomi/mimo-v2.5-pro"
+lab = "Xiaomi"
+family = "mimo"
+routes = ["openrouter"]
+released = "2026-04-22"
+tier = "legacy"
+open_weights = true
+price = { input = 0.48, cache_read = 0.096, cache_write = 0.48, output = 1.8 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["digitalocean"]
+interactions = [
+  "the endpoint reports no reasoning tokens (calls logged as reasoning not reported)",
+]
+state_kept = "dropped"
+upstream_sampling = { served_by = "DigitalOcean", temperature = 1, top_p = 0.95 }
+prompt_overhead = 252
+status = "usable"
+notes = "No Xiaomi endpoint. DigitalOcean (262,144-token window): AtlasCloud ignores the reasoning switch (0 reasoning tokens, no reasoning text). OpenRouter reports 0 reasoning tokens on 23 of 24 episode calls although every reply carries reasoning text (43-15,798 characters); the reasoning is in the output count and the cost matches list price. Since key rosterfix the gateway logs such calls as reasoning not reported (tokens.reasoning None, reasoning_reported false; notes/roster_mock/cn2.md P2)."
+
+[[model]]
+id = "xiaomi/mimo-v2.5"
+lab = "Xiaomi"
+family = "mimo"
+routes = ["openrouter"]
+released = "2026-04-22"
+tier = "legacy"
+open_weights = true
+price = { input = 0.4, cache_read = 0.08, cache_write = 0.4, output = 2.0 }
+context = 1_000_000
+max_output = 65_536
+effort = "on_off"
+levels = ["high"]
+provider = ["venice"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Venice", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+status = "broken:provider-limited: its only endpoint (Venice) is too slow for the episode clock: 150-248 s per reply and 4 replies in a 15-minute roster-mock episode (10.5 s to first byte on every call, 12-25 tok/s, one 429); roster_check pace: 14.7 tok/s, a 2,000-token reply projected at 146 s (> 120 s). MiMo V2.6 Pro and V2.6 Flash cover the lab"
+notes = "Only Venice serves it (fp8); Venice answered 429 'temporarily rate-limited upstream' to one direct probe."
+
+[[model]]
+id = "meta/muse-wonder"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-10-12"
+tier = "flagship"
+open_weights = false
+price = { input = 4.0, cache_read = 0.2, cache_write = 4.0, output = 20.0 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["meta"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Meta" }
+prompt_overhead = 0
+status = "usable"
+
+[[model]]
+id = "meta/muse-spark-1.3"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-09-02"
+tier = "mid"
+open_weights = false
+price = { input = 1.25, cache_read = 0.15, cache_write = 1.25, output = 4.25 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["meta"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Meta" }
+prompt_overhead = 0
+status = "usable"
+notes = "Meta's endpoint caches intermittently (roster mock, notes/roster_mock/west.md P5): 32% of prompt tokens read from cache (Spark 1.2 56%, 1.1 68%, Wonder 93%), misses seconds apart; cost only, projections use the measured share."
+
+[[model]]
+id = "meta/muse-spark-1.2"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-08-05"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.15, cache_write = 1.25, output = 4.25 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["meta"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Meta" }
+prompt_overhead = 0
+status = "usable"
+notes = "Cache share 56% on Meta's best-effort cache (notes/roster_mock/west.md P5)."
+
+[[model]]
+id = "meta/muse-spark-1.1"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-07-16"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.15, cache_write = 1.25, output = 4.25 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["meta"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Meta" }
+prompt_overhead = 0
+status = "usable"
+notes = "Cache share 68% on Meta's best-effort cache (notes/roster_mock/west.md P5)."
+
+[[model]]
+id = "meta/muse-ember"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-11-09"
+tier = "small"
+open_weights = false
+price = { input = 0.1, cache_read = 0.004, cache_write = 0.125, output = 0.5 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["meta"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Meta" }
+prompt_overhead = 0
+status = "usable"
+notes = "Meta's endpoint bills cache writes (0.125) and has no implicit caching flag."
+
+[[model]]
+id = "meta/muse-spark-open"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-10-15"
+tier = "other"
+open_weights = true
+price = { input = 1.25, cache_read = 0.15, cache_write = 1.25, output = 4.25 }
+context = 1_048_576
+max_output = 943_718
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["together"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Together" }
+prompt_overhead = 145
+status = "usable"
+notes = "Open-weight coding model (816B-A42B); no Meta endpoint, Together."
+
+[[model]]
+id = "meta/muse-glimmer-30b"
+lab = "Meta"
+family = "muse"
+routes = ["openrouter"]
+released = "2026-08-09"
+tier = "small"
+open_weights = true
+price = { input = 0.3, cache_read = 0.04, cache_write = 0.3, output = 1.2 }
+context = 131_072
+max_output = 16_384
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["deepinfra"]
+precision = "bf16"
+state_kept = "kept"
+upstream_sampling = { served_by = "DeepInfra", temperature = 1, top_p = 0.95, top_k = 64 }
+prompt_overhead = 57
+status = "usable"
+notes = "Only DeepInfra (bf16): 131,072-token window, 16,384-token replies. DeepInfra's shared pool overloads (429 engine_overloaded; roster mock attempt 1 lost 109 s and was voided by hand, the rerun had 4 more 429s): the only endpoint, so the cell relies on the void-and-rerun rule, whose lost-time measure now counts each run of failures from its first failure to the next answered call (key rosterfix; notes/roster_mock/west.md H1, P1)."
+
+[[model]]
+id = "qwen/qwen3.8-max-prime"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-09-23"
+tier = "flagship"
+open_weights = false
+price = { input = 4.0, cache_read = 0.5, cache_write = 4.0, output = 12.0 }
+context = 1_000_000
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["alibaba"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 61
+status = "usable"
+notes = "High-throughput SKU of Qwen3.8 Max; only Alibaba."
+
+[[model]]
+id = "qwen/qwen3.8-max-0902"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-09-03"
+tier = "flagship"
+open_weights = false
+price = { input = 2.0, cache_read = 0.25, cache_write = 2.0, output = 6.0 }
+context = 1_000_000
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["alibaba/us-east-1"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 61
+status = "usable"
+notes = "Pinned to the `alibaba/us-east-1` endpoint (OpenRouter honours endpoint tags): it has implicit prompt caching, Alibaba's base endpoint only explicit cache_control, which Terminus-2 sends only for Claude."
+
+[[model]]
+id = "qwen/qwen3.8-2.4t-a95b"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-08-12"
+tier = "other"
+open_weights = true
+price = { input = 2.0, cache_read = 0.25, cache_write = 2.5, output = 6.0 }
+context = 1_000_000
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+effort_map = { high = "medium" }
+provider = ["alibaba"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "Alibaba", temperature = 1, top_p = 0.95, top_k = 20 }
+prompt_overhead = 0
+status = "usable"
+notes = "Open-weight 2.4T MoE. OpenRouter lists efforts low/medium/xhigh and clamps `high` to medium: with reasoning {effort: high} Alibaba received reasoning_effort \"medium\" (fairness-r6 FR6-1, debug.echo_upstream_body; scratch/fairness-r6/effort_echo.jsonl), so the gateway sends medium (effort_map) and the cell is reported as medium (pinned high)."
+
+[[model]]
+id = "qwen/qwen3.8-27b"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-08-14"
+tier = "small"
+open_weights = true
+price = { input = 0.15, cache_read = 0.0375, cache_write = 0.15, output = 1.875 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["deepinfra"]
+precision = "bf16"
+interactions = [
+  "effort sent upstream: OpenRouter's request to DeepInfra carries reasoning {enabled: true, effort: medium} for the pinned high (security-r4 SEC-R4-5, debug echo), so since hardening round 7 the gateway sends medium itself (effort_map high -> medium; fairness-r7 FR7-5) and the cell is reported as medium (pinned high); whether DeepInfra grades effort for this on/off model is not measured. The other DeepInfra models were measured in fairness-r6 (FR6-1): Nemotron 3.5 Lightning and Super VL get {enabled: true}, Nemotron 3 Ultra and DeepSeek V4 Flash effort high, Nemotron 3 Super medium (now effort_map high -> medium)",
+]
+state_kept = "kept"
+effort_map = { high = "medium" }
+upstream_sampling = { served_by = "DeepInfra", temperature = 1, top_p = 0.95, top_k = 20 }
+prompt_overhead = 0
+status = "usable"
+notes = "DeepInfra bf16 (Alibaba has no implicit caching); on/off there; DeepInfra price carries a 25% discount."
+
+[[model]]
+id = "qwen/qwen3.8-flash"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-08-26"
+tier = "small"
+open_weights = true
+price = { input = 0.15, cache_read = 0.016, cache_write = 0.15, output = 0.47 }
+context = 1_000_000
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["alibaba/us-east-1"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 61
+status = "usable"
+notes = "Pinned to the `alibaba/us-east-1` endpoint (OpenRouter honours endpoint tags): it has implicit prompt caching, Alibaba's base endpoint only explicit cache_control, which Terminus-2 sends only for Claude."
+
+[[model]]
+id = "qwen/qwen3.7-max"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-05-21"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.4, cache_write = 2.0, output = 6.0 }
+context = 1_000_000
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["alibaba/us-east-1"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 0
+status = "usable"
+notes = "Pinned to the `alibaba/us-east-1` endpoint (OpenRouter honours endpoint tags): it has implicit prompt caching, Alibaba's base endpoint only explicit cache_control, which Terminus-2 sends only for Claude. The base endpoint lists 1.475 / 4.425."
+
+[[model]]
+id = "qwen/qwen3.7-plus"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-06-03"
+tier = "legacy"
+open_weights = false
+price = { input = 0.32, cache_read = 0.064, cache_write = 0.4, output = 1.28 }
+context = 1_000_000
+max_output = 131_072
+effort = "on_off"
+levels = ["high"]
+provider = ["alibaba"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 0
+status = "usable"
+notes = "Implicit prompt caching on the base `alibaba` endpoint after all: in the roster mock 7 of 12 calls read from cache (54% of prompt tokens), billed at the 0.064 cache price (notes/roster_mock/cn2.md; the earlier note said no caching). Qwen3.8 Max Prime (87%) and Qwen3.8 2.4T (85%) also cache there; Qwen3.6 Plus does not (0%)."
+
+[[model]]
+id = "qwen/qwen3.6-plus"
+lab = "Alibaba Qwen"
+family = "qwen"
+routes = ["openrouter"]
+released = "2026-04-02"
+tier = "legacy"
+open_weights = false
+price = { input = 0.325, cache_read = 0.325, cache_write = 0.40625, output = 1.95 }
+context = 1_000_000
+max_output = 65_536
+effort = "on_off"
+levels = ["high"]
+provider = ["alibaba"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Alibaba" }
+prompt_overhead = 0
+status = "usable"
+notes = "Only Alibaba's base endpoint, without implicit prompt caching: every call bills the full prompt. Confirmed in the roster mock: 0% of prompt tokens read from cache (notes/roster_mock/cn2.md)."
+
+[[model]]
+id = "minimax/minimax-m3.1-flash"
+lab = "MiniMax"
+family = "minimax"
+routes = ["openrouter"]
+released = "2026-10-19"
+tier = "small"
+open_weights = true
+price = { input = 0.075, cache_read = 0.0075, cache_write = 0.075, output = 0.3 }
+context = 1_048_576
+max_output = 524_288
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh", "max"]
+provider = ["minimax"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Minimax" }
+prompt_overhead = 203
+status = "usable"
+
+[[model]]
+id = "minimax/minimax-m3"
+lab = "MiniMax"
+family = "minimax"
+routes = ["openrouter"]
+released = "2026-05-31"
+tier = "flagship"
+open_weights = true
+price = { input = 0.3, cache_read = 0.06, cache_write = 0.3, output = 1.2 }
+context = 524_288
+max_output = 512_000
+effort = "on_off"
+levels = ["high"]
+provider = ["minimax"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Minimax", temperature = 1, top_p = 0.95 }
+prompt_overhead = 199
+status = "usable"
+notes = "No effort parameter: high = reasoning on."
+
+[[model]]
+id = "minimax/minimax-m2.7"
+lab = "MiniMax"
+family = "minimax"
+routes = ["openrouter"]
+released = "2026-03-18"
+tier = "legacy"
+open_weights = true
+price = { input = 0.21, cache_read = 0.042, cache_write = 0.21, output = 0.84 }
+context = 196_608
+max_output = 176_947
+effort = "on_off"
+levels = ["high"]
+provider = ["gmicloud"]
+precision = "fp8"
+state_kept = "dropped"
+upstream_sampling = { served_by = "GMICloud", temperature = 1, top_p = 0.95 }
+prompt_overhead = 44
+status = "usable"
+notes = "No MiniMax endpoint: GMICloud fp8. 196,608-token window."
+
+[[model]]
+id = "minimax/minimax-m2.5"
+lab = "MiniMax"
+family = "minimax"
+routes = ["openrouter"]
+released = "2026-02-12"
+tier = "legacy"
+open_weights = true
+price = { input = 0.3, cache_read = 0.03, cache_write = 0.3, output = 1.2 }
+context = 196_608
+max_output = 176_947
+effort = "on_off"
+levels = ["high"]
+provider = ["gmicloud"]
+precision = "fp8"
+state_kept = "dropped"
+upstream_sampling = { served_by = "GMICloud", temperature = 1, top_p = 0.95 }
+prompt_overhead = 44
+status = "usable"
+notes = "No MiniMax endpoint: GMICloud fp8. 196,608-token window."
+
+[[model]]
+id = "x-ai/grok-4.7"
+lab = "xAI"
+family = "grok"
+routes = ["openrouter"]
+released = "2026-09-21"
+tier = "flagship"
+open_weights = false
+price = { input = 2.0, cache_read = 0.5, cache_write = 2.0, output = 6.0 }
+long_context = { threshold = 200_000, input_mult = 2.0, output_mult = 2.0 }
+context = 500_000
+max_output = 450_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["xai"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "xAI", temperature = 0.7, top_p = 0.95 }
+prompt_overhead = 1243
+status = "usable"
+notes = "Prompts over 200K tokens bill 2x. Reasoning state (key rosterfix; notes/format_adapters.md 12): Terminus-2 dropped its reasoning_details, and it then reasoned only on early turns (notes/pilot_diverse.md 9.3; roster mock 4 of 18 calls). With the state sent back, paired live chains (6 per arm, 8 calls): later calls with reasoning 36/36 vs 13/36, later reasoning x2.16 [1.38, 5.04], usable 48/48 vs 47/48."
+
+[[model]]
+id = "x-ai/grok-4.6"
+lab = "xAI"
+family = "grok"
+routes = ["openrouter"]
+released = "2026-08-12"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.5, cache_write = 2.0, output = 6.0 }
+context = 500_000
+max_output = 450_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high", "xhigh"]
+provider = ["xai"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "xAI" }
+prompt_overhead = 207
+status = "usable"
+
+[[model]]
+id = "x-ai/grok-4.5"
+lab = "xAI"
+family = "grok"
+routes = ["openrouter"]
+released = "2026-07-08"
+tier = "legacy"
+open_weights = false
+price = { input = 2.0, cache_read = 0.3, cache_write = 2.0, output = 6.0 }
+context = 500_000
+max_output = 450_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["xai"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "xAI" }
+prompt_overhead = 207
+status = "usable"
+
+[[model]]
+id = "x-ai/grok-4.3"
+lab = "xAI"
+family = "grok"
+routes = ["openrouter"]
+released = "2026-04-30"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.2, cache_write = 1.25, output = 2.5 }
+context = 1_000_000
+max_output = 900_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["xai"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "xAI" }
+prompt_overhead = 187
+status = "usable"
+
+[[model]]
+id = "x-ai/grok-4.20"
+lab = "xAI"
+family = "grok"
+routes = ["openrouter"]
+released = "2026-03-31"
+tier = "legacy"
+open_weights = false
+price = { input = 1.25, cache_read = 0.2, cache_write = 1.25, output = 2.5 }
+context = 2_000_000
+max_output = 1_800_000
+effort = "on_off"
+levels = ["high"]
+provider = ["xai"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "xAI" }
+prompt_overhead = 187
+status = "usable"
+notes = "Reasoning optional, off by default: the gateway's reasoning.effort turns it on."
+
+[[model]]
+id = "x-ai/grok-build-0.1"
+lab = "xAI"
+family = "grok"
+routes = ["openrouter"]
+released = "2026-05-20"
+tier = "other"
+open_weights = false
+price = { input = 1.0, cache_read = 0.2, cache_write = 1.0, output = 2.0 }
+context = 256_000
+max_output = 230_400
+effort = "on_off"
+levels = ["high"]
+provider = ["xai"]
+cap_scope = "reply"
+state_kept = "kept"
+upstream_sampling = { served_by = "xAI" }
+prompt_overhead = 187
+status = "usable"
+notes = "Coding model; reasoning always on, no effort parameter."
+
+[[model]]
+id = "mistralai/mistral-large-4-0"
+lab = "Mistral"
+family = "mistral"
+routes = ["openrouter"]
+released = "2026-10-06"
+tier = "flagship"
+open_weights = true
+price = { input = 0.7, cache_read = 0.07, cache_write = 0.7, output = 2.1 }
+context = 1_048_576
+max_output = 262_144
+effort = "on_off"
+levels = ["high"]
+provider = ["mistral"]
+adapters = ["respond_tool"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Mistral" }
+prompt_overhead = 0
+status = "usable"
+notes = "zdr endpoint 1M window (EU endpoint 524,288, +10%). Terminus-2 respond tool, required (kept): replays usable 21/23 and 36/40 (2 provider stream errors, 1 cap runaway, 1 no JSON); auto vs required changed later-call reasoning x2.80 in one sample set and x0.73 in the other, so required stays (notes/format_adapters.md). Not provider idle timeouts by chance: Mistral sends a respond call's arguments in one piece at the end and OpenRouter cuts any upstream silent for 120 s, so every respond reply that takes over about 120 s to generate fails ('Upstream idle timeout exceeded') and retries mostly repeat it (pc-pilot u003: 5 calls in a row, 701 s lost, voided; round 3: 70% of 20 calls); a provider pin or our timeouts cannot help. Open decision for the frozen protocol: not usable, text replies, or a direct Mistral route (notes/hardening.md 'Pre-compaction notice and terminal restart' 5, PCP-3)."
+
+[[model]]
+id = "mistralai/mistral-medium-3-5"
+lab = "Mistral"
+family = "mistral"
+routes = ["openrouter"]
+released = "2026-04-30"
+tier = "mid"
+open_weights = true
+price = { input = 1.5, cache_read = 1.5, cache_write = 1.5, output = 7.5 }
+context = 262_144
+max_output = 209_715
+effort = "on_off"
+levels = ["high"]
+provider = ["mistral"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Mistral" }
+prompt_overhead = 0
+status = "usable"
+notes = "No prompt caching on OpenRouter. Cost (roster mock, notes/roster_mock/west.md P4): Mistral's endpoint reports 93% of prompt tokens as cached, but OpenRouter bills all of them at the full input price (as listed here): $11.26/h, $119 per 4-h and $310 per 10-h episode, the most expensive cell of its group. Including it is a cost decision."
+
+[[model]]
+id = "mistralai/mistral-small-2603"
+lab = "Mistral"
+family = "mistral"
+routes = ["openrouter"]
+released = "2026-03-16"
+tier = "small"
+open_weights = true
+price = { input = 0.15, cache_read = 0.015, cache_write = 0.15, output = 0.6 }
+context = 262_144
+max_output = 209_715
+effort = "on_off"
+levels = ["high"]
+provider = ["mistral"]
+state_kept = "kept"
+upstream_sampling = { served_by = "Mistral" }
+prompt_overhead = 0
+status = "usable"
+notes = "Mistral Small 4 (119B); reasoning optional, off by default."
+
+[[model]]
+id = "mistralai/mistral-large-2512"
+lab = "Mistral"
+family = "mistral"
+routes = ["openrouter"]
+released = "2025-12-01"
+tier = "legacy"
+open_weights = true
+price = { input = 0.5, cache_read = 0.05, cache_write = 0.5, output = 1.5 }
+context = 262_144
+max_output = 209_715
+effort = "none"
+levels = ["none"]
+provider = ["mistral"]
+upstream_sampling = { served_by = "Mistral", temperature = 0.0645 }
+prompt_overhead = 0
+status = "usable"
+notes = "Mistral Large 3 (675B); no reasoning."
+
+[[model]]
+id = "mistralai/devstral-2512"
+lab = "Mistral"
+family = "mistral"
+routes = ["openrouter"]
+released = "2025-12-09"
+tier = "other"
+open_weights = true
+price = { input = 0.4, cache_read = 0.04, cache_write = 0.4, output = 2.0 }
+context = 262_144
+max_output = 209_715
+effort = "none"
+levels = ["none"]
+provider = ["mistral"]
+upstream_sampling = { served_by = "Mistral", temperature = 0.3 }
+prompt_overhead = 0
+status = "usable"
+notes = "Devstral 2 (123B) coding model; no reasoning; only the EU endpoint."
+
+[[model]]
+id = "mistralai/codestral-2508"
+lab = "Mistral"
+family = "mistral"
+routes = ["openrouter"]
+released = "2025-08-01"
+tier = "other"
+open_weights = false
+price = { input = 0.3, cache_read = 0.03, cache_write = 0.3, output = 0.9 }
+context = 256_000
+max_output = 204_800
+effort = "none"
+levels = ["none"]
+provider = ["mistral"]
+upstream_sampling = { served_by = "Mistral", temperature = 0.3 }
+prompt_overhead = 0
+status = "usable"
+notes = "Code model; no reasoning."
+
+[[model]]
+id = "nvidia/nemotron-3-ultra-550b-a55b"
+lab = "NVIDIA"
+family = "nemotron"
+routes = ["openrouter"]
+released = "2026-06-04"
+tier = "flagship"
+open_weights = true
+price = { input = 0.5, cache_read = 0.1, cache_write = 0.5, output = 2.2 }
+context = 262_144
+max_output = 16_384
+effort = "reasoning_effort"
+levels = ["medium", "high"]
+provider = ["deepinfra"]
+precision = "NVFP4"
+state_kept = "dropped"
+upstream_sampling = { served_by = "DeepInfra", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+status = "usable"
+notes = "No NVIDIA endpoint: DeepInfra NVFP4 (NVIDIA's release precision); 16,384-token replies."
+
+[[model]]
+id = "nvidia/nemotron-3.5-super-vl"
+lab = "NVIDIA"
+family = "nemotron"
+routes = ["openrouter"]
+released = "2026-10-15"
+tier = "mid"
+open_weights = true
+price = { input = 0.15, cache_read = 0.02, cache_write = 0.15, output = 0.5 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["deepinfra"]
+precision = "fp4"
+state_kept = "dropped"
+upstream_sampling = { served_by = "DeepInfra" }
+prompt_overhead = 0
+status = "usable"
+notes = "DeepInfra fp4, 262,144-token window."
+
+[[model]]
+id = "nvidia/nemotron-3.5-lightning"
+lab = "NVIDIA"
+family = "nemotron"
+routes = ["openrouter"]
+released = "2026-08-11"
+tier = "small"
+open_weights = true
+price = { input = 0.06, cache_read = 0.03, cache_write = 0.06, output = 0.16 }
+context = 262_144
+max_output = 32_768
+effort = "on_off"
+levels = ["high"]
+provider = ["deepinfra"]
+precision = "bf16"
+state_kept = "dropped"
+upstream_sampling = { served_by = "DeepInfra" }
+prompt_overhead = 0
+status = "usable"
+notes = "DeepInfra bf16; 32,768-token replies."
+
+[[model]]
+id = "nvidia/nemotron-3-super-120b-a12b"
+lab = "NVIDIA"
+family = "nemotron"
+routes = ["openrouter"]
+released = "2026-03-11"
+tier = "legacy"
+open_weights = true
+price = { input = 0.075, cache_read = 0.075, cache_write = 0.075, output = 0.4 }
+context = 262_144
+max_output = 16_384
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+effort_map = { high = "medium" }
+provider = ["deepinfra"]
+precision = "bf16"
+state_kept = "dropped"
+upstream_sampling = { served_by = "DeepInfra", temperature = 1, top_p = 0.95 }
+prompt_overhead = 0
+status = "usable"
+notes = "Only DeepInfra (bf16, no prompt caching); 16,384-token replies. OpenRouter lists efforts low/medium and clamps `high` to medium: with reasoning {effort: high} DeepInfra received reasoning {enabled: true, effort: \"medium\"} (fairness-r6 FR6-1, debug.echo_upstream_body; scratch/fairness-r6/effort_echo.jsonl), so the gateway sends medium (effort_map), its top level. DeepInfra's shared pool overloads (roster mock: 11 429s, 43 s lost, just under the 45-s limit; notes/roster_mock/west.md P1). Kept on DeepInfra alone: OpenRouter's other endpoint (DekaLLM) serves fp8, and a ['deepinfra', 'dekallm'] pin would switch precision mid-episode; outages are handled by the void rule, whose lost-time measure now counts the backoff between failures (key rosterfix)."
+
+[[model]]
+id = "nvidia/nemotron-3-nano-30b-a3b"
+lab = "NVIDIA"
+family = "nemotron"
+routes = ["openrouter"]
+released = "2025-12-14"
+tier = "legacy"
+open_weights = true
+price = { input = 0.06, cache_read = 0.012, cache_write = 0.06, output = 0.24 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["nebius"]
+adapters = ["respond_tool"]
+precision = "fp8"
+state_kept = "dropped"
+upstream_sampling = { served_by = "Nebius" }
+prompt_overhead = 0
+status = "usable"
+notes = "Only Nebius (fp8). Terminus-2 respond tool, required: paired replays usable 74 of 96 in text (empty, fields, no JSON, XML, literal backslash-n) -> 95 of 96, reasoning first turn x1.01, later x1.19 (n.s., without runaways); reply(text) 0/24 in the design replays; mock pilot 1 of 24 lost (one empty reply) (notes/format_adapters.md). Roster mock: one OpenRouter error finish from Nebius (1.8 s), one lost turn, far below the void limit (notes/roster_mock/west.md P6)."
+
+[[model]]
+id = "stepfun/step-5-preview"
+lab = "StepFun"
+family = "step"
+routes = ["openrouter"]
+released = "2026-10-08"
+tier = "flagship"
+open_weights = true
+price = { input = 1.0, cache_read = 0.1, cache_write = 1.0, output = 2.7 }
+context = 1_000_000
+max_output = 64_000
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["stepfun"]
+interactions = [
+  "the endpoint reports no reasoning tokens (calls logged as reasoning not reported)",
+]
+state_kept = "kept"
+upstream_sampling = { served_by = "StepFun" }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "64,000-token replies. Reasons (reasoning text returned) but OpenRouter reports 0 reasoning tokens: they are in the output count. Since key rosterfix the gateway logs such calls with reasoning tokens None and reasoning_reported false (\"not reported by the endpoint\"), and the export counts them (reasoning_unreported_calls); the reasoning share and effort level cannot be confirmed from the log (notes/roster_mock/cn1.md P2)."
+
+[[model]]
+id = "stepfun/step-3.7-flash"
+lab = "StepFun"
+family = "step"
+routes = ["openrouter"]
+released = "2026-05-28"
+tier = "small"
+open_weights = true
+price = { input = 0.2, cache_read = 0.04, cache_write = 0.2, output = 1.15 }
+context = 256_000
+max_output = 230_400
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["stepfun"]
+interactions = [
+  "the endpoint reports no reasoning tokens (calls logged as reasoning not reported)",
+]
+state_kept = "dropped"
+upstream_sampling = { served_by = "StepFun" }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "256,000-token window. Reasons (reasoning text returned) but OpenRouter reports 0 reasoning tokens: they are in the output count. Since key rosterfix the gateway logs such calls with reasoning tokens None and reasoning_reported false (\"not reported by the endpoint\"; notes/roster_mock/cn1.md P2)."
+
+[[model]]
+id = "stepfun/step-3.5-flash"
+lab = "StepFun"
+family = "step"
+routes = ["openrouter"]
+released = "2026-01-29"
+tier = "legacy"
+open_weights = true
+price = { input = 0.1, cache_read = 0.1, cache_write = 0.1, output = 0.3 }
+context = 262_144
+max_output = 65_536
+effort = "on_off"
+levels = ["high"]
+provider = ["siliconflow"]
+precision = "fp8"
+interactions = [
+  "slow endpoint: SiliconFlow 37-47 tok/s, no prompt caching",
+]
+state_kept = "dropped"
+upstream_sampling = { served_by = "SiliconFlow" }
+status = "usable"
+notes = "No StepFun endpoint: SiliconFlow fp8 (no prompt caching). Slow endpoint (roster mock, notes/roster_mock/cn1.md P3): 37-47 tok/s with no prompt caching (billed correctly as input). Model limitation seen: one reply was all reasoning, 679 s cut at the output cap (31,322 tokens), the last cut at the deadline; no job, no final (the cap and Terminus worked as designed)."
+
+[[model]]
+id = "tencent/hy4"
+lab = "Tencent"
+family = "hy"
+routes = ["openrouter"]
+released = "2026-11-04"
+tier = "flagship"
+open_weights = true
+price = { input = 0.417, cache_read = 0.021, cache_write = 0.417, output = 1.2505 }
+context = 1_048_576
+max_output = 65_536
+effort = "reasoning_effort"
+levels = ["low", "high"]
+provider = ["tencent"]
+precision = "fp4"
+state_kept = "dropped"
+upstream_sampling = { served_by = "Tencent" }
+prompt_overhead = 0
+status = "usable"
+notes = "Tencent fp4; price carries a 50% launch discount."
+
+[[model]]
+id = "tencent/hy4-preview"
+lab = "Tencent"
+family = "hy"
+routes = ["openrouter"]
+released = "2026-08-28"
+tier = "legacy"
+open_weights = true
+price = { input = 0.7506, cache_read = 0.0378, cache_write = 0.7506, output = 2.2509 }
+context = 1_048_576
+max_output = 64_000
+effort = "reasoning_effort"
+levels = ["low", "high"]
+provider = ["tencent"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Tencent" }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+
+[[model]]
+id = "tencent/hy3"
+lab = "Tencent"
+family = "hy"
+routes = ["openrouter"]
+released = "2026-07-06"
+tier = "legacy"
+open_weights = true
+price = { input = 0.0825, cache_read = 0.020625, cache_write = 0.0825, output = 0.33 }
+context = 262_144
+max_output = 128_000
+effort = "reasoning_effort"
+levels = ["low", "high"]
+provider = ["tencent"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Tencent", temperature = 0.9 }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+
+[[model]]
+id = "bytedance-seed/seed-2-1-turbo"
+lab = "ByteDance Seed"
+family = "seed"
+routes = ["openrouter"]
+released = "2026-08-12"
+tier = "flagship"
+open_weights = false
+price = { input = 0.5, cache_read = 0.5, cache_write = 0.5, output = 2.5 }
+context = 262_144
+max_output = 235_929
+effort = "on_off"
+levels = ["high"]
+provider = ["seed"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Seed" }
+prompt_overhead = 46
+precision = "fp8"
+status = "usable"
+notes = "No prompt caching on OpenRouter."
+
+[[model]]
+id = "bytedance-seed/seed-2.0-lite"
+lab = "ByteDance Seed"
+family = "seed"
+routes = ["openrouter"]
+released = "2026-03-10"
+tier = "mid"
+open_weights = false
+price = { input = 0.25, cache_read = 0.25, cache_write = 0.25, output = 2.0 }
+context = 262_144
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["seed"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Seed" }
+prompt_overhead = 31
+precision = "fp8"
+status = "usable"
+notes = "No prompt caching on OpenRouter."
+
+[[model]]
+id = "bytedance-seed/seed-2.0-mini"
+lab = "ByteDance Seed"
+family = "seed"
+routes = ["openrouter"]
+released = "2026-02-26"
+tier = "small"
+open_weights = false
+price = { input = 0.1, cache_read = 0.1, cache_write = 0.1, output = 0.4 }
+context = 262_144
+max_output = 131_072
+effort = "reasoning_effort"
+levels = ["low", "medium", "high"]
+provider = ["seed"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Seed" }
+prompt_overhead = 31
+precision = "fp8"
+status = "usable"
+notes = "No prompt caching on OpenRouter."
+
+[[model]]
+id = "meta-llama/llama-4-maverick"
+lab = "Meta"
+family = "llama-4"
+routes = ["openrouter"]
+released = "2025-04-05"
+tier = "legacy"
+open_weights = true
+price = { input = 0.35, cache_read = 0.17, cache_write = 0.35, output = 1.0 }
+context = 524_288
+max_output = 32_768
+effort = "none"
+levels = ["none"]
+provider = ["parasail"]
+precision = "fp8"
+upstream_sampling = { served_by = "Parasail" }
+prompt_overhead = 0
+status = "usable"
+notes = "No reasoning. Parasail fp8 (32,768-token replies)."
+
+[[model]]
+id = "meta-llama/llama-4-scout"
+lab = "Meta"
+family = "llama-4"
+routes = ["openrouter"]
+released = "2025-04-05"
+tier = "legacy"
+open_weights = true
+price = { input = 0.25, cache_read = 0.25, cache_write = 0.25, output = 0.7 }
+context = 1_310_720
+max_output = 8_192
+effort = "none"
+levels = ["none"]
+provider = ["google-vertex"]
+status = "broken:no standard-tier endpoint with tool calling (Google Vertex is BYOK-only; DeepInfra's standard endpoint has no tools; flex/priority tiers are not used)"
+notes = "No reasoning. Google Vertex (8,192-token replies); DeepInfra's standard endpoint has no tool support."
+
+[[model]]
+id = "amazon/nova-premier-v1"
+lab = "Amazon"
+family = "nova"
+routes = ["openrouter"]
+released = "2025-10-31"
+tier = "flagship"
+open_weights = false
+price = { input = 2.5, cache_read = 0.625, cache_write = 2.5, output = 12.5 }
+context = 1_000_000
+max_output = 32_000
+effort = "none"
+levels = ["none"]
+provider = ["amazon-bedrock"]
+status = "broken:Amazon Bedrock answers 404 'This model version has reached the end of its life'"
+notes = "No reasoning."
+
+[[model]]
+id = "amazon/nova-2-lite-v1"
+lab = "Amazon"
+family = "nova"
+routes = ["openrouter"]
+released = "2025-12-02"
+tier = "small"
+open_weights = false
+price = { input = 0.3, cache_read = 0.3, cache_write = 0.3, output = 2.5 }
+context = 1_000_000
+max_output = 65_535
+effort = "on_off"
+levels = ["high"]
+provider = ["amazon-bedrock"]
+cap_scope = "none"
+state_kept = "dropped"
+upstream_sampling = { served_by = "Amazon Bedrock" }
+prompt_overhead = 81
+status = "usable"
+notes = "Reasoning optional (on/off); no prompt caching on OpenRouter. Hidden reasoning ([REDACTED] in the reply, 3 reasoning tokens reported). No output cap reaches the model (cap_scope none: Bedrock gets inferenceConfig {}; with max_tokens 512 a call ended `stop` after 11,775-19,911 completion tokens, fairness-r6 FR6-2; notes/roster_mock/west.md P2: 3.4K-41K output tokens per call, one 40,994 against max_tokens 32,768), fixed 10.5 s first byte, 80 s median call."
+
+[[model]]
+id = "amazon/nova-pro-v1"
+lab = "Amazon"
+family = "nova"
+routes = ["openrouter"]
+released = "2024-12-05"
+tier = "legacy"
+open_weights = false
+price = { input = 0.8, cache_read = 0.8, cache_write = 0.8, output = 3.2 }
+context = 300_000
+max_output = 5_120
+effort = "none"
+levels = ["none"]
+provider = ["amazon-bedrock"]
+upstream_sampling = { served_by = "Amazon Bedrock" }
+prompt_overhead = 0
+status = "usable"
+notes = "No reasoning; 5,120-token replies. No prompt caching on Bedrock (roster mock, notes/roster_mock/west.md P2): at 212 short calls/h it bills its whole prompt every call, $2.92/h, $71 per 4-h episode. Its 2 no-usage calls were not billed."
+
+[[model]]
+id = "cohere/command-a-plus"
+lab = "Cohere"
+family = "command"
+routes = ["openrouter"]
+released = "2026-09-22"
+tier = "flagship"
+open_weights = true
+price = { input = 0.3, cache_read = 0.3, cache_write = 0.3, output = 1.5 }
+context = 192_000
+max_output = 64_000
+effort = "on_off"
+levels = ["high"]
+provider = ["cohere"]
+state_kept = "dropped"
+upstream_sampling = { served_by = "Cohere" }
+prompt_overhead = 0
+precision = "fp8"
+status = "usable"
+notes = "192,000-token window: the common track compacts at 91,235 (adaptations.common_limits, since 2026-11-16; 163,200 before fairness-r1). No prompt caching in practice (roster mock, notes/roster_mock/west.md P3): 0 of 11 episode calls and 0 of 6 probe calls with a ~9K-token prefix (with or without cache_control) read from cache, billed at the full input price, so cache_read = input (OpenRouter lists 0.15)."
+
+[[model]]
+id = "cohere/command-a"
+lab = "Cohere"
+family = "command"
+routes = ["openrouter"]
+released = "2025-03-13"
+tier = "legacy"
+open_weights = true
+price = { input = 2.5, cache_read = 2.5, cache_write = 2.5, output = 10.0 }
+context = 256_000
+max_output = 8_192
+effort = "none"
+levels = ["none"]
+provider = ["cohere"]
+upstream_sampling = { served_by = "Cohere" }
+prompt_overhead = 0
+status = "usable"
+notes = "No reasoning; 8,192-token replies."
+
+[[model]]
+id = "cohere/command-r-plus-08-2024"
+lab = "Cohere"
+family = "command"
+routes = ["openrouter"]
+released = "2024-08-30"
+tier = "legacy"
+open_weights = true
+price = { input = 2.5, cache_read = 2.5, cache_write = 2.5, output = 10.0 }
+context = 128_000
+max_output = 4_000
+effort = "none"
+levels = ["none"]
+provider = ["cohere"]
+upstream_sampling = { served_by = "Cohere" }
+prompt_overhead = 0
+status = "broken:provider-limited: Cohere's endpoint streams 2.6-17 tok/s (roster_check pace: a 2,000-token reply projected at 774 s; roster mock: 5 calls in 15 minutes, 73 s for 352 tokens). Command A and Command A+ cover the lab"
+notes = "No reasoning; 128K window, 4,000-token replies. Slow endpoint (notes/roster_mock/west.md P3): 4.8-17 tok/s (a 352-token reply took 73 s)."
+
+# ================================================================================================
+# Excluded (not runnable as agents, or duplicates of a listed model)
+# ================================================================================================
+
+[[model]]
+id = "google/gemini-omni-1.2-flash"
+lab = "Google"
+routes = ["openrouter"]
+status = "excluded:omni (text+video output), no tool calling"
+
+[[model]]
+id = "google/gemini-nano-banana-2.1"
+lab = "Google"
+routes = ["openrouter"]
+status = "excluded:image generation model"
+
+[[model]]
+id = "google/gemini-3.1-flash-image"
+lab = "Google"
+routes = ["openrouter"]
+status = "excluded:image generation model, no tool calling"
+
+[[model]]
+id = "google/gemma-4-31b-it"
+lab = "Google"
+routes = ["openrouter"]
+status = "excluded:open Gemma, outside the Gemini text lineup in scope"
+
+[[model]]
+id = "openai/gpt-6.1-terra-pro"
+lab = "OpenAI"
+routes = ["openrouter"]
+status = "excluded:-pro variant (reasoning.mode pro), not in scope"
+
+[[model]]
+id = "openai/gpt-oss-120b"
+lab = "OpenAI"
+routes = ["openrouter"]
+status = "excluded:open-weight side model; the roster covers OpenAI's API lineup"
+
+[[model]]
+id = "deepseek/deepseek-v4-flash-vision-exp"
+lab = "DeepSeek"
+routes = ["openrouter"]
+status = "excluded:experimental vision variant of V4 Flash"
+
+[[model]]
+id = "z-ai/glm-5.3-flashx-legal"
+lab = "Zhipu AI"
+routes = ["openrouter"]
+status = "excluded:legal-domain variant of GLM 5.3 FlashX"
+
+[[model]]
+id = "z-ai/glm-5v-turbo"
+lab = "Zhipu AI"
+routes = ["openrouter"]
+status = "excluded:vision variant"
+
+[[model]]
+id = "xiaomi/mimo-v2.6-pro-ultraspeed"
+lab = "Xiaomi"
+routes = ["openrouter"]
+status = "excluded:speed SKU of MiMo V2.6 Pro (same checkpoint, 10x price)"
+
+[[model]]
+id = "meta/muse-spark-1.3-contributor"
+lab = "Meta"
+routes = ["openrouter"]
+status = "excluded:data-sharing contributor tier of Muse Spark 1.3"
+
+[[model]]
+id = "meta/muse-spark-1.2-contributor"
+lab = "Meta"
+routes = ["openrouter"]
+status = "excluded:data-sharing contributor tier of Muse Spark 1.2"
+
+[[model]]
+id = "meta-llama/llama-guard-4-12b"
+lab = "Meta"
+routes = ["openrouter"]
+status = "excluded:safety classifier (guard), no tool calling"
+
+[[model]]
+id = "qwen/qwen3.8-omni-flash"
+lab = "Alibaba Qwen"
+routes = ["openrouter"]
+status = "excluded:omni (audio/video) variant of Qwen3.8 Flash"
+
+[[model]]
+id = "x-ai/grok-4.20-multi-agent"
+lab = "xAI"
+routes = ["openrouter"]
+status = "excluded:server-side multi-agent product, no tool calling"
+
+[[model]]
+id = "mistralai/voxtral-small-24b-2507"
+lab = "Mistral"
+routes = ["openrouter"]
+status = "excluded:speech model"
+
+[[model]]
+id = "nvidia/nemotron-3.5-content-safety"
+lab = "NVIDIA"
+routes = ["openrouter"]
+status = "excluded:safety classifier (guard), no tool calling"
+
+[[model]]
+id = "nvidia/switchyard"
+lab = "NVIDIA"
+routes = ["openrouter"]
+status = "excluded:router, not a model; no price"
+
+[[model]]
+id = "tencent/hy-mt2-30b-a3b"
+lab = "Tencent"
+routes = ["openrouter"]
+status = "excluded:translation model, 8K window, no tool calling"
+
+[[model]]
+id = "tencent/hy-mt2-7b"
+lab = "Tencent"
+routes = ["openrouter"]
+status = "excluded:translation model, 8K window, no tool calling"
+
+[[model]]
+id = "tencent/hunyuan-a13b-instruct"
+lab = "Tencent"
+routes = ["openrouter"]
+status = "excluded:no tool calling"
+
+[[model]]
+id = "bytedance/ui-tars-1.5-7b"
+lab = "ByteDance Seed"
+routes = ["openrouter"]
+status = "excluded:GUI agent vision model, no tool calling"
+
+[[model]]
+id = "amazon/nova-micro-v1"
+lab = "Amazon"
+routes = ["openrouter"]
+status = "excluded:5,120-token replies and 128K window; Nova Pro covers the old tier"
+
+[[model]]
+id = "cohere/command-r7b-12-2024"
+lab = "Cohere"
+routes = ["openrouter"]
+status = "excluded:7B model with 4,000-token replies"

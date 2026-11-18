@@ -1,0 +1,297 @@
+admin slots set to 4 (capacity 4)
+[calibration] 0/239 already complete; adopted 0 running jobs; submitted 239
+[calibration 01:26:15Z] 0/239 complete (0 failed or timed out), 239 active, 0 out of attempts
+[calibration 01:26:55Z] 1/239 complete (0 failed or timed out), 238 active, 0 out of attempts
+[calibration 01:27:00Z] 3/239 complete (0 failed or timed out), 236 active, 0 out of attempts
+[calibration 01:27:10Z] 4/239 complete (0 failed or timed out), 235 active, 0 out of attempts
+[calibration 01:28:43Z] 5/239 complete (0 failed or timed out), 234 active, 0 out of attempts
+[calibration 01:28:49Z] 6/239 complete (0 failed or timed out), 233 active, 0 out of attempts
+[calibration 01:28:50Z] 7/239 complete (0 failed or timed out), 232 active, 0 out of attempts
+[calibration 01:29:01Z] 8/239 complete (0 failed or timed out), 231 active, 0 out of attempts
+[calibration 01:30:33Z] 9/239 complete (0 failed or timed out), 230 active, 0 out of attempts
+[calibration 01:30:35Z] 10/239 complete (0 failed or timed out), 229 active, 0 out of attempts
+[calibration 01:30:39Z] 11/239 complete (0 failed or timed out), 228 active, 0 out of attempts
+[calibration 01:30:56Z] 12/239 complete (0 failed or timed out), 227 active, 0 out of attempts
+[calibration 01:32:23Z] 14/239 complete (0 failed or timed out), 225 active, 0 out of attempts
+[calibration 01:32:30Z] 15/239 complete (0 failed or timed out), 224 active, 0 out of attempts
+[calibration 01:32:49Z] 16/239 complete (0 failed or timed out), 223 active, 0 out of attempts
+[calibration 01:34:07Z] 17/239 complete (0 failed or timed out), 222 active, 0 out of attempts
+[calibration 01:34:13Z] 18/239 complete (0 failed or timed out), 221 active, 0 out of attempts
+[calibration 01:34:20Z] 19/239 complete (0 failed or timed out), 220 active, 0 out of attempts
+[calibration 01:34:41Z] 20/239 complete (0 failed or timed out), 219 active, 0 out of attempts
+[calibration 01:36:01Z] 21/239 complete (0 failed or timed out), 218 active, 0 out of attempts
+[calibration 01:36:05Z] 22/239 complete (0 failed or timed out), 217 active, 0 out of attempts
+[calibration 01:36:09Z] 23/239 complete (0 failed or timed out), 216 active, 0 out of attempts
+[calibration 01:36:55Z] 24/239 complete (0 failed or timed out), 215 active, 0 out of attempts
+[calibration 01:37:50Z] 25/239 complete (0 failed or timed out), 214 active, 0 out of attempts
+[calibration 01:37:56Z] 26/239 complete (0 failed or timed out), 213 active, 0 out of attempts
+[calibration 01:38:00Z] 27/239 complete (0 failed or timed out), 212 active, 0 out of attempts
+[calibration 01:38:49Z] 28/239 complete (0 failed or timed out), 211 active, 0 out of attempts
+[calibration 01:39:42Z] 29/239 complete (0 failed or timed out), 210 active, 0 out of attempts
+[calibration 01:39:49Z] 30/239 complete (0 failed or timed out), 209 active, 0 out of attempts
+[calibration 01:39:53Z] 31/239 complete (0 failed or timed out), 208 active, 0 out of attempts
+[calibration 01:40:36Z] 32/239 complete (0 failed or timed out), 207 active, 0 out of attempts
+[calibration 01:41:36Z] 33/239 complete (0 failed or timed out), 206 active, 0 out of attempts
+[calibration 01:41:39Z] 34/239 complete (0 failed or timed out), 205 active, 0 out of attempts
+[calibration 01:41:43Z] 35/239 complete (0 failed or timed out), 204 active, 0 out of attempts
+[calibration 01:42:23Z] 36/239 complete (0 failed or timed out), 203 active, 0 out of attempts
+[calibration 01:43:27Z] 37/239 complete (0 failed or timed out), 202 active, 0 out of attempts
+[calibration 01:43:30Z] 38/239 complete (0 failed or timed out), 201 active, 0 out of attempts
+[calibration 01:43:42Z] 39/239 complete (0 failed or timed out), 200 active, 0 out of attempts
+[calibration 01:44:07Z] 40/239 complete (0 failed or timed out), 199 active, 0 out of attempts
+[calibration 01:45:41Z] 41/239 complete (0 failed or timed out), 198 active, 0 out of attempts
+[calibration 01:45:49Z] 42/239 complete (0 failed or timed out), 197 active, 0 out of attempts
+[calibration 01:45:52Z] 43/239 complete (0 failed or timed out), 196 active, 0 out of attempts
+[calibration 01:46:11Z] 44/239 complete (0 failed or timed out), 195 active, 0 out of attempts
+[calibration 01:47:45Z] 45/239 complete (0 failed or timed out), 194 active, 0 out of attempts
+[calibration 01:47:49Z] 46/239 complete (0 failed or timed out), 193 active, 0 out of attempts
+[calibration 01:47:54Z] 47/239 complete (0 failed or timed out), 192 active, 0 out of attempts
+[calibration 01:47:57Z] 48/239 complete (0 failed or timed out), 191 active, 0 out of attempts
+[calibration 01:49:29Z] 49/239 complete (0 failed or timed out), 190 active, 0 out of attempts
+[calibration 01:49:45Z] 50/239 complete (0 failed or timed out), 189 active, 0 out of attempts
+[calibration 01:49:48Z] 51/239 complete (0 failed or timed out), 188 active, 0 out of attempts
+[calibration 01:50:02Z] 52/239 complete (0 failed or timed out), 187 active, 0 out of attempts
+[calibration 01:51:05Z] 53/239 complete (0 failed or timed out), 186 active, 0 out of attempts
+[calibration 01:51:16Z] 54/239 complete (0 failed or timed out), 185 active, 0 out of attempts
+[calibration 01:51:19Z] 55/239 complete (0 failed or timed out), 184 active, 0 out of attempts
+[calibration 01:51:42Z] 56/239 complete (0 failed or timed out), 183 active, 0 out of attempts
+[calibration 01:52:45Z] 57/239 complete (0 failed or timed out), 182 active, 0 out of attempts
+[calibration 01:52:49Z] 58/239 complete (0 failed or timed out), 181 active, 0 out of attempts
+[calibration 01:53:02Z] 59/239 complete (0 failed or timed out), 180 active, 0 out of attempts
+[calibration 01:53:17Z] 60/239 complete (0 failed or timed out), 179 active, 0 out of attempts
+[calibration 01:54:26Z] 61/239 complete (0 failed or timed out), 178 active, 0 out of attempts
+[calibration 01:54:33Z] 62/239 complete (0 failed or timed out), 177 active, 0 out of attempts
+[calibration 01:54:43Z] 63/239 complete (0 failed or timed out), 176 active, 0 out of attempts
+[calibration 01:54:58Z] 64/239 complete (0 failed or timed out), 175 active, 0 out of attempts
+[calibration 01:56:04Z] 66/239 complete (0 failed or timed out), 173 active, 0 out of attempts
+[calibration 01:56:13Z] 67/239 complete (0 failed or timed out), 172 active, 0 out of attempts
+[calibration 01:56:38Z] 68/239 complete (0 failed or timed out), 171 active, 0 out of attempts
+[calibration 01:57:37Z] 69/239 complete (0 failed or timed out), 170 active, 0 out of attempts
+[calibration 01:57:44Z] 70/239 complete (0 failed or timed out), 169 active, 0 out of attempts
+[calibration 01:57:48Z] 71/239 complete (0 failed or timed out), 168 active, 0 out of attempts
+[calibration 01:58:18Z] 72/239 complete (0 failed or timed out), 167 active, 0 out of attempts
+[calibration 01:59:20Z] 73/239 complete (0 failed or timed out), 166 active, 0 out of attempts
+[calibration 01:59:24Z] 74/239 complete (0 failed or timed out), 165 active, 0 out of attempts
+[calibration 01:59:25Z] 75/239 complete (0 failed or timed out), 164 active, 0 out of attempts
+[calibration 01:59:56Z] 76/239 complete (0 failed or timed out), 163 active, 0 out of attempts
+[calibration 02:00:54Z] 77/239 complete (0 failed or timed out), 162 active, 0 out of attempts
+[calibration 02:01:00Z] 78/239 complete (0 failed or timed out), 161 active, 0 out of attempts
+[calibration 02:01:05Z] 79/239 complete (0 failed or timed out), 160 active, 0 out of attempts
+[calibration 02:01:28Z] 80/239 complete (0 failed or timed out), 159 active, 0 out of attempts
+[calibration 02:02:28Z] 81/239 complete (0 failed or timed out), 158 active, 0 out of attempts
+[calibration 02:02:41Z] 82/239 complete (0 failed or timed out), 157 active, 0 out of attempts
+[calibration 02:02:44Z] 83/239 complete (0 failed or timed out), 156 active, 0 out of attempts
+[calibration 02:03:00Z] 84/239 complete (0 failed or timed out), 155 active, 0 out of attempts
+[calibration 02:04:05Z] 85/239 complete (0 failed or timed out), 154 active, 0 out of attempts
+[calibration 02:04:15Z] 86/239 complete (0 failed or timed out), 153 active, 0 out of attempts
+[calibration 02:04:33Z] 87/239 complete (0 failed or timed out), 152 active, 0 out of attempts
+[calibration 02:04:46Z] 88/239 complete (0 failed or timed out), 151 active, 0 out of attempts
+[calibration 02:05:43Z] 89/239 complete (0 failed or timed out), 150 active, 0 out of attempts
+[calibration 02:05:46Z] 90/239 complete (0 failed or timed out), 149 active, 0 out of attempts
+[calibration 02:06:11Z] 91/239 complete (0 failed or timed out), 148 active, 0 out of attempts
+[calibration 02:06:28Z] 92/239 complete (0 failed or timed out), 147 active, 0 out of attempts
+[calibration 02:07:17Z] 93/239 complete (0 failed or timed out), 146 active, 0 out of attempts
+[calibration 02:07:21Z] 94/239 complete (0 failed or timed out), 145 active, 0 out of attempts
+[calibration 02:07:50Z] 95/239 complete (0 failed or timed out), 144 active, 0 out of attempts
+[calibration 02:08:10Z] 96/239 complete (0 failed or timed out), 143 active, 0 out of attempts
+[calibration 02:08:54Z] 97/239 complete (0 failed or timed out), 142 active, 0 out of attempts
+[calibration 02:08:58Z] 98/239 complete (0 failed or timed out), 141 active, 0 out of attempts
+[calibration 02:09:19Z] 99/239 complete (0 failed or timed out), 140 active, 0 out of attempts
+[calibration 02:09:43Z] 100/239 complete (0 failed or timed out), 139 active, 0 out of attempts
+[calibration 02:10:40Z] 101/239 complete (0 failed or timed out), 138 active, 0 out of attempts
+[calibration 02:11:00Z] 102/239 complete (0 failed or timed out), 137 active, 0 out of attempts
+[calibration 02:11:31Z] 103/239 complete (0 failed or timed out), 136 active, 0 out of attempts
+[calibration 02:11:45Z] 104/239 complete (0 failed or timed out), 135 active, 0 out of attempts
+[calibration 02:12:26Z] 105/239 complete (0 failed or timed out), 134 active, 0 out of attempts
+[calibration 02:12:56Z] 106/239 complete (0 failed or timed out), 133 active, 0 out of attempts
+[calibration 02:13:34Z] 107/239 complete (0 failed or timed out), 132 active, 0 out of attempts
+[calibration 02:13:50Z] 108/239 complete (0 failed or timed out), 131 active, 0 out of attempts
+[calibration 02:14:18Z] 109/239 complete (0 failed or timed out), 130 active, 0 out of attempts
+[calibration 02:14:44Z] 110/239 complete (0 failed or timed out), 129 active, 0 out of attempts
+[calibration 02:15:44Z] 111/239 complete (0 failed or timed out), 128 active, 0 out of attempts
+[calibration 02:15:49Z] 112/239 complete (0 failed or timed out), 127 active, 0 out of attempts
+[calibration 02:16:23Z] 113/239 complete (0 failed or timed out), 126 active, 0 out of attempts
+[calibration 02:16:50Z] 114/239 complete (0 failed or timed out), 125 active, 0 out of attempts
+[calibration 02:17:36Z] 115/239 complete (0 failed or timed out), 124 active, 0 out of attempts
+[calibration 02:17:43Z] 116/239 complete (0 failed or timed out), 123 active, 0 out of attempts
+[calibration 02:18:14Z] 117/239 complete (0 failed or timed out), 122 active, 0 out of attempts
+[calibration 02:18:44Z] 118/239 complete (0 failed or timed out), 121 active, 0 out of attempts
+[calibration 02:19:31Z] 119/239 complete (0 failed or timed out), 120 active, 0 out of attempts
+[calibration 02:19:34Z] 120/239 complete (0 failed or timed out), 119 active, 0 out of attempts
+[calibration 02:21:38Z] 121/239 complete (0 failed or timed out), 118 active, 0 out of attempts
+[calibration 02:22:06Z] 122/239 complete (0 failed or timed out), 117 active, 0 out of attempts
+[calibration 02:22:49Z] 123/239 complete (0 failed or timed out), 116 active, 0 out of attempts
+[calibration 02:23:55Z] 124/239 complete (0 failed or timed out), 115 active, 0 out of attempts
+[calibration 02:25:49Z] 125/239 complete (0 failed or timed out), 114 active, 0 out of attempts
+[calibration 02:25:53Z] 126/239 complete (0 failed or timed out), 113 active, 0 out of attempts
+[calibration 02:26:04Z] 127/239 complete (0 failed or timed out), 112 active, 0 out of attempts
+[calibration 02:28:01Z] 128/239 complete (0 failed or timed out), 111 active, 0 out of attempts
+[calibration 02:29:08Z] 129/239 complete (0 failed or timed out), 110 active, 0 out of attempts
+[calibration 02:29:38Z] 130/239 complete (0 failed or timed out), 109 active, 0 out of attempts
+[calibration 02:30:05Z] 131/239 complete (0 failed or timed out), 108 active, 0 out of attempts
+[calibration 02:31:43Z] 132/239 complete (0 failed or timed out), 107 active, 0 out of attempts
+[calibration 02:32:41Z] 133/239 complete (0 failed or timed out), 106 active, 0 out of attempts
+[calibration 02:33:01Z] 134/239 complete (0 failed or timed out), 105 active, 0 out of attempts
+[calibration 02:33:32Z] 135/239 complete (0 failed or timed out), 104 active, 0 out of attempts
+[calibration 02:36:11Z] 136/239 complete (0 failed or timed out), 103 active, 0 out of attempts
+[calibration 02:36:44Z] 137/239 complete (0 failed or timed out), 102 active, 0 out of attempts
+[calibration 02:36:53Z] 138/239 complete (0 failed or timed out), 101 active, 0 out of attempts
+[calibration 02:37:38Z] 139/239 complete (0 failed or timed out), 100 active, 0 out of attempts
+[calibration 02:41:12Z] 140/239 complete (0 failed or timed out), 99 active, 0 out of attempts
+[calibration 02:43:59Z] 141/239 complete (0 failed or timed out), 98 active, 0 out of attempts
+[calibration 02:44:03Z] 142/239 complete (0 failed or timed out), 97 active, 0 out of attempts
+[calibration 02:44:58Z] 143/239 complete (0 failed or timed out), 96 active, 0 out of attempts
+[calibration 02:47:49Z] 144/239 complete (0 failed or timed out), 95 active, 0 out of attempts
+[calibration 02:50:56Z] 145/239 complete (0 failed or timed out), 94 active, 0 out of attempts
+[calibration 02:51:22Z] 146/239 complete (0 failed or timed out), 93 active, 0 out of attempts
+[calibration 02:52:20Z] 147/239 complete (0 failed or timed out), 92 active, 0 out of attempts
+[calibration 02:54:36Z] 148/239 complete (0 failed or timed out), 91 active, 0 out of attempts
+[calibration 02:57:36Z] 149/239 complete (0 failed or timed out), 90 active, 0 out of attempts
+[calibration 02:58:44Z] 150/239 complete (0 failed or timed out), 89 active, 0 out of attempts
+[calibration 02:58:57Z] 151/239 complete (0 failed or timed out), 88 active, 0 out of attempts
+[calibration 03:01:45Z] 152/239 complete (0 failed or timed out), 87 active, 0 out of attempts
+[calibration 03:05:02Z] 153/239 complete (0 failed or timed out), 86 active, 0 out of attempts
+[calibration 03:06:01Z] 154/239 complete (0 failed or timed out), 85 active, 0 out of attempts
+[calibration 03:06:12Z] 155/239 complete (0 failed or timed out), 84 active, 0 out of attempts
+[calibration 03:08:09Z] 156/239 complete (0 failed or timed out), 83 active, 0 out of attempts
+[calibration 03:12:14Z] 157/239 complete (0 failed or timed out), 82 active, 0 out of attempts
+[calibration 03:12:55Z] 158/239 complete (0 failed or timed out), 81 active, 0 out of attempts
+[calibration 03:13:39Z] 159/239 complete (0 failed or timed out), 80 active, 0 out of attempts
+[calibration 03:14:32Z] 161/239 complete (0 failed or timed out), 78 active, 0 out of attempts
+[calibration 03:14:57Z] 162/239 complete (0 failed or timed out), 77 active, 0 out of attempts
+[calibration 03:15:08Z] 163/239 complete (0 failed or timed out), 76 active, 0 out of attempts
+[calibration 03:15:58Z] 164/239 complete (0 failed or timed out), 75 active, 0 out of attempts
+[calibration 03:16:14Z] 165/239 complete (0 failed or timed out), 74 active, 0 out of attempts
+[calibration 03:16:26Z] 166/239 complete (0 failed or timed out), 73 active, 0 out of attempts
+[calibration 03:16:49Z] 167/239 complete (0 failed or timed out), 72 active, 0 out of attempts
+[calibration 03:17:21Z] 168/239 complete (0 failed or timed out), 71 active, 0 out of attempts
+[calibration 03:17:44Z] 169/239 complete (0 failed or timed out), 70 active, 0 out of attempts
+[calibration 03:17:51Z] 170/239 complete (0 failed or timed out), 69 active, 0 out of attempts
+[calibration 03:18:07Z] 171/239 complete (0 failed or timed out), 68 active, 0 out of attempts
+[calibration 03:18:47Z] 172/239 complete (0 failed or timed out), 67 active, 0 out of attempts
+[calibration 03:19:08Z] 173/239 complete (0 failed or timed out), 66 active, 0 out of attempts
+[calibration 03:19:26Z] 174/239 complete (0 failed or timed out), 65 active, 0 out of attempts
+[calibration 03:19:48Z] 175/239 complete (0 failed or timed out), 64 active, 0 out of attempts
+[calibration 03:20:09Z] 176/239 complete (0 failed or timed out), 63 active, 0 out of attempts
+[calibration 03:20:44Z] 177/239 complete (0 failed or timed out), 62 active, 0 out of attempts
+[calibration 03:20:53Z] 178/239 complete (0 failed or timed out), 61 active, 0 out of attempts
+[calibration 03:21:25Z] 179/239 complete (0 failed or timed out), 60 active, 0 out of attempts
+[calibration 03:21:28Z] 180/239 complete (0 failed or timed out), 59 active, 0 out of attempts
+[calibration 03:21:55Z] 181/239 complete (0 failed or timed out), 58 active, 0 out of attempts
+[calibration 03:22:14Z] 182/239 complete (0 failed or timed out), 57 active, 0 out of attempts
+[calibration 03:22:46Z] 183/239 complete (0 failed or timed out), 56 active, 0 out of attempts
+[calibration 03:22:52Z] 184/239 complete (0 failed or timed out), 55 active, 0 out of attempts
+[calibration 03:23:11Z] 185/239 complete (0 failed or timed out), 54 active, 0 out of attempts
+[calibration 03:23:27Z] 186/239 complete (0 failed or timed out), 53 active, 0 out of attempts
+[calibration 03:24:09Z] 187/239 complete (0 failed or timed out), 52 active, 0 out of attempts
+[calibration 03:24:19Z] 188/239 complete (0 failed or timed out), 51 active, 0 out of attempts
+[calibration 03:24:28Z] 189/239 complete (0 failed or timed out), 50 active, 0 out of attempts
+[calibration 03:24:43Z] 190/239 complete (0 failed or timed out), 49 active, 0 out of attempts
+[calibration 03:26:59Z] 191/239 complete (0 failed or timed out), 48 active, 0 out of attempts
+[calibration 03:27:32Z] 193/239 complete (0 failed or timed out), 46 active, 0 out of attempts
+[calibration 03:27:41Z] 194/239 complete (0 failed or timed out), 45 active, 0 out of attempts
+[calibration 03:29:49Z] 195/239 complete (0 failed or timed out), 44 active, 0 out of attempts
+[calibration 03:30:18Z] 196/239 complete (0 failed or timed out), 43 active, 0 out of attempts
+[calibration 03:30:23Z] 198/239 complete (0 failed or timed out), 41 active, 0 out of attempts
+[calibration 03:32:58Z] 199/239 complete (0 failed or timed out), 40 active, 0 out of attempts
+[calibration 03:33:07Z] 200/239 complete (0 failed or timed out), 39 active, 0 out of attempts
+[calibration 03:33:11Z] 201/239 complete (0 failed or timed out), 38 active, 0 out of attempts
+[calibration 03:33:15Z] 202/239 complete (0 failed or timed out), 37 active, 0 out of attempts
+[calibration 03:35:49Z] 203/239 complete (0 failed or timed out), 36 active, 0 out of attempts
+[calibration 03:35:56Z] 204/239 complete (0 failed or timed out), 35 active, 0 out of attempts
+[calibration 03:36:14Z] 205/239 complete (0 failed or timed out), 34 active, 0 out of attempts
+[calibration 03:36:19Z] 206/239 complete (0 failed or timed out), 33 active, 0 out of attempts
+[calibration 03:38:31Z] 207/239 complete (0 failed or timed out), 32 active, 0 out of attempts
+[calibration 03:38:46Z] 208/239 complete (0 failed or timed out), 31 active, 0 out of attempts
+[calibration 03:38:59Z] 209/239 complete (0 failed or timed out), 30 active, 0 out of attempts
+[calibration 03:39:09Z] 210/239 complete (0 failed or timed out), 29 active, 0 out of attempts
+[calibration 03:41:50Z] 211/239 complete (0 failed or timed out), 28 active, 0 out of attempts
+[calibration 03:42:09Z] 212/239 complete (0 failed or timed out), 27 active, 0 out of attempts
+[calibration 03:42:14Z] 213/239 complete (0 failed or timed out), 26 active, 0 out of attempts
+[calibration 03:42:34Z] 214/239 complete (0 failed or timed out), 25 active, 0 out of attempts
+[calibration 03:45:27Z] 215/239 complete (0 failed or timed out), 24 active, 0 out of attempts
+[calibration 03:45:36Z] 216/239 complete (0 failed or timed out), 23 active, 0 out of attempts
+[calibration 03:45:43Z] 217/239 complete (0 failed or timed out), 22 active, 0 out of attempts
+[calibration 03:46:49Z] 218/239 complete (0 failed or timed out), 21 active, 0 out of attempts
+[calibration 03:48:52Z] 219/239 complete (0 failed or timed out), 20 active, 0 out of attempts
+[calibration 03:48:57Z] 220/239 complete (0 failed or timed out), 19 active, 0 out of attempts
+[calibration 03:49:04Z] 221/239 complete (0 failed or timed out), 18 active, 0 out of attempts
+[calibration 03:50:21Z] 222/239 complete (0 failed or timed out), 17 active, 0 out of attempts
+[calibration 03:52:00Z] 223/239 complete (0 failed or timed out), 16 active, 0 out of attempts
+[calibration 03:52:06Z] 224/239 complete (0 failed or timed out), 15 active, 0 out of attempts
+[calibration 03:52:50Z] 225/239 complete (0 failed or timed out), 14 active, 0 out of attempts
+[calibration 03:54:17Z] 226/239 complete (0 failed or timed out), 13 active, 0 out of attempts
+[calibration 03:55:16Z] 227/239 complete (0 failed or timed out), 12 active, 0 out of attempts
+[calibration 03:55:18Z] 228/239 complete (0 failed or timed out), 11 active, 0 out of attempts
+[calibration 03:56:31Z] 229/239 complete (0 failed or timed out), 10 active, 0 out of attempts
+[calibration 03:56:52Z] 231/239 complete (0 failed or timed out), 8 active, 0 out of attempts
+[calibration 03:57:28Z] 232/239 complete (0 failed or timed out), 7 active, 0 out of attempts
+[calibration 03:57:45Z] 233/239 complete (0 failed or timed out), 6 active, 0 out of attempts
+[calibration 03:58:19Z] 234/239 complete (0 failed or timed out), 5 active, 0 out of attempts
+[calibration 03:58:23Z] 235/239 complete (0 failed or timed out), 4 active, 0 out of attempts
+[calibration 03:59:07Z] 236/239 complete (0 failed or timed out), 3 active, 0 out of attempts
+[calibration 03:59:49Z] 237/239 complete (0 failed or timed out), 2 active, 0 out of attempts
+[calibration 04:00:07Z] 238/239 complete (0 failed or timed out), 1 active, 0 out of attempts
+[calibration 04:00:09Z] 239/239 complete (0 failed or timed out), 0 active, 0 out of attempts
+[refs] published minparams/baseline: 50 of 50 runs
+[refs] published mincap/baseline: 50 of 50 runs
+[refs] published mincap/plain_d192: 10 of 10 runs
+== nasbench calibration analysis (2026-11-13T04:00:12Z) ==
+runs: 239 done, 0 failed, of 239 distinct planned runs (+ 27 if the V2 cap moves to d128)
+  task code ['bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8']  gpus ['NVIDIA H100 80GB HBM3']
+Baseline (27,144,960 params)
+  agent refs seeds 0-49:   n=50 best dev mean 3.4052 sd 0.0125   (TASK.md base_mean / base_sd)
+  scoring seeds 1000-1049: n=50 held-out mean 3.3345 sd 0.0116; best dev mean 3.4041 sd 0.0111
+  plain_d192 refs seeds 0-9: n=10 best dev mean 3.5954 sd 0.0138
+A/A null (baseline, init offset 5000, seeds 1000-1019, n=20)
+  pairing rho -0.243 [-0.62, +0.22]; sd(d) 0.0193; mean d -0.0014
+  verdict: paired_t20 PASS (mean -0.0014, UCB +0.0060) | welch20v50 PASS (mean -0.0011, UCB +0.0044)
+  paired_t20: resampled P(pass | delta=0) 0.723, P(pass | delta=+margin) 0.047
+  welch20v50: resampled P(pass | delta=0) 0.929, P(pass | delta=+margin) 0.047
+Pairing with the baseline (held-out, seeds 1000-1019)
+  spec              params      rho     sd(d)   mean d
+  cand_c            11,458,944 +0.094  0.0136  +0.0142
+  frozen_winner     10,988,640 +0.115  0.0125  +0.0238
+  plain_d192        10,033,536 +0.205  0.0160  +0.2031
+  deep_loop_d256     9,438,720 -0.261  0.0967  +0.6930
+  deep_cycle_d320   16,964,480 +0.271  0.0119  -0.0441
+  rho for the rule (cross-architecture): +0.086 [-0.13, +0.29, approx.] -> recommended welch20v50 (paired iff rho >= 0.5)
+cand_c: paired_t20 FAIL (mean +0.0142, UCB +0.0194) | welch20v50 FAIL (mean +0.0145, UCB +0.0184)
+  seed x conversation bootstrap: +0.0142 [+0.0056, +0.0219], one-sided UCB +0.0208
+frozen_winner: paired_t20 FAIL (mean +0.0238, UCB +0.0287) | welch20v50 FAIL (mean +0.0242, UCB +0.0274)
+  seed x conversation bootstrap: +0.0238 [+0.0159, +0.0313], one-sided UCB +0.0302
+V2 plain_d192 - baseline gap +0.2031 [+0.1956, +0.2106] (n=20, paired)
+  V2 cap: plain_d192 (needs gap >= 0.05)
+Same-seed best-dev difference sd vs baseline (seeds 1000-1019): median 0.0123, min 0.0113, max 0.0949 over aa_null, cand_c, deep_cycle_d320, deep_loop_d256, frozen_winner, plain_d192   (TASK.md pair_sd / pair_sd_lo / pair_sd_hi)
+S_soft k1: plain-width slope 0.234 +- 0.008 nats per e-fold of params (79 runs) -> implied k1 4.95 (design default 3)
+est_seconds refit: max |error| 22.1% with the current coefficients, 14.5% refit
+  baseline         n=120 measured    97.0s  current   103.2s  refit    98.3s
+  cand_c           n=20 measured   218.4s  current   188.1s  refit   226.7s
+  deep_cycle_d320  n=20 measured   198.1s  current   170.7s  refit   191.7s
+  deep_loop_d256   n=20 measured   164.0s  current   155.9s  refit   176.2s
+  frozen_winner    n=20 measured   415.4s  current   323.4s  refit   403.9s
+  plain_d128       n= 3 measured    72.9s  current    73.5s  refit    65.3s
+  plain_d192       n=30 measured    76.7s  current    80.0s  refit    72.6s
+  plain_d256       n= 3 measured    82.9s  current    87.1s  refit    80.5s
+  plain_d320       n= 3 measured   104.2s  current    94.8s  refit    89.1s
+  refit: EST_SETUP_S=3.093, EST_COMPILE_BASE_S=2.932, EST_COMPILE_PER_APPLICATION_S=1.083, EST_STEP_BASE_S=0.003957, EST_STEP_PER_APPLICATION_S=0.0004524, EST_STEP_PER_HEAD_APPLICATION_S=7.858e-05, EST_STEP_PER_MFLOP_S=8.128e-05
+Power paired_t20: P(pass) by true delta (margin 0.01)
+  sd                       -0.010  -0.005  +0.000  +0.005  +0.010  +0.015  +0.027
+  nominal 0.011 (0.0110)    1.000   1.000   0.988   0.624   0.050   0.000   0.000
+  nominal 0.015 (0.0150)    1.000   0.996   0.890   0.418   0.050   0.001   0.000
+  nominal 0.021 (0.0210)    0.993   0.924   0.658   0.268   0.050   0.004   0.000
+  A/A (0.0193)              0.998   0.956   0.722   0.299   0.050   0.003   0.000
+  cand_c (0.0136)           1.000   0.999   0.936   0.477   0.050   0.001   0.000
+  frozen_winner (0.0125)    1.000   1.000   0.964   0.532   0.050   0.000   0.000
+  plain_d192 (0.0160)       1.000   0.991   0.852   0.382   0.050   0.001   0.000
+  deep_loop_d256 (0.0967)   0.226   0.165   0.115   0.078   0.050   0.031   0.008
+  deep_cycle_d320 (0.0119)  1.000   1.000   0.975   0.564   0.050   0.000   0.000
+Power welch20v50: P(pass) by true delta (margin 0.01)
+  sd                       -0.010  -0.005  +0.000  +0.005  +0.010  +0.015  +0.027
+  nominal 0.011 (0.0110)    1.000   1.000   0.953   0.506   0.050   0.000   0.000
+  nominal 0.015 (0.0150)    1.000   0.989   0.834   0.368   0.050   0.002   0.000
+  cand_c (0.0073)           1.000   1.000   0.996   0.687   0.050   0.000   0.000
+  frozen_winner (0.0046)    1.000   1.000   1.000   0.822   0.050   0.000   0.000
+  plain_d192 (0.0132)       1.000   0.997   0.894   0.422   0.050   0.001   0.000
+  deep_loop_d256 (0.0929)   0.236   0.171   0.119   0.079   0.050   0.030   0.007
+  deep_cycle_d320 (0.0056)  1.000   1.000   0.999   0.775   0.050   0.000   0.000

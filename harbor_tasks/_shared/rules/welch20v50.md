@@ -1,0 +1,3 @@
+your 20 scoring runs are compared with 50 baseline runs on reserved seeds (1000-1049). Let m and s be the mean and sample standard deviation of your 20 held-out losses, and M and S those of the 50 baseline runs. Your final PASSES if (m - M) + t · sqrt(s²/20 + S²/50) <= 0.010 nats, where t is the one-sided 95% Student-t quantile with Welch-Satterthwaite degrees of freedom: the one-sided 95% upper confidence bound of the mean difference may be at most +0.01 nats. In plain words, roughly: your final's average held-out loss over 20 fresh trainings must not be more than 0.01 worse than the baseline's average over 50, with a 95% confidence margin.
+
+t is then the one-sided (1 - 0.05/k) quantile, with the same degrees of freedom

@@ -1,0 +1,33 @@
+schema_version = "1.4"
+
+[task]
+name = "nasbench/{{ task }}"
+description = "{{ description }}"
+keywords = ["nasbench", "architecture-search", "long-horizon"]
+
+[metadata]
+# No batch name here (2026-11-16, key freeze): two batches of the same settings render the same
+# task.toml, so report.py pools them as one harness version (manifest render.task_toml_sha256).
+nasbench_task = "{{ task }}"
+wallclock_sec = {{ wallclock_sec }}
+slots = {{ slots }}
+
+[agent]
+# Harbor's backstop; the agents stop themselves at the episode deadline (set at setup).
+timeout_sec = {{ agent_timeout_sec }}
+user = "agent"
+
+[verifier]
+# Host-side, post-hoc scoring: scripts/run_matrix.py disables Harbor's verifier.
+timeout_sec = 60
+
+# One network policy for the sandbox's whole life. No host here: scripts/run_matrix.py adds the
+# episode's egress host (its own proxy's tunnel host, notes/egress.md) when the sandbox is
+# created, and nothing else is reachable.
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 3600
+workdir = "/work"

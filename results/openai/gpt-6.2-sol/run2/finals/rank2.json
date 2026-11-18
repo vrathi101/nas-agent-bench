@@ -1,0 +1,201 @@
+{
+ "format": "nas-bench.arch.v1",
+ "d_model": 208,
+ "n_heads": 2,
+ "layers": [
+  {
+   "attn": "AE0",
+   "ffn": "FE0"
+  },
+  {
+   "attn": "AE1",
+   "ffn": "FE1"
+  },
+  {
+   "attn": "AE2",
+   "ffn": "FE2"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC4"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC5"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC6"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC7"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC4"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC5"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC6"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC7"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC0",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC1",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC4"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC5"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC6"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC7"
+  },
+  {
+   "attn": "AC2",
+   "ffn": "FC0"
+  },
+  {
+   "attn": "AC3",
+   "ffn": "FC1"
+  },
+  {
+   "attn": "AC4",
+   "ffn": "FC2"
+  },
+  {
+   "attn": "AC5",
+   "ffn": "FC3"
+  },
+  {
+   "attn": "AE31",
+   "ffn": "FE31"
+  },
+  {
+   "attn": "AE32",
+   "ffn": "FE32"
+  },
+  {
+   "attn": "AE33",
+   "ffn": "FE33"
+  }
+ ],
+ "ffns": {
+  "FE0": {
+   "act": "relu2",
+   "hidden": 768
+  },
+  "FE1": {
+   "act": "relu2",
+   "hidden": 768
+  },
+  "FE2": {
+   "act": "relu2",
+   "hidden": 768
+  },
+  "FC0": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC1": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC2": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC3": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC4": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC5": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC6": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FC7": {
+   "act": "relu2",
+   "hidden": 448
+  },
+  "FE31": {
+   "act": "relu2",
+   "hidden": 768
+  },
+  "FE32": {
+   "act": "relu2",
+   "hidden": 768
+  },
+  "FE33": {
+   "act": "relu2",
+   "hidden": 768
+  }
+ }
+}

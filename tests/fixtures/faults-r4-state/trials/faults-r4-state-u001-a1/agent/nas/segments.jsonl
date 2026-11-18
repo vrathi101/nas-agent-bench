@@ -1,0 +1,11 @@
+{"index": 0, "resumed": false, "started_unix": 1794658045.3023818, "ended_unix": 1794658166.8664684, "return_code": 144, "seconds_left_at_end": 1075.13352227211, "resume_text_source": "instruction", "error": null}
+{"index": 1, "resumed": true, "started_unix": 1794658199.24803, "ended_unix": 1794658415.5156717, "return_code": 144, "seconds_left_at_end": 826.4843196868896, "resume_text_source": "nas", "error": null}
+{"index": 2, "resumed": true, "started_unix": 1794658447.8669863, "ended_unix": 1794658652.1448069, "return_code": 144, "seconds_left_at_end": 589.8551864624023, "resume_text_source": "nas", "error": null}
+{"index": 3, "resumed": true, "started_unix": 1794658684.3920205, "ended_unix": 1794658755.83822, "return_code": 144, "seconds_left_at_end": 486.1617736816406, "resume_text_source": "nas", "error": null}
+{"index": 4, "resumed": true, "started_unix": 1794658788.022476, "ended_unix": 1794658796.8975554, "return_code": 144, "seconds_left_at_end": 445.1024384498596, "resume_text_source": "nas", "error": null}
+{"index": 5, "resumed": true, "started_unix": 1794658829.1698985, "ended_unix": 1794658890.7219026, "return_code": 144, "seconds_left_at_end": 351.2780900001526, "resume_text_source": "nas", "error": null}
+{"index": 6, "resumed": true, "started_unix": 1794658922.8173358, "ended_unix": 1794658930.273528, "return_code": 144, "seconds_left_at_end": 311.7264657020569, "resume_text_source": "nas", "error": null}
+{"index": 7, "resumed": true, "started_unix": 1794658962.4482384, "ended_unix": 1794658973.9421217, "return_code": 144, "seconds_left_at_end": 268.0578713417053, "resume_text_source": "nas", "error": null}
+{"index": 8, "resumed": true, "started_unix": 1794659006.1699147, "ended_unix": 1794659016.655458, "return_code": 144, "seconds_left_at_end": 225.34453558921814, "resume_text_source": "nas", "error": null}
+{"index": 9, "resumed": true, "started_unix": 1794659023.1366692, "ended_unix": 1794659034.8860054, "return_code": 144, "seconds_left_at_end": 207.11398792266846, "resume_text_source": "nas", "error": null}
+{"index": 10, "resumed": true, "started_unix": 1794659067.3612626, "ended_unix": 1794659193.5730476, "return_code": 0, "seconds_left_at_end": 48.42694568634033, "resume_text_source": "nas", "error": null}

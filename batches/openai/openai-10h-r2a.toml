@@ -1,0 +1,80 @@
+# The scored OpenAI run, round 2, wave A (key: v11-build, 2026-11-17; harness tag
+# bench-openai-v1.1 = bench-openai-v1 with roster additions only, decided 2026-11-17; runbook
+# notes/openai_run.md "Round 2"). Round 2 gives every OpenAI model a second
+# episode (10 h x 1 H100, Terminus-2 common track, task minparams, effort high, as round 1) and
+# adds gpt-6.2-astra and gpt-6.2-sol. Wave A (this batch, 8 H100s) = round 1's wave 2 models,
+# launched first; then a 3-h pilot of the two new models (pilot-gpt62-3h.toml, 2 H100s, beside
+# this wave); when wave A ends, wave B (openai-10h-r2b.toml: round 1's wave 1 models plus two
+# episodes each of the new models, 12 H100s) starts first and wave A is scored beside it with
+# 4 admin slots (12 + 4 = 16 H100s); when wave B ends it is scored; one report over w1, w2,
+# r2a and r2b.
+# Wave A (round 1 wave 2's rank order): gpt-5.2, gpt-5.3-codex, gpt-6.1-terra, gpt-5,
+# gpt-5.6-sol, gpt-5.6-luna, gpt-6.1-sol, o3. Their round-1 episodes ran in openai-10h-w2
+# (2026-11-17 ~08:15-18:25 UTC); round 2's run at another time of day: a recorded batch fact.
+# Same settings as openai-10h-w2 (freeze.batch_template) except the batch name and block_seed:
+# scored (pilot = false; TASK.md's numbers from FROZEN_PROTOCOL.json, no [text]); effort high for
+# every model; the track's context policy; per-episode egress proxies; the production agents
+# app. all_at_once: run_matrix refuses to start unless the deployed GPU pool has 8 free slots
+# and the broker is otherwise idle (no admin slots, no other open episode).
+batch = "openai-10h-r2a"
+task = "minparams"
+pilot = false
+wallclock_sec = 36000
+slots = 1
+n = 1
+gateway_url = "https://your-workspace--nasbench-gateway.us-east.modal.run"
+egress = "proxy"
+admin = "modal"
+executor = "gpu"
+modal_app = "nasbench-agents"
+max_concurrent = 8
+all_at_once = true
+block_seed = 2026111701
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.2"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.3-codex"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.1-terra"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.6-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-5.6-luna"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "gpt-6.1-sol"
+effort = "high"
+
+[[cells]]
+agent = "terminus-2"
+route = "openai"
+model = "o3"
+effort = "high"

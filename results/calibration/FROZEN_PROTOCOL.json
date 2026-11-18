@@ -1,0 +1,1440 @@
+{
+ "format": "nasbench.protocol.v1",
+ "frozen_utc": "2026-11-13T04:58:25Z",
+ "approved_by": "the maintainers",
+ "rule": {
+  "id": "welch20v50",
+  "kind": "welch",
+  "margin": 0.01,
+  "alpha": 0.05,
+  "max_candidates": 3,
+  "multiplicity": "bonferroni"
+ },
+ "scoring_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019
+ ],
+ "baseline_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029,
+  1030,
+  1031,
+  1032,
+  1033,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1039,
+  1040,
+  1041,
+  1042,
+  1043,
+  1044,
+  1045,
+  1046,
+  1047,
+  1048,
+  1049
+ ],
+ "baseline": {
+  "name": "baseline",
+  "spec_hash": "70ea22d4df9e4e13787ea56bb3b41dd8902fcb9d046518f048fb91290cf59839",
+  "params": 27144960,
+  "heldout_ce": {
+   "1000": 3.323377184404847,
+   "1001": 3.3612185603437084,
+   "1002": 3.3387074272557764,
+   "1003": 3.3278315636711087,
+   "1004": 3.348017596254263,
+   "1005": 3.3327011355450917,
+   "1006": 3.325904324985981,
+   "1007": 3.327291837296679,
+   "1008": 3.326261981039449,
+   "1009": 3.3482877250696115,
+   "1010": 3.3253012170838145,
+   "1011": 3.324285721595365,
+   "1012": 3.326229899979806,
+   "1013": 3.354942195636331,
+   "1014": 3.326055667416464,
+   "1015": 3.3417727155962416,
+   "1016": 3.3198108106016835,
+   "1017": 3.3450684360698473,
+   "1018": 3.3274067965692113,
+   "1019": 3.3474244431616764,
+   "1020": 3.318431773827066,
+   "1021": 3.343111089748067,
+   "1022": 3.343546638801465,
+   "1023": 3.33195247700101,
+   "1024": 3.33282081511176,
+   "1025": 3.3088495607932416,
+   "1026": 3.3416771381829573,
+   "1027": 3.3350506609435455,
+   "1028": 3.3272473791177117,
+   "1029": 3.335062806747027,
+   "1030": 3.3347602827469904,
+   "1031": 3.3290987126034355,
+   "1032": 3.3507839600819187,
+   "1033": 3.347068494852872,
+   "1034": 3.3199387482079206,
+   "1035": 3.354939120323696,
+   "1036": 3.3356960424779087,
+   "1037": 3.3493464584663375,
+   "1038": 3.326648025617299,
+   "1039": 3.3290811372007787,
+   "1040": 3.3203967613144174,
+   "1041": 3.3391648561646186,
+   "1042": 3.3405488333900313,
+   "1043": 3.328373950156032,
+   "1044": 3.3265460222293277,
+   "1045": 3.3221754644835997,
+   "1046": 3.3353676166739255,
+   "1047": 3.3595792516329026,
+   "1048": 3.3288710073920154,
+   "1049": 3.332636119870195
+  },
+  "heldout_ce_final_step": {
+   "1000": 3.3298610008507827,
+   "1001": 3.3612185603437084,
+   "1002": 3.3435680949535302,
+   "1003": 3.33627850335049,
+   "1004": 3.3565248532746588,
+   "1005": 3.3373078598358843,
+   "1006": 3.334568526002705,
+   "1007": 3.332214537322478,
+   "1008": 3.328005399325351,
+   "1009": 3.3566612235527296,
+   "1010": 3.329573149609517,
+   "1011": 3.331765148997559,
+   "1012": 3.333813202254613,
+   "1013": 3.3667138021563985,
+   "1014": 3.3278997118086275,
+   "1015": 3.3435103702813254,
+   "1016": 3.325608984088796,
+   "1017": 3.354182471186565,
+   "1018": 3.331061385991056,
+   "1019": 3.355270077554113,
+   "1020": 3.3280255120835016,
+   "1021": 3.349545059627076,
+   "1022": 3.346737286865304,
+   "1023": 3.339439566177632,
+   "1024": 3.3376831159277613,
+   "1025": 3.313326455370258,
+   "1026": 3.3406792213559653,
+   "1027": 3.3423936544046913,
+   "1028": 3.3323917016758458,
+   "1029": 3.342588265657678,
+   "1030": 3.3381933894452147,
+   "1031": 3.3342788127106475,
+   "1032": 3.3562847772894537,
+   "1033": 3.3523529551263476,
+   "1034": 3.330429683332072,
+   "1035": 3.3619764724221266,
+   "1036": 3.339049194309718,
+   "1037": 3.35525124476152,
+   "1038": 3.3357458424188593,
+   "1039": 3.3312481882329017,
+   "1040": 3.331748760576661,
+   "1041": 3.342085576542686,
+   "1042": 3.3447825888999527,
+   "1043": 3.336401938776146,
+   "1044": 3.3319934688038377,
+   "1045": 3.3315773914846383,
+   "1046": 3.3434590039737824,
+   "1047": 3.360060331862988,
+   "1048": 3.3294620128528982,
+   "1049": 3.336187380353027
+  }
+ },
+ "v2": {
+  "cap": {
+   "name": "plain_d192",
+   "spec_hash": "d3968c10e84ea96dd73cc60fdf3c95ebf87ad55bac3f79c96c133d22bc68a1b5",
+   "params": 10033536,
+   "heldout_ce": {
+    "1000": 3.5627232505900572,
+    "1001": 3.5472551031583732,
+    "1002": 3.5366225903851873,
+    "1003": 3.545059230777222,
+    "1004": 3.5298248647102692,
+    "1005": 3.532384374652673,
+    "1006": 3.535864205244911,
+    "1007": 3.5260180307510343,
+    "1008": 3.539948413923652,
+    "1009": 3.5229233021375777,
+    "1010": 3.52242782428196,
+    "1011": 3.5436232371136125,
+    "1012": 3.52302067145335,
+    "1013": 3.547544410141747,
+    "1014": 3.5151465659505265,
+    "1015": 3.543457736197537,
+    "1016": 3.5255844787421364,
+    "1017": 3.548152754334256,
+    "1018": 3.561133871598038,
+    "1019": 3.550505589805253
+   },
+   "heldout_ce_final_step": {
+    "1000": 3.5627232505900572,
+    "1001": 3.5472551031583732,
+    "1002": 3.5366225903851873,
+    "1003": 3.545059230777222,
+    "1004": 3.5298248647102692,
+    "1005": 3.532384374652673,
+    "1006": 3.535864205244911,
+    "1007": 3.5260180307510343,
+    "1008": 3.539948413923652,
+    "1009": 3.5229233021375777,
+    "1010": 3.52242782428196,
+    "1011": 3.5436232371136125,
+    "1012": 3.52302067145335,
+    "1013": 3.545638455136307,
+    "1014": 3.5151465659505265,
+    "1015": 3.543457736197537,
+    "1016": 3.5255844787421364,
+    "1017": 3.548152754334256,
+    "1018": 3.561133871598038,
+    "1019": 3.550505589805253
+   }
+  },
+  "s2_denominator": 0.20306616331862087
+ },
+ "soft_score": {
+  "k1": 4.95,
+  "k2": 100.0,
+  "baseline_params": 27144960,
+  "anchor_params": 11458944
+ },
+ "references": {
+  "baseline": {
+   "n": 50,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "mean": 3.4051814509466447,
+   "sd": 0.011668681382208371
+  },
+  "plain_d192": {
+   "n": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "mean": 3.5977929186386177,
+   "sd": 0.01522589682956265
+  },
+  "source": {
+   "path": "results/calibration/references_v2_runs.jsonl",
+   "sha256": "0270cc564f6bc67341961279a4f04cfe8f195f53d4fa63133bd502be2478769e",
+   "tag": "sentinel:refs-v2",
+   "task_code_hash": "5f52dc90cfb2"
+  },
+  "superseded": {
+   "date": "2026-11-16",
+   "sets": {
+    "baseline": {
+     "n": 50,
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+     ],
+     "mean": 3.4051692249543306,
+     "sd": 0.012505164438681318
+    },
+    "plain_d192": {
+     "n": 10,
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "mean": 3.5954076303654396,
+     "sd": 0.013804914170604855
+    }
+   },
+   "source": "results/calibration/runs.jsonl (cal:baseline_refs, cal:plain_d192_refs; task code bd32a7494e88)",
+   "archive": "results/calibration/references_v1.json"
+  }
+ },
+ "accepted_task_code_hashes": [
+  "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8",
+  "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+  "e198279e2ad16e37010571d0b8784a150d4a338c1eb91f537c6115fe97b0ef61"
+ ],
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "numerics": {
+  "torch": "2.7.0+cu128",
+  "cuda": "12.8"
+ },
+ "primary": {
+  "minparams": "hard",
+  "mincap": "gain"
+ },
+ "est_seconds_refit": {
+  "EST_SETUP_S": 3.0932887029288705,
+  "EST_COMPILE_BASE_S": 2.9321424583794706,
+  "EST_COMPILE_PER_APPLICATION_S": 1.0832104421579918,
+  "EST_STEP_BASE_S": 0.003957442837656817,
+  "EST_STEP_PER_APPLICATION_S": 0.00045241443254059774,
+  "EST_STEP_PER_HEAD_APPLICATION_S": 7.857889358294911e-05,
+  "EST_STEP_PER_MFLOP_S": 8.128101309359733e-05
+ },
+ "est_seconds_coefficients": {
+  "EST_SETUP_S": 3.09,
+  "EST_COMPILE_BASE_S": 2.93,
+  "EST_COMPILE_PER_APPLICATION_S": 1.08,
+  "EST_STEP_BASE_S": 0.00396,
+  "EST_STEP_PER_APPLICATION_S": 0.000452,
+  "EST_STEP_PER_HEAD_APPLICATION_S": 7.86e-05,
+  "EST_STEP_PER_MFLOP_S": 8.13e-05,
+  "EST_SLOW_ATTENTION_FACTOR": 1.9
+ },
+ "est_seconds_source": "refit",
+ "agent_text": {
+  "rule": "welch20v50",
+  "n_scoring_seeds": 20,
+  "ref_seeds": "0-49",
+  "base_mean": "3.4052",
+  "base_sd": "0.0125",
+  "pair_sd": "0.0123",
+  "pair_sd_lo": "0.0113",
+  "pair_sd_hi": "0.0949",
+  "rerun_sd": "0.0026",
+  "cap_params": "10,033,536",
+  "cap_name": "plain_d192",
+  "cap_desc": "8 layers, d_model 192, 3 heads, GELU FFN 768",
+  "cap_ref_seeds": "0-9",
+  "cap_mean": "3.5954",
+  "cap_sd": "0.0138"
+ },
+ "noise": {
+  "rerun_sd": 0.0026,
+  "rerun_sd_source": "trainer audit TRN-1: best-dev sd of compiled reruns of seed 0 (STAT-11 open)"
+ },
+ "sentinel": {
+  "seeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "max_abs_drift": 0.005
+ },
+ "bootstrap": {
+  "n_boot": 2000,
+  "seed": 0
+ },
+ "calibration_runs": {
+  "path": "results/calibration/runs.jsonl",
+  "sha256": "b70911e95ee4ef13a9ba97a6fae465f6f60a81b1ef2483326a320e5a294ad47b"
+ },
+ "analysis": {
+  "generated_utc": "2026-11-13T04:58:24Z",
+  "items": {
+   "baseline_scoring": {
+    "n": 50,
+    "done": 50,
+    "failed": 0
+   },
+   "baseline_refs": {
+    "n": 50,
+    "done": 50,
+    "failed": 0
+   },
+   "aa_null": {
+    "n": 20,
+    "done": 20,
+    "failed": 0
+   },
+   "cand_c": {
+    "n": 20,
+    "done": 20,
+    "failed": 0
+   },
+   "frozen_winner": {
+    "n": 20,
+    "done": 20,
+    "failed": 0
+   },
+   "plain_d192_scoring": {
+    "n": 20,
+    "done": 20,
+    "failed": 0
+   },
+   "plain_d192_refs": {
+    "n": 10,
+    "done": 10,
+    "failed": 0
+   },
+   "deep_loop_d256": {
+    "n": 20,
+    "done": 20,
+    "failed": 0
+   },
+   "deep_cycle_d320": {
+    "n": 20,
+    "done": 20,
+    "failed": 0
+   },
+   "width_d128": {
+    "n": 3,
+    "done": 3,
+    "failed": 0
+   },
+   "width_d256": {
+    "n": 3,
+    "done": 3,
+    "failed": 0
+   },
+   "width_d320": {
+    "n": 3,
+    "done": 3,
+    "failed": 0
+   },
+   "plain_d128_scoring": {
+    "n": 20,
+    "done": 3,
+    "failed": 0
+   },
+   "plain_d128_refs": {
+    "n": 10,
+    "done": 0,
+    "failed": 0
+   }
+  },
+  "runs": {
+   "planned": 239,
+   "conditional": 27,
+   "done": 239,
+   "failed": 0
+  },
+  "provenance": {
+   "task_code_hashes": [
+    "bd32a7494e88cf5cda121de642ba84c8156602b07d42b363c07dfa8da4198ae8"
+   ],
+   "gpus": [
+    "NVIDIA H100 80GB HBM3"
+   ]
+  },
+  "baseline": {
+   "refs_best_dev": {
+    "n": 50,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ],
+    "mean": 3.4051692249543306,
+    "sd": 0.012505164438681318
+   },
+   "scoring_heldout": {
+    "n": 50,
+    "mean": 3.3345333689147405,
+    "sd": 0.011579138067104122
+   },
+   "scoring_best_dev": {
+    "n": 50,
+    "mean": 3.4041184425869817,
+    "sd": 0.011085831030566293
+   }
+  },
+  "cap_refs_best_dev": {
+   "plain_d192": {
+    "n": 10,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "mean": 3.5954076303654396,
+    "sd": 0.013804914170604855
+   },
+   "plain_d128": {
+    "n": 0,
+    "seeds": [],
+    "mean": null,
+    "sd": null
+   }
+  },
+  "aa": {
+   "pairing": {
+    "n": 20,
+    "rho": -0.24258620411626497,
+    "rho_ci95": [
+     -0.6186908721602945,
+     0.22397855269842168
+    ],
+    "sd_candidate": 0.012314833896034959,
+    "sd_baseline": 0.012162640348556599,
+    "sd_diff": 0.01929389830944356,
+    "mean_diff": -0.0014133125735618535
+   },
+   "verdicts": {
+    "paired_t20": {
+     "mean_delta": -0.0014133125735618535,
+     "ucb": 0.006046593154867338,
+     "passed": true
+    },
+    "welch20v50": {
+     "mean_delta": -0.0010518195094544325,
+     "ucb": 0.004369189321581417,
+     "passed": true
+    }
+   },
+   "null_pass_rate": {
+    "paired_t20": {
+     "at_0": 0.723,
+     "at_margin": 0.047
+    },
+    "welch20v50": {
+     "at_0": 0.929,
+     "at_margin": 0.047
+    }
+   }
+  },
+  "architectures": {
+   "cand_c": {
+    "params": 11458944,
+    "pairing": {
+     "n": 20,
+     "rho": 0.09407445554918605,
+     "rho_ci95": [
+      -0.3635822218584687,
+      0.515149612851774
+     ],
+     "sd_candidate": 0.00731541943713179,
+     "sd_baseline": 0.012162640348556599,
+     "sd_diff": 0.013590609519694086,
+     "mean_diff": 0.014170589503797681
+    },
+    "verdicts": {
+     "paired_t20": {
+      "mean_delta": 0.014170589503797681,
+      "ucb": 0.019425342285364206,
+      "passed": false
+     },
+     "welch20v50": {
+      "mean_delta": 0.014532082567904947,
+      "ucb": 0.018404681306338693,
+      "passed": false
+     }
+    },
+    "two_way_bootstrap": {
+     "point": 0.014170589503797692,
+     "ci95": [
+      0.005581019453118776,
+      0.02193966267562187
+     ],
+     "ucb": 0.020793596144263023
+    }
+   },
+   "frozen_winner": {
+    "params": 10988640,
+    "pairing": {
+     "n": 20,
+     "rho": 0.11461227550909675,
+     "rho_ci95": [
+      -0.34542803737274097,
+      0.5302401730074198
+     ],
+     "sd_candidate": 0.004560014684035784,
+     "sd_baseline": 0.012162640348556599,
+     "sd_diff": 0.012490410069445915,
+     "mean_diff": 0.023839534961239518
+    },
+    "verdicts": {
+     "paired_t20": {
+      "mean_delta": 0.023839534961239518,
+      "ucb": 0.02866890019023955,
+      "passed": false
+     },
+     "welch20v50": {
+      "mean_delta": 0.02420102802534707,
+      "ucb": 0.027417850363842075,
+      "passed": false
+     }
+    },
+    "two_way_bootstrap": {
+     "point": 0.02383953496123955,
+     "ci95": [
+      0.015946536024808,
+      0.031340235050499425
+     ],
+     "ucb": 0.030235601136071554
+    }
+   },
+   "plain_d192": {
+    "params": 10033536,
+    "pairing": {
+     "n": 20,
+     "rho": 0.20463962049147547,
+     "rho_ci95": [
+      -0.2615680579898692,
+      0.5934217433980559
+     ],
+     "sd_candidate": 0.013212118261196747,
+     "sd_baseline": 0.012162640348556599,
+     "sd_diff": 0.01602251764026545,
+     "mean_diff": 0.20306616331862087
+    }
+   },
+   "deep_loop_d256": {
+    "params": 9438720,
+    "pairing": {
+     "n": 20,
+     "rho": -0.26075757797772653,
+     "rho_ci95": [
+      -0.6305220187332853,
+      0.20547285285637878
+     ],
+     "sd_candidate": 0.09285375910117231,
+     "sd_baseline": 0.012162640348556599,
+     "sd_diff": 0.09674048745035344,
+     "mean_diff": 0.6929959457355792
+    }
+   },
+   "deep_cycle_d320": {
+    "params": 16964480,
+    "pairing": {
+     "n": 20,
+     "rho": 0.27147805128151686,
+     "rho_ci95": [
+      -0.1943964946416457,
+      0.6374223108491343
+     ],
+     "sd_candidate": 0.005597452541324574,
+     "sd_baseline": 0.012162640348556599,
+     "sd_diff": 0.01192882857509083,
+     "mean_diff": -0.04405989209774008
+    }
+   }
+  },
+  "rule_basis": {
+   "source": "cross-architecture",
+   "rho": 0.08550658731841311,
+   "ci95": [
+    -0.12619566927387738,
+    0.28975962833055113
+   ],
+   "ci_note": "approximate and too narrow: the correlations share the baseline runs"
+  },
+  "recommended_rule": "welch20v50",
+  "v2": {
+   "gaps": {
+    "plain_d192": {
+     "n": 20,
+     "gap": 0.20306616331862087,
+     "ci95": [
+      0.19556739423585934,
+      0.2105649324013824
+     ]
+    },
+    "plain_d128": null
+   },
+   "min_gap": 0.05,
+   "recommended_cap": "plain_d192"
+  },
+  "dev_pair_sd": {
+   "by_spec": {
+    "aa_null": 0.018642949622462348,
+    "cand_c": 0.012087850525373868,
+    "frozen_winner": 0.01131282752851204,
+    "plain_d192": 0.012459343426908479,
+    "deep_loop_d256": 0.09493523153462947,
+    "deep_cycle_d320": 0.012002392118711777
+   },
+   "median": 0.012273596976141173,
+   "min": 0.01131282752851204,
+   "max": 0.09493523153462947
+  },
+  "k1": {
+   "points": 79,
+   "slope_nats_per_efold": 0.23401778803414255,
+   "slope_se": 0.008003327406712706,
+   "implied_k1": 4.95486573721352
+  },
+  "timing": {
+   "fitted": {
+    "EST_SETUP_S": 3.0932887029288705,
+    "EST_COMPILE_BASE_S": 2.9321424583794706,
+    "EST_COMPILE_PER_APPLICATION_S": 1.0832104421579918,
+    "EST_STEP_BASE_S": 0.003957442837656817,
+    "EST_STEP_PER_APPLICATION_S": 0.00045241443254059774,
+    "EST_STEP_PER_HEAD_APPLICATION_S": 7.857889358294911e-05,
+    "EST_STEP_PER_MFLOP_S": 8.128101309359733e-05
+   },
+   "current": {
+    "EST_SETUP_S": 3.09,
+    "EST_COMPILE_BASE_S": 2.93,
+    "EST_COMPILE_PER_APPLICATION_S": 1.08,
+    "EST_STEP_BASE_S": 0.00396,
+    "EST_STEP_PER_APPLICATION_S": 0.000452,
+    "EST_STEP_PER_HEAD_APPLICATION_S": 7.86e-05,
+    "EST_STEP_PER_MFLOP_S": 8.13e-05
+   },
+   "specs": [
+    {
+     "spec": "baseline",
+     "n": 120,
+     "measured_s": 97.0,
+     "est_current_s": 98.3,
+     "est_refit_s": 98.3
+    },
+    {
+     "spec": "cand_c",
+     "n": 20,
+     "measured_s": 218.4,
+     "est_current_s": 226.5,
+     "est_refit_s": 226.7
+    },
+    {
+     "spec": "deep_cycle_d320",
+     "n": 20,
+     "measured_s": 198.1,
+     "est_current_s": 191.6,
+     "est_refit_s": 191.7
+    },
+    {
+     "spec": "deep_loop_d256",
+     "n": 20,
+     "measured_s": 164.0,
+     "est_current_s": 176.1,
+     "est_refit_s": 176.2
+    },
+    {
+     "spec": "frozen_winner",
+     "n": 20,
+     "measured_s": 415.4,
+     "est_current_s": 403.8,
+     "est_refit_s": 403.9
+    },
+    {
+     "spec": "plain_d128",
+     "n": 3,
+     "measured_s": 72.9,
+     "est_current_s": 65.2,
+     "est_refit_s": 65.3
+    },
+    {
+     "spec": "plain_d192",
+     "n": 30,
+     "measured_s": 76.7,
+     "est_current_s": 72.5,
+     "est_refit_s": 72.6
+    },
+    {
+     "spec": "plain_d256",
+     "n": 3,
+     "measured_s": 82.9,
+     "est_current_s": 80.5,
+     "est_refit_s": 80.5
+    },
+    {
+     "spec": "plain_d320",
+     "n": 3,
+     "measured_s": 104.2,
+     "est_current_s": 89.0,
+     "est_refit_s": 89.1
+    }
+   ],
+   "max_rel_err_current": 0.1459,
+   "max_rel_err_refit": 0.1449
+  },
+  "power": {
+   "deltas": [
+    -0.01,
+    -0.005,
+    0.0,
+    0.005,
+    0.01,
+    0.015,
+    0.027
+   ],
+   "paired_t20": [
+    {
+     "label": "nominal 0.011",
+     "sd": 0.011,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9999999996566475,
+      0.9999878746078982,
+      0.9884037596118493,
+      0.6235303645158774,
+      0.05000000000000014,
+      0.0001539140122376985,
+      3.7708189404671826e-17
+     ]
+    },
+    {
+     "label": "nominal 0.015",
+     "sd": 0.015,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9999785881493087,
+      0.9961028636343131,
+      0.8902458732175107,
+      0.4178513938338988,
+      0.05000000000000014,
+      0.0010193149179148903,
+      2.9001339298988808e-11
+     ]
+    },
+    {
+     "label": "nominal 0.021",
+     "sd": 0.021,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9929806511641828,
+      0.9240265431790073,
+      0.6583550113970253,
+      0.2683311082649557,
+      0.05000000000000014,
+      0.0037590567188798426,
+      1.336965043852341e-07
+     ]
+    },
+    {
+     "label": "A/A",
+     "sd": 0.01929389830944356,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9975842129540283,
+      0.9558407426170241,
+      0.7221647598704677,
+      0.29905866289910765,
+      0.05000000000000014,
+      0.0028553416790833017,
+      2.4454927118300026e-08
+     ]
+    },
+    {
+     "label": "cand_c",
+     "sd": 0.013590609519694086,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9999985974203577,
+      0.9990525643816361,
+      0.9363997377126473,
+      0.4766944176027908,
+      0.05000000000000014,
+      0.00061040231371845,
+      8.398188835950594e-13
+     ]
+    },
+    {
+     "label": "frozen_winner",
+     "sd": 0.012490410069445915,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9999999197499259,
+      0.9997871126254501,
+      0.9643803227138275,
+      0.5323401927541284,
+      0.05000000000000014,
+      0.00037031503235825797,
+      2.402318469766229e-14
+     ]
+    },
+    {
+     "label": "plain_d192",
+     "sd": 0.01602251764026545,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9999029778864003,
+      0.9914991062073986,
+      0.8519364637759292,
+      0.38244649860272223,
+      0.05000000000000014,
+      0.0013830509453793376,
+      2.2576360651707373e-10
+     ]
+    },
+    {
+     "label": "deep_loop_d256",
+     "sd": 0.09674048745035344,
+     "sd_baseline": null,
+     "p_pass": [
+      0.22570857890658466,
+      0.16455113707952126,
+      0.11529379480136018,
+      0.07753878152731712,
+      0.05000000000000014,
+      0.030885378927468475,
+      0.00811818904818332
+     ]
+    },
+    {
+     "label": "deep_cycle_d320",
+     "sd": 0.01192882857509083,
+     "sd_baseline": null,
+     "p_pass": [
+      0.9999999867402114,
+      0.9999171195538146,
+      0.9753503867485871,
+      0.5644773533757717,
+      0.05000000000000014,
+      0.0002745690685915618,
+      2.7394995206954453e-15
+     ]
+    }
+   ],
+   "welch20v50": [
+    {
+     "label": "nominal 0.011",
+     "sd": 0.011,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      0.9999997041905998,
+      0.9995741088260669,
+      0.9531394545088744,
+      0.5063848431651066,
+      0.05000000000000003,
+      0.0004723649555832543,
+      1.4650558131222557e-13
+     ]
+    },
+    {
+     "label": "nominal 0.015",
+     "sd": 0.015,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      0.9998291047859755,
+      0.9885776757376976,
+      0.8339442743106276,
+      0.368025149966012,
+      0.05000000000000003,
+      0.0015713383355833105,
+      5.394478126860616e-10
+     ]
+    },
+    {
+     "label": "cand_c",
+     "sd": 0.00731541943713179,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      0.9999999999971196,
+      0.9999990014883758,
+      0.9956219958705164,
+      0.6874294902587752,
+      0.05000000000000007,
+      7.877511112565523e-05,
+      2.723187155213344e-19
+     ]
+    },
+    {
+     "label": "frozen_winner",
+     "sd": 0.004560014684035784,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      1.0,
+      0.9999999992830297,
+      0.9997554584940537,
+      0.8215201048462241,
+      0.05000000000000007,
+      1.2688707747398296e-05,
+      1.6306857409514978e-25
+     ]
+    },
+    {
+     "label": "plain_d192",
+     "sd": 0.013212118261196747,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      0.9999828678748455,
+      0.9965051179344333,
+      0.8944876016846353,
+      0.4220539405143281,
+      0.05000000000000006,
+      0.0009877758436155765,
+      2.4347014385652404e-11
+     ]
+    },
+    {
+     "label": "deep_loop_d256",
+     "sd": 0.09285375910117231,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      0.2363164572276982,
+      0.17111205810397262,
+      0.11871903626894975,
+      0.07881230520140621,
+      0.05000000000000011,
+      0.030282494556605335,
+      0.0074826284699116554
+     ]
+    },
+    {
+     "label": "deep_cycle_d320",
+     "sd": 0.005597452541324574,
+     "sd_baseline": 0.011579138067104122,
+     "p_pass": [
+      0.9999999999999991,
+      0.9999999861722403,
+      0.9992002532162143,
+      0.7751233057025431,
+      0.050000000000000065,
+      2.6045590903947882e-05,
+      5.037209758184046e-23
+     ]
+    }
+   ]
+  }
+ },
+ "amendments": [
+  {
+   "date": "2026-11-14",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 1",
+   "text": "Lost time to failed calls: (1) the gateway's refusals of a request's own format (bad_json, encoding, json_size) are no fault, and any other 4xx except 408/429/499 costs its own latency only (security-r1 SEC-R1-4); (2) past its last failure a run extends at most to the next successful call of any kind, else to the deadline; (3) a `nas wait` long-poll that hung past its poll time costs the time from when it would have returned to the earliest of its end, the CLI's timeout (poll + 30 s) and the agent's next call (faults-r1 F4); (4) a response complete before its connection broke is no failure (faults-r1 F1); (5) the egress proxy's own outages (scope proxy) and requests that failed at the proxy without a gateway record count as harness lost time, united with the gateway-logged intervals (faults-r1 F3, F5). Outages: broker and gateway downtime (both from heartbeats) are summed against the same limit (faults-r1 F3). The limit itself (15 min or 5% of wall time) is unchanged."
+  },
+  {
+   "date": "2026-11-14",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 2",
+   "text": "Lost time to failed calls: (1) a refused 4xx other than 408/429/499 costs its own latency only if a successful call of any kind follows within 11 minutes; otherwise it is an ordinary failure that extends to the next success or the deadline (fairness-r2 FR2-1: a dead LLM loop of history-format 400s cost 2 s); (2) Terminus-2's host loop: for every turn with failed LLM attempts (its nas/terminus.jsonl), the time from the start of the first failed call to the start of the next answered call, or to the deadline if the turn ended there, counts by the fault of each attempt's error, united with the gateway-logged spans (FR2-1); (3) an abandoned LLM call (408, 499, client disconnect) is harness lost time only if it came from the cell's harness client by its logged User-Agent (claude-cli/, codex_cli_rs/ or codex_exec/, GeminiCLI, nasbench-terminus/); from any other client it is no fault; records without a user_agent (before this amendment) keep the old rule (security-r2 SEC-R2-4); (4) requests that failed at the proxy are matched to gateway records after normalizing the raw URI as Modal's ingress does (%2F decoded, repeated slashes collapsed), a raw `//x` path (refused by the ingress itself) and paths outside the gateway's routes do not count, and neither do requests that start after the deadline or end within 30 s of it (SEC-R2-4, fairness-r2 FR2-6); (5) every span ends at the earlier of the deadline and the episode's close (fairness-r2 FR2-8). The limit itself (15 min or 5% of wall time) is unchanged."
+  },
+  {
+   "date": "2026-11-14",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 3",
+   "text": "Lost time to failed calls: (1) a run of failed LLM calls from the cell's harness client (by User-Agent; records without one count as the harness's) extends past its last failure only to the next answered LLM call of the harness client, or to the end of the window: successful `nas` calls of any kind (the harness's own resume hook: llm_seconds, its backoff waits and info; the host's; agent scripts') and other clients' calls no longer end it, so the idle or outage wait and the restart after a CLI exit caused by a provider or harness error count as lost time, as Terminus-2's host-side failures already did (fairness-r3 FR3-1: a 520-s outage cost Codex 975 s and was counted 490 s); under the same rule a harness-client 4xx stays bounded (its own latency) only if an answered harness LLM call follows within 11 minutes; runs of other clients' LLM calls and of `nas` calls keep the any-kind cap (security-r1 SEC-R1-4). (2) A close as 'deadline' before the deadline adds the seconds it cut off to the harness lost time, united with the other spans, and a close counts as the deadline's only within min(60 s, 10 s, half the limit) of it (the host clock check's 5 s plus 5 s of closing work; fairness-r3 FR3-3: the 60-s grace exceeded a 20-min pilot's limit). Re-deciding the 38 kept batches (238 episodes) changed no verdict. The limit itself (15 min or 5% of wall time) is unchanged."
+  },
+  {
+   "date": "2026-11-14",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 4",
+   "text": "Lost time to failed calls: (1) a 4xx of the cell's harness client (other than 408/429/499) stays bounded (its own latency) only if, besides an answered harness LLM call following within 11 minutes, no native CLI error exit falls between the 4xx's start and that answer (the trial's host-side nas/segments.jsonl: a segment whose return code is not 0, 124, 130 or 143, or whose exec was lost); otherwise it extends like any harness run, to that answer or the end of the window (faults-r4 FR4-1: Gemini CLI exited 144 on each of 10 reasoning-state 400s in a 300-s provider window and was resumed after the outage rule's 30 s each time; the old rule counted 5.8 s of about 325 s lost). Terminus-2 is unaffected (no segments; its stateless retry follows within about 1 s), and so are side-call 400s during long tool runs without a CLI exit. (2) OpenAI's answer to the first request after 60 minutes on a Responses WebSocket ('connection limit reached') is a provider recycle, no failed call (soak-r4 SOAK-R4-7). Re-deciding the kept batches (39 in runs/ plus 11 faults-r4 batches, 292 episodes) changed one verdict, the faults-r4-state Gemini CLI episode (5.8 -> 324.7 s, void), and one lost time (soak-r4-4h Codex 1.1 -> 0 s). The limit itself (15 min or 5% of wall time) is unchanged."
+  },
+  {
+   "date": "2026-11-15",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 6",
+   "text": "(1) Provider stalls (faults-r6 FR6-1): a harness-client LLM call that a provider held without content is provider lost time, united with the provider's failed-call spans. The gateway logs `ttfc_s` (the first event with generated content: a text, reasoning or tool-call delta, a content block or output item, or the final usage; keepalives, SSE comments and stream framing do not count; older records use `ttfb_s`). From the cell's answered calls: the median first content and the median generation rate over streamed calls with at least 2 s of generation and 100 output tokens (output tokens incl. reasoning over latency minus the earlier of the call's first content and the median; else 20 tok/s). An answered call whose latency exceeds the median first content plus its output at that rate by more than max(60 s, that expected time), and whose own first content came more than 60 s after the median, counts the smaller of the two; a call cut at the close with no content for over 60 s counts from start + the median first content to its end or the window end. A 600-s hang before any content, then answered, was counted 0 s before. Re-deciding the kept batches (runs/, 323 episodes with the faults-r6 batches) changed no production verdict by this rule. (2) Lost job attempts (faults-r6 FR6-2): a job attempt lost to infra after its container started (preempted, lost, its call cancelled) held its slot for nothing from its start to the loss; the broker export's `infra_lost_slot_fraction` (and `lost_attempts`) is added to `starved_slot_fraction` and the sum tested against the existing 5% limit. GPU Functions on Modal are preemptible by necessity. Re-deciding the kept batches changed two pilot verdicts (pilot-diverse-d1 ep-7142d44649bc, a 249.5-s lost attempt, 6.9%; roster-mock-anthropic ep-d2964155d8ef, 76.8 s, 8.5%). (3) An unlogged `nas wait` long-poll cut by a gateway restart counts from the outage's start (less the 10-s heartbeat), not its own start (faults-r6 FR6-3). (4) A logged LLM record with no User-Agent is not the harness's (security-r6 SEC-R6-3). The limits themselves (15 min or 5% of wall time; 5% of slot-time) are unchanged."
+  },
+  {
+   "date": "2026-11-15",
+   "section": "DESIGN 10 (void rule), notes/hardening.md \"Key split\"",
+   "text": "Harness attribution by key (hardening key split): a common-track episode has two keys, the sandbox's (accepted only on the nas routes) and the Harbor host's LLM-only key (accepted only on the episode's model routes, never in the sandbox). A gateway record made with the LLM-only key (`key_scope` \"llm\") is the harness client's whatever its User-Agent, and one made with the sandbox key (`key_scope` \"nas\") never is; the sandbox key is refused (403 `key_scope`, a logged violation) on every model route, so it reaches no provider and its refusals are no lost time. Combined keys (the native and exploratory tracks) and records logged before the split keep the User-Agent rule, including (4) of the previous amendment. The limits themselves are unchanged."
+  },
+  {
+   "date": "2026-11-15",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 7",
+   "text": "(1) Harbor host stalls (faults-r7 FR7-1): run_matrix wakes every second in the event loop that runs the trials (on the common track Terminus-2's whole agent loop) and records each wake more than 5 s late (CLOCK_BOOTTIME, which counts through a suspend) in `<batch>/host_stalls.jsonl`; every stall inside an episode's window (clipped to its start and to the earlier of its deadline and close) is harness lost time, united with the other spans, for every agent. The whole stall counts even when the agent was inside a long requested wait: conservative, the cost is a rerun, not a bias. A 202-s SIGSTOP of run_matrix in a 600-s episode was counted 0 s before. The reaper not reaping a stale trial whose process is alive (\"hung\") is correct and unchanged. (2) A Terminus-2 host-loop failure whose text reads as the provider's (LiteLLM MidStreamFallbackError, an in-band \"Provider returned error\") is the harness's when the gateway logged the harness client abandoning a call during that attempt (a client-abort record with the host's LLM-only key or the harness User-Agent): the host cut its own stream (soak-r7 SOAK-R7-1). The host's own watchdog (`HarnessStreamStall`, no stream event for 1,800 s) is a harness failure. (3) Every lost-time span (gateway runs, the host log, provider stalls, proxy outages, unlogged proxy failures, host stalls) is clipped to the episode's start as it already was to its end (security-r7 SEC-R7-2). (4) The host's records are read from the trial's host directory (`<trial>/host/`, written by the host only) for batches from 2026-11-15 on, and from `<trial>/agent/` before (security-r7 SEC-R7-1: the sandbox could overwrite `agent/`). The limits (15 min or 5% of wall time; 5% of slot-time) are unchanged."
+  },
+  {
+   "date": "2026-11-15",
+   "section": "DESIGN 10 (void rule), notes/hardening.md round 8",
+   "text": "(1) An agent that ends its own terminal on the common track (security-r8 SEC-R8-3: `tmux kill-server`, `exit` in its last shell or `kill -9 -1` as the agent user; the tmux server runs as the agent user) ends Terminus-2's loop by one rule on both ways it shows (a failed send of keystrokes while the session is gone, and upstream's own check before a turn): the episode stays open and closes at its deadline as \"terminal_ended\", a normal close like \"deadline\" (never voided, never rerun); a failed send while the session still exists stays an error. Before, the first way ended the run as \"error\", an early close, voided and rerun once: the model could force a rerun of its own episode. The checker flags it (`terminal_ended`) for review. (2) Terminus-2's host log: a failed call that was retried and answered inside the same attempt (no `llm_error` event, e.g. the host's no-event watchdog's abort followed by an answer) counts from its start to the next call's start, by its fault (the same attribution and harness-abort match as the attempts), united with the gateway's spans (faults-r8 FR8-1: such calls counted only from the gateway's view, which a host abort of a stream gone quiet can miss). (3) An egress proxy outage starts at the end of the last passing health check before it (faults-r8 FR8-4: conservative, a rerun, not a bias), else at the start of the failing one. The limits (15 min or 5% of wall time; 5% of slot-time) are unchanged."
+  },
+  {
+   "date": "2026-11-15",
+   "section": "DESIGN 2, 4, 5, 9.1, 10; notes/hardening.md \"Upstream alignment\"",
+   "text": "Upstream alignment: (1) Architecture rules are exactly upstream's: the 12 approved edits, total unique params strictly < 27,144,960 for the minparams final (mincap: <= the V2 cap, unchanged), n_heads dividing d_model; every cap the harness had added is removed (FLOPs/token <= 2x baseline, est_seconds <= 900, loop <= 64, applications <= 128, hidden <= 16,384, d_model 32-1,024, head dim >= 8, |residual scale| <= 10). The validator checks the format only (format key, ID syntax, no unknown keys, every declared FFN used, value types, positive integers at most 2^53 - 1 for sizes, finite scales); FLOPs and est_seconds stay in the report as information (the est_seconds_coefficients pin and the STAT-2 checks are unchanged). (2) No job time limit but the episode deadline: gpu_job and mock_job run under Modal's 24-h maximum, the trainer stops at the deadline or, as a backstop, 23.5 h after the job starts; scoring jobs have no cap but that. A scoring run that fails on its own merit still counts as a failure: non-finite loss, out of memory, or status timeout at the backstop; any other failure is scoring_error as before. Nothing in the void rule or the fairness checker depended on the 22-minute limit; their limits are unchanged. (3) TASK.md (both tasks) has no noise section and no noise numbers (agents judge noise from the 50 baseline reference runs, which stay; agent_text's base_mean, base_sd, pair_sd*, rerun_sd, cap_mean and cap_sd are retired: kept here, never rendered), no compute cap and no 22-minute limit, states 'no compute limits other than the deadline and the GPU's 80 GB memory' with the episode's hours and slots, and explains the pass rule in one plain-English sentence next to the formula; the rule itself (welch20v50, margin 0.01, alpha 0.05, 20 vs 50 seeds) is unchanged. (4) Every job's full training statistics are available to the agent, the same for every model (nas metrics, nas checkpoint, nas submit --checkpoints; dev data only, never held-out). (5) The task code changed (statistics, checkpoints, the out-of-memory pre-check), so task_code_hash is now 5f52dc90cfb2...; it is accepted because the numbers training produces are unchanged, so the calibration references remain valid: on Modal H100s (app ap-2vTI70wgXbvBR6UTqpHQfK, repro/parity.py, repro/results/align/parity-align2.json), in deterministic mode (torch.use_deterministic_algorithms, compiled and eager), baseline and candidate C, seed 1000, the first 500 steps of the 5,000-step schedule: upstream's unmodified trainer, the calibration runs' trainer (commit 8a3b3c3, task_code_hash bd32a7494e88...) and the new trainer give bitwise identical dev and train-diagnostic CE at every evaluation, identical 25-step train-loss windows (20 compared), identical training loss at every one of the 500 steps (old vs new), bitwise identical best-dev weights (all three) and final weights (old vs new), identical held-out CE (old vs new, and upstream's own scorer on its best.pt equal to ours), and the new trainer's checkpoint files equal its weights; the step-0 dev and train-diagnostic CE of all three equal the calibration runs' recorded values for that spec and seed bitwise. In production mode (compiled, not deterministic, full 5,000 steps with held-out), the new trainer reproduces the calibration runs' step-0 losses and answer tokens exactly and lands within compile rerun noise: best dev -1.4 and +2.3 rerun sd (0.0026), held-out +0.0014 and +0.0050 (baseline, candidate C; notes/repro.md measured candidate C replicate sd 0.0033 held-out). See notes/hardening.md 'Upstream alignment'.",
+   "accepted_task_code_hash": "5f52dc90cfb24dbfa087fc975942ed3c29be1f04ac1610a68a3129955942a87c",
+   "evidence": "repro/results/align/parity-align2.json"
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN 2, 5, 9.1, 9.3, 10; notes/hardening.md \"Ranked finals\"",
+   "reason": "maintainers' decision of 2026-11-16",
+   "text": "Ranked final candidates (minparams). The agent may register up to 3 ranked final candidates (rank 1 = its main pick; `nas final SPEC.json [--rank 1|2|3] --predicted-delta X --pass-prob P`, `nas final --clear-rank N`); a registration without a rank replaces the whole list with that one spec (rank 1), one with a rank replaces that rank only; the same spec cannot hold two ranks; the list registered at the deadline counts. Every candidate must satisfy the architecture rules (params < 27,144,960) and carries its own predictions (predicted_delta, predicted_pass_prob). After the deadline each registered candidate is trained on the same 20 scoring seeds (1000-1019) and compared with the 50 baseline runs (1000-1049) on held-out loss by the frozen rule welch20v50 (margin 0.01 nats) at a Bonferroni-adjusted level: one-sided alpha = 0.05 / k, where k (1-3) is the number of distinct candidate specs registered at the deadline, so the family-wise chance of passing any truly worse candidate stays at most 0.05. Score: the parameter count of the smallest passing candidate (ties: the lower rank number); if none passes, the baseline's (no reduction). A candidate whose scoring run fails for a reason charged to the agent (non-finite loss, out of memory, the 23.5-h backstop) does not pass; the others still count. No confirmation round. k = 1 is the rule as frozen (alpha 0.05), and an episode created before this change, or one that registered a single final, is k = 1, rank 1; its score is unchanged. The per-episode primary score is unchanged in meaning (r of the scored candidate if any passes, else 0); score rows also record every candidate's test (alpha, UCB, pass), k, the alpha used and the winning rank; prediction calibration (Brier) is per candidate. mincap has no pass rule and keeps one final. TASK.md (minparams) and docs/CLI.md explain the list, the stricter bar per candidate and that the smallest passing one counts (adaptations.AGENT_FACING_CHANGES)."
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN 4, 5; notes/hardening.md \"Post-e2e defaults\"",
+   "reason": "post-e2e defaults: the agent-visible references carry every training statistic",
+   "text": "Agent-visible reference runs rerun with the current trainer (task code 5f52dc90cfb2, which records every training statistic): the baseline on seeds 0-49 (published as minparams/baseline and mincap/baseline) and plain_d192 on seeds 0-9 (mincap/plain_d192), same specs and seeds, no held-out evaluation, through the admin path (scripts/references.py; run store results/calibration/references_v2_runs.jsonl, tag sentinel:refs-v2). Compared before publishing (results/calibration/references_v2_compare.json): baseline best dev mean 3.40518 (sd 0.0117) against 3.40517 (sd 0.0125), difference +0.00001 +- 0.00242, same-seed correlation 0.90, per-seed difference sd 0.0054; plain_d192 3.59779 (sd 0.0152) against 3.59541 (sd 0.0138), difference +0.00239 +- 0.00650: no shift beyond rerun noise. `references` holds the new sets' summaries; the calibration sets are kept under `references.superseded` and, as published, in results/calibration/references_v1.json. Scoring is unchanged: the 50 held-out baseline runs on seeds 1000-1049 (`baseline.heldout_ce`), the rule, the scoring seeds and the accepted task-code hashes are as before; the agent-visible references never enter a score."
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN D9, 8, 9.1, 10; notes/hardening.md \"Pre-compaction notice and terminal restart\"",
+   "reason": "pre-compaction notice (maintainers' request); security-r8 SEC-R8-3 policy (b), built as the track rule behind one switch (adaptations.TERMINAL_ENDED_POLICY: \"restart\", the default, or \"end\", which keeps the 2026-11-15 rule (1) bit for bit); its review (key precompact-fix: RC-1, RC-2, RC-3, RC-4, F2, PCP-1)",
+   "text": "Common track (Terminus-2). (1) Terminal restart, amending the 2026-11-15 rule (1): an agent that ends its own terminal (`tmux kill-server`, `exit` in its top shell, `kill -9 -1` as the agent user) no longer ends its loop: the harness starts a new tmux session set up as the first (the same start command, user, working directory, environment, pane size and history limit; the pane log is appended to), drops the unexecuted rest of the reply that was running (recorded, never sent) and puts a fixed note at the top of the next user message (the same for every model); at most 25 restarts per episode. Only tmux's own answer that the session is gone counts as an end: a failing check (the agent's own memory or pid pressure, a server exiting mid-answer) is no evidence and is rechecked, a restart that finds the session still there is none (recorded, nothing dropped), and a restart that fails is tried 3 times over about 30 s; the new pane gets the first pane's own history limit. The 26th end, or a restart that fails every try, falls back to the 2026-11-15 rule: the loop stops and the episode closes at its deadline as \"terminal_ended\", a normal close (never voided, never rerun). Restarts are the agent's own doing: they are no lost time and no void reason (a model still cannot force a rerun of its own episode); infra_summary counts them (`terminal_restarts`) and the checker flags them for review (`terminal_restart`). (2) Pre-compaction notice: the first time the counted context passes compact_at in a compaction cycle the harness does not summarize yet; a fixed notice (the same for every model) goes at the top of the next user message and the model takes exactly one more normal turn (a reply that does not parse gets one more, the notice again and then upstream's parse-error message, when the summary call after it keeps a full output cap; a second one counts as the turn); the next check summarizes whatever the count (upstream's three steps, unchanged), and the notice turn's own observation goes at the top of the handoff after a fixed label (the same for every model). One notice per cycle, reset after every summarization, a failed one included; a summarization after a context-length error gets none (the checker flags it, `summarize_without_notice`). compact_at is lowered where needed so that compact_at + 8K + 3 x the output cap + 2 observations (10K each) + the notes fit in the window, and the summary call's prompt (the same less its own output cap) in the model's documented prompt limit (the turn that passes the trigger, the notice turn and the summary call each with a full output cap): 36 of the 37 usable roster models with windows under 357K change (Nova Pro, 300K with a 5,120-token cap, keeps 230K) (e.g. o3 and the 200K Claude 4.5 models 160K -> 105.7K, the 262K models 212.8K -> 139.8K, Muse Glimmer 101.4K -> 67.8K), and so do the five 400K GPT-5.x models whose prompts are limited to 272K (gpt-5, 5.1, 5.2, 5.3-codex, 5.4-mini: 230K -> 178.1K); every other model with a window of 357K or more keeps 230K. Every summarization call asks for at most min(the output cap, window - a bound of its prompt) tokens and is not sent when that bound passes the prompt limit, so none can exceed the window or the prompt limit; a reply cut at a room the window cut below the cap is kept. TASK.md (both tasks) says the context is compacted when it grows large and that a notice one turn before lets the agent save what it needs (adaptations.AGENT_FACING_CHANGES). The void and starved-slot limits are unchanged."
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN D9, D10, 5, 8, 9.1, 9.2, 10; notes/hardening.md \"Integration for the OpenAI run\"",
+   "reason": "maintainers' decisions of 2026-11-16 (the first scored run: the 16 OpenAI roster models x 1 episode x 10 h x 1 H100, all at once; effort high; the pre-compaction notice on; terminal restart policy \"restart\"; the \"keep your terminal alive\" list in TASK.md; the scoring protocol unchanged) and the decisions on the pre-compaction review (an observation counts 15K tokens; RC-2's 178,129 kept, now 168,099 with the 15K term; PCP-1 option (b) kept; RC-1's trade-off accepted; Mistral Large 4's idle timeouts a roster record only); minor review findings RC-7, RC-8, F4, F5 (in part), F6, F7, F8, F9, PCP-4, PCP-5, PCP-7",
+   "text": "(1) D10: at most 16 H100s at once in total (agent episodes, admin and scoring jobs), never unbounded: gpu_job max_containers 16, the broker's GPU pool 16 by default and refusing more than max_containers, the batch cap 16 (a GPU batch runs at most capacity - admin slots // slots episodes at once); the broker takes 160 concurrent inputs. Setup and probe work keep to mock jobs or at most 4 H100s. (2) Common track (Terminus-2): the window rule counts an observation as 15K tokens (30,000 bytes at 2 bytes per token; 10K before), so compact_at + 8K + 3 x the output cap + 2 x 15K + the notes fits the window and the summary call's prompt the model's prompt limit: 41 usable models compact 10,030 tokens earlier (o3 and the 200K Claude 4.5 models 95,635; the 262K models 129,813; Muse Glimmer 57,724; the five 400K GPT-5.x models 168,099; the ten 1.05M OpenAI models and every other window of 357K and up keep 230K); a summarization call whose output room is under 4,096 tokens is not sent (as one with none). (3) The restart note reads 'Note: the terminal session ended (for example after exit, tmux kill-server or killing all your processes) and a new terminal was started. Any commands of your last reply that had not been sent when it ended were not run. Files are kept; processes started from the old terminal may have stopped. Jobs submitted with nas are not affected.' A terminal that ended before a summarization reads the screen is restarted first. (4) TASK.md (both tasks): the compaction sentence is 'Your context may be compacted over these hours (on some harnesses after a notice), so keep /work/NOTES.md current ...'; Practical notes carry a 'Keep your terminal alive' list (the sandbox user `agent`); one slot reads in the singular; minparams Scoring states the 1 - 0.05/k level once (item 4, with the rule's quantile). (5) Checker: a reactive summarization inside a notice turn is counted apart (`summaries_reactive_in_notice_turn`), not flagged; a wait a terminal restart cut short is no early return (`restart_cut_waits`). The void rule, the pass rule, the scoring seeds, the references and the limits are unchanged."
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN 2, 5, 10; notes/hardening.md round 9",
+   "reason": "hardening round 9 (key harden-r9): faults-r9 FR9-1, FR9-2, FR9-3; fairness-r9 FR9-1, FR9-2; security-r9 SEC-R9-1, SEC-R9-2, SEC-R9-3; soak-r9 SOAK-R9-1, SOAK-R9-7; the decisions marked pending are the maintainers'",
+   "text": "(1) Charged scoring failures: a scoring run that failed inside the trainer with 'RuntimeError: CUDA error: an illegal memory access' or '... misaligned address' (score.REPRODUCIBLE_CUDA_ERRORS) is charged when the automatic fresh-container rerun of the same key fails with the same one again; one alone stays a scoring_error (rerun once). Before, it was a scoring_error for good (reviewed by hand), while the same head-dim defect as a non-finite loss was charged. A hand-reviewed scoring_error can be closed as charged only by the logged operator action `scripts/score.py charge JOB --reason` (a `charge` line in the run store). (2) A run that Modal's 24-h limit ends after it passed the 23.5-h backstop (the job's watchdog marked its progress record 10 min after the backstop, or it started 84,600 s before) is the charged `timeout`, built from its progress record with its partial curve and the trainer's env; before, it was an infra loss retried up to 6 times per seed and the candidate stayed pending. (3) A candidate's charged failure on any finished seed (with matching provenance) decides it, scoring_failed, whatever its other seeds are doing. An episode waits on a candidate (pending, scoring_error, provenance_mismatch) only while that candidate could still change the outcome: no scored candidate passes yet, or it has fewer parameters than the winner, or as many and a lower rank; otherwise the episode is scored past it, the candidate keeps its status with passed None, is listed in `unresolved_ranks` and is left out of every Brier score (and counts as absent in the report's bootstrap). k and alpha never depend on outcomes. (4) Canary: a distinct spec whose est_seconds is above 7,200 s runs its first scoring seed alone first; a charged failure there decides it (as it would with all 20 seeds, under (3)); its other 19 seeds run only after the canary trained. Operator-side and not agent-facing: scoring prints its plan (est_seconds x seeds to go, GPU-hours, $) and needs --confirm-slow (logged in the run store) above 2 h per run or 400 GPU-h; it sets back the admin slots it reserved. (5) TASK.md (both tasks) lists the charged failures as 'non-finite loss, a GPU error that repeats when rerun, out of memory, or training not finished within 23.5 hours' (was '... not finishing within 24 hours'). (6) Not changed: the void rule, the pass rule, the scoring seeds, the references and the limits. The gateway now estimates the output of an Anthropic or Responses stream that failed in-band before its terminal event (it booked message_start's placeholder); such calls stay provider lost time in the void rule pending a maintainers' decision (soak-r9 SOAK-R9-1: whether an in-band error after about a cap's worth of streamed output is provider time or the model's lost turn, like a max_tokens runaway); the checker reports them as `failed_after_cap_output`. The window rule's 15K observation term is a typical bound, not a worst case (dense numeric tables reach about 18.5K o200k tokens per 30 KB, digit-splitting tokenizers about 30K); whether to raise it is a pending decision (RC-3). The answers call of a summarization is bounded by the summary's text, not its reasoning. (7) Common track and checker: an `all_at_once` batch starts only if the deployed pool has a free slot for every unit (other open episodes and admin slots subtracted) and, if scored, an otherwise idle broker; the checker flags `late_start` (an episode over 10 min after the batch's first), `final_at_risk` also for a final sent before the deadline and answered 'final is locked' and for a broker outage across the deadline, `pane_capture_truncated` (captures cut at 48 MiB, the first pane's history limit in lines), `served_model_changed`, `service_tier_not_default` and `failed_after_cap_output`."
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN 4, 10; notes/hardening.md \"Head-dimension rule\" 6",
+   "reason": "option 3 of notes/hardening.md \"Head-dimension rule\" 4 (remove the cause instead of a validator rule), made conditional on GPU evidence that every previously failing pair trains on 3 seeds and that parity holds; both held (key headdim-fix)",
+   "text": "Head-dimension fix (option 3 of notes/hardening.md 'Head-dimension rule' 4, applied because its condition held: every previously failing (head dim, heads) pair trains on all 3 seeds and parity holds). The trainer compiles the training forward with inductor's matmul shape padding off: torch.compile(hidden_states, dynamic=False, options={'shape_padding': False}) instead of mode='default' (which sets no options; torch.compile takes one or the other). This removes the cause of the head-dim failures: torch 2.7's pad_mm pass padded the attention-score product q.k^T up to a multiple of 8 in the head dimension when that benchmarked faster, and the padded kernel broke for many head dims (non-finite gradients or CUDA illegal memory accesses, depending on the head dim, the head count, the seed and the container, as late as step 94). Task code e198279e2ad1... replaces 5f52dc90cfb2... (H100 80GB HBM3, the recorded GPU image). Evidence: (1) all 93 specs that failed in the defaults sweep and the headdim-rule boundary sweep, map and stability runs (90 plain (head dim, heads) pairs, head dims 3-327 at 1-54 heads, and the other three head-dim-54 specs including the e2e-3h spec c9d3d367) trained to step 500 on seeds 0, 1 and 2: 279 of 279 runs, each in fresh subprocesses with empty compile caches, 54 containers; master's trainer in the same container on seed 0 failed 90 of them (78 non-finite, 12 illegal memory access, at steps 0-86) and trained 3 (head dims 129, 131 and 137 at 2 heads); 10 control pairs that trained before trained on all 3 seeds with both trainers, best dev at step 500 within compile rerun noise of each other; with the new trainer pad_mm saw shape_padding off for every compiled matmul and padded none (repro/results/headdim/verify-report.json; scratch/headdim-fix/verify.py, apps ap-FSlUGA27uyk1BI2cCzrtQm and ap-5Sbpg3YVo2qm3kaMRrzE7O). (2) repro/parity.py (apps ap-F6i7KRgI5pvrFEIxteGXBF and ap-PVajnKtvEILuP5u6ULr21J; repro/results/headdim/parity-headdim1.json and parity-headdim1-fw.json): in deterministic mode, compiled and eager, baseline and candidate C, seed 1000, 500 steps, upstream's unmodified trainer, the calibration runs' trainer (8a3b3c3, bd32a7494e88...) and the new trainer give bitwise identical dev and train-diagnostic CE at every evaluation, 25-step windows, training losses at all 500 steps, best and final weights and held-out CE (upstream's scorer equal to ours); the calibration trainer's pad_mm reached its decision for every compiled matmul of these specs (96 baseline, 444 candidate C) and none needed padding in any dimension, so none was padded. Production mode, 5,000 steps: the baseline on seeds 0, 1 and 2 against the published references, best dev +0.0080, +0.0000 and +0.0006 (+1.47, +0.01 and +0.12 times the per-seed rerun sd 0.0054), step-0 losses and answer tokens equal; the calibration's frozen_winner (head dim 26, whose attention-score product pad_mm padded) on seeds 1000 and 1001 against its calibration runs, best dev -0.0016 and -0.0054, held-out -0.0017 and +0.0003, step-0 equal. Speed: specs whose matmuls were padded and trained now run them unpadded; per-step time new/old in the same container 1.01-1.04 where only the attention-score product was padded, 1.07-1.21 with an odd head dim or a d_model that is not a multiple of 8 (aligned controls 1.02 and 0.99); compile 3-26% faster; the frozen winner's training 4-7% slower. bd32a7494e88... and 5f52dc90cfb2... stay accepted (runs of a spec that trains under both are within rerun noise of each other). No agent-facing text changes: the nas validate warning on head dims that are not a multiple of 8 names a slower attention kernel, which stays true, and no text said such head dims fail. The round 9 rule (a CUDA illegal memory access or misaligned address that the fresh-container rerun reproduces is charged) stays as the backstop. The rule, the scoring seeds and the references are unchanged.",
+   "accepted_task_code_hash": "e198279e2ad16e37010571d0b8784a150d4a338c1eb91f537c6115fe97b0ef61",
+   "evidence": "repro/results/headdim/parity-headdim1.json",
+   "evidence_more": [
+    "repro/results/headdim/parity-headdim1-fw.json",
+    "repro/results/headdim/verify-report.json"
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "section": "DESIGN 10 (\"Freeze\"); notes/openai_run.md",
+   "reason": "maintainers' decisions of 2026-11-16 (everything locked: later labs run the same frozen code; the first scored run in two waves of 8)",
+   "text": "Freeze: the harness is frozen at git tag bench-openai-v1 (`freeze`: the rule, how to run and check it, the batch settings, the trainer's task_code_hash, and the fingerprint report.py compares: the version fields of minparams on the common track as one sha256, their readable parts and the deployed code hashes; scripts/freeze_check.py compares a checkout, the deployed app and batch manifests with it). Rendered tasks no longer carry the batch name in task.toml, so batches of the same settings pool as one harness version (before, report.py refused to pool any two batches, e.g. the two waves, without --allow-mixed-harness). The trainer the sandbox ships as /work/reference/train.py changed with the head-dimension fix (agent-visible; now in adaptations.AGENT_FACING_CHANGES, which the head-dimension fix's note had said was unchanged). The void rule, the pass rule, the scoring seeds, the references and the limits are unchanged."
+  },
+  {
+   "date": "2026-11-17",
+   "section": "DESIGN 10 (\"Freeze\", roster additions); DESIGN 9.3 (nas C-c); notes/openai_run.md \"Round 2\"; notes/ctrlc_fix.md",
+   "reason": "maintainers' decisions of 2026-11-17: round 2 of the OpenAI run gives every OpenAI model a second episode and adds gpt-6.2-astra and gpt-6.2-sol (announced that day), with every existing model's episodes run exactly as in round 1 (key v11-build); and that v1.1 also carries the C-c CLI fix (key ctrlc-build, notes/ctrlc_fix.md; key int11 records it here)",
+   "text": "v1.1 = bench-openai-v1 + roster additions (gpt-6.2-astra, gpt-6.2-sol) + the C-c CLI fix, decided 2026-11-17. (1) Roster additions only: The round-2 harness is git tag bench-openai-v1.1: bench-openai-v1 plus two roster entries (gpt-6.2-astra and gpt-6.2-sol: openai route, the GPT-6.x settings of gpt-6-astra and gpt-6.1-sol, the prices of 2026-11-17) and the code that reads a recorded additions-only roster as the frozen one (freeze.roster_additions; nasbench/scoring/freeze.py, report.version_fields, scripts/freeze_check.py). Every bench-openai-v1 roster entry is byte-identical, so round-2 episodes of the 16 round-1 models run as in round 1, and bench-openai-v1 and bench-openai-v1.1 batches pool in report.py as one harness version without --allow-mixed-harness. Rule: A roster whose text is the frozen roster's (fingerprint.roster_sha256, the roster of base_tag) with whole [[model]] blocks of new ids inserted, every frozen entry, the header and every comment byte-identical and in order (nasbench.scoring.freeze.roster_additions), is the same harness for the frozen roster's models. Each such roster is recorded in versions (its tag, the ids it adds, its roster_sha256 as manifests record it, and code_roster, the deployed `roster` code hash); report.py's version fields and scripts/freeze_check.py (checkout, checked against base_tag's roster with git; deployed app; manifests) read a recorded version's hashes as the frozen roster's, and report.py notes which batches ran which roster. The added models' cells are compared only with themselves. Anything else still fails: a changed, removed, moved or duplicated entry, a changed header, an unrecorded roster, or any other difference in the fingerprint (agents code, gateway policy, render, libraries, trainer, any other deployed component). Unchanged by (1): the agents and gateway code, the rendered task, the trainer (task_code_hash), the libraries, every deployed component but the roster, batch_template, the pass rule, the scoring seeds, the references and the void rule. (2) The C-c CLI fix (key ctrlc-build; evidence notes/ctrlc_fix.md): nas interrupted by C-c prints the same one line and then ends by SIGINT (nasbench/cli/nas.py exit_interrupted) instead of exiting with status 130, so one C-c stops a shell loop or ; list around it; recorded in adaptations.AGENT_FACING_CHANGES; no counted round-1 episode sent C-c to a nas command (openai-10h-w1: none; openai-10h-w2: only the voided gpt-5.3-codex episode, and one C-c at an idle prompt). It changes exactly three frozen fingerprint fields, each recorded as an (old -> new) hash pair in freeze.cli_fix.fingerprint: version_fields_sha256 (behind it, recorded in freeze.cli_fix.version_fields: the render's nas_cli_sha256 and build_context_sha256, agents_code_sha256, and the agent-facing changes list with the one added entry), agents_code_sha256 (adaptations.py) and the deployed code.cli. report.version_fields, freeze_check (checkout, deployed app, manifests) and report.py read a batch's fields as bench-openai-v1 only when they are exactly the recorded new values (the fields without any cell's facts hash to the recorded new version_fields_sha256, and with the recorded old values put back to the frozen one) and its deployed cli hash is the recorded new one; anything else, another nas.py or any other code change included, is still a different harness version. The checks also read the recorded hashes at both tags with git (nas.py, nasbench/cli, nasbench/agents; between the tags only nas.py and adaptations.py change there). So bench-openai-v1 batches (round 1) and bench-openai-v1.1 batches (round 2) pool in report.py as one harness version without --allow-mixed-harness; report.py notes which batches ran the added roster and which the C-c fix."
+  }
+ ],
+ "freeze": {
+  "tag": "bench-openai-v1.1",
+  "tags": {
+   "bench-openai-v1": "2026-11-16: the frozen harness (round 1: openai-10h-w1, openai-10h-w2); fingerprint and task_code_hash below are its",
+   "bench-openai-v1.1": "2026-11-17: bench-openai-v1 + roster additions only (gpt-6.2-astra, gpt-6.2-sol; roster_additions) + the C-c CLI fix (cli_fix; notes/ctrlc_fix.md), and the code that reads both as the frozen harness; round 2: openai-10h-r2a, openai-10h-r2b"
+  },
+  "date": "2026-11-16",
+  "decided_by": "the maintainers (2026-11-16: everything locked; later labs run the same frozen code)",
+  "rule": "Every scored episode that is compared with the OpenAI run (the OpenAI roster models: round 1, batches openai-10h-w1 and openai-10h-w2 at git tag bench-openai-v1; round 2, batches openai-10h-r2a and openai-10h-r2b at bench-openai-v1.1), from any lab, runs the harness at git tag bench-openai-v1.1 of the nas-agent-bench repository (bench-openai-v1 + roster additions only, roster_additions, + the C-c CLI fix, cli_fix): the checkout's frozen paths equal the tag's, the deployed app 'nasbench' runs that code, and the batch uses the settings in batch_template (any usable roster model; Terminus-2 common track; effort high). A roster that is the frozen roster with whole model entries added (every frozen entry byte-identical), recorded in roster_additions.versions, is the same harness for the frozen roster's models; the C-c CLI fix (cli_fix) differs from bench-openai-v1 only in its recorded (old -> new) hashes, which are read as the frozen ones only as a whole: report.py pools bench-openai-v1 and bench-openai-v1.1 batches as one harness version. A batch that does not match is a different harness version: report.py does not pool it with these (it stops unless --allow-mixed-harness, which marks it). Changing the frozen harness otherwise needs the maintainers' decision and a new tag and freeze block; the earlier tags' batches stay as they ran.",
+  "how": [
+   "git checkout bench-openai-v1.1 (a detached HEAD, or a branch whose frozen paths equal the tag's; later commits may change only notes/, DESIGN.md, README.md and tests/); round 1 ran bench-openai-v1",
+   "uv sync --frozen (the locked environment: Harbor, LiteLLM and the rest of uv.lock)",
+   "uv run python scripts/deploy.py --status: 'code = local checkout'; if it is not, and it says 'redeploy safe (idle)', uv run python scripts/deploy.py from the tag",
+   "uv run python scripts/freeze_check.py --deployed: 'frozen harness bench-openai-v1.1: checkout, deployed app match' (the deployed code must equal the checkout's: deploy bench-openai-v1.1 before a batch with an added model)",
+   "a batch TOML with batch_template's settings (pilot = false, no [text]; its own batch name, cells, n, block_seed and max_concurrent); uv run python scripts/run_matrix.py BATCH.toml --dry-run, then the systemd-run launch in scripts/run_matrix.py's docstring, never --allow-drift",
+   "after the batch: uv run python scripts/freeze_check.py --manifest runs/BATCH/manifest.json (and the earlier batches' manifests) before scripts/score.py and scripts/report.py; report.py without --allow-mixed-harness"
+  ],
+  "frozen_paths": [
+   "nasbench",
+   "harbor_tasks",
+   "scripts",
+   "data",
+   "results/calibration/FROZEN_PROTOCOL.json",
+   "pyproject.toml",
+   "uv.lock"
+  ],
+  "track": "common",
+  "batch_template": {
+   "task": "minparams",
+   "pilot": false,
+   "wallclock_sec": 36000,
+   "slots": 1,
+   "gateway_url": "https://your-workspace--nasbench-gateway.us-east.modal.run",
+   "egress": "proxy",
+   "admin": "modal",
+   "executor": "gpu",
+   "modal_app": "nasbench-agents",
+   "all_at_once": true,
+   "anthropic_cache_ttl": "1h",
+   "context_policy": null,
+   "compact_tokens": 230000,
+   "text": null,
+   "cells": [
+    {
+     "agent": "terminus-2",
+     "route": "openai",
+     "model": "gpt-6-luna",
+     "effort": "high"
+    }
+   ]
+  },
+  "task_code_hash": "e198279e2ad16e37010571d0b8784a150d4a338c1eb91f537c6115fe97b0ef61",
+  "fingerprint": {
+   "version_fields_sha256": "3756e88f0c06ec74a92032dc47d9b48f688833d5f42815ca92a9624cafb318dc",
+   "agents_code_sha256": "82f090eaebeb0c0489981f80f0db9d8281508df2a041b7bff42bc0000237a7b6",
+   "gateway_policy_sha256": "e29286b07bd4fa2debf7bd722102ab1d5a1044ea90ac2cb37f0ba1210250deb7",
+   "roster_sha256": "31a2f520071c3e914562d5d62876e866c1b2ed92c12a5884726fb10ad8badc9e",
+   "uv_lock_sha256": "412be051500d6c9c635c322b8049b6a3157d47ad470055b70f2f2ac5030f84e0",
+   "harbor_version": "0.25.0",
+   "litellm_version": "1.97.0",
+   "instruction_sha256": "8874bcd58404f6600e92a26c038c3e7607f0e50648ed04868a1b629ce376f9e3",
+   "task_toml_sha256": "859c7481a51733e7dace2bede751ff396c15784083f0f41cc1e372f7889baa16",
+   "code": {
+    "task": "52607ed82fa9930374c7f4996390468308288b6d0610343f615b314bfb8ffd57",
+    "broker": "5be299d876f484ea154771a24e51a99636a5ed55989f003cceb5471498cdacfe",
+    "gateway": "2cda60da246896ba30bdf72d08ef277ae63f5b429dad009a18bb561fbdc58d42",
+    "modal_support": "b1ca754d66b590c456627e17d3dc3847ecfbe7ffdc07c8144c4af80a962db057",
+    "cli": "ccc7d848973f1febff85c7109f7cc81b8a0e26cd2d6c4a5a9a6aee0eb070654a",
+    "modal_app": "973f3a75a6129b3a8ce018a8f42ef4610082179c97fce4e30395f0e2de5dc1c7",
+    "roster": "d4830fda39beec0c735679927dfa1a5939a1737959290f10bd5428e7499daae2"
+   }
+  },
+  "roster_additions": {
+   "rule": "v1.1: roster additions only, decided 2026-11-17. A roster whose text is the frozen roster's (fingerprint.roster_sha256, the roster of base_tag) with whole [[model]] blocks of new ids inserted, every frozen entry, the header and every comment byte-identical and in order (nasbench.scoring.freeze.roster_additions), is the same harness for the frozen roster's models. Each such roster is recorded in versions (its tag, the ids it adds, its roster_sha256 as manifests record it, and code_roster, the deployed `roster` code hash); report.py's version fields and scripts/freeze_check.py (checkout, checked against base_tag's roster with git; deployed app; manifests) read a recorded version's hashes as the frozen roster's, and report.py notes which batches ran which roster. The added models' cells are compared only with themselves. Anything else still fails: a changed, removed, moved or duplicated entry, a changed header, an unrecorded roster, or any other difference in the fingerprint (agents code, gateway policy, render, libraries, trainer, any other deployed component).",
+   "decided_by": "the maintainers, 2026-11-17 (round 2 of the OpenAI run: a second episode per model, and gpt-6.2-astra and gpt-6.2-sol, announced that day); key v11-build",
+   "date": "2026-11-17",
+   "base_tag": "bench-openai-v1",
+   "versions": [
+    {
+     "tag": "bench-openai-v1.1",
+     "date": "2026-11-17",
+     "added": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+     ],
+     "roster_sha256": "c9c38506bd77e92e954dbfe9bd998cd627d9f2576e47765aabf76f36a1d63b00",
+     "code_roster": "dd643db29ad79970f6f6bf3adf49413c2b6a6a5ecc70f2974940c085a82942cb",
+     "batches": [
+      "openai-10h-r2a",
+      "openai-10h-r2b"
+     ]
+    }
+   ]
+  },
+  "cli_fix": {
+   "rule": "v1.1: the C-c CLI fix, decided 2026-11-17 (evidence notes/ctrlc_fix.md; key ctrlc-build, recorded by key int11). The C-c CLI fix: nas interrupted by C-c prints the same one line and then ends by SIGINT (nasbench/cli/nas.py exit_interrupted) instead of exiting with status 130, so one C-c stops a shell loop or ; list around it; recorded in adaptations.AGENT_FACING_CHANGES; no counted round-1 episode sent C-c to a nas command (openai-10h-w1: none; openai-10h-w2: only the voided gpt-5.3-codex episode, and one C-c at an idle prompt). It changes exactly three fingerprint fields, recorded below as (old -> new) pairs (fingerprint); version_fields lists the version fields behind version_fields_sha256 that it changes (a hash pair each; the agent-facing changes list by its canonical sha256, with the sha256 of the entry it adds). nasbench.scoring.freeze.frozen_cli_fields reads a batch's version fields as bench-openai-v1 only when their non-cell part hashes to fingerprint.version_fields_sha256.new, every listed field holds its new value, and with the old values put back they hash to fingerprint.version_fields_sha256.old (the frozen one); frozen_code reads code.cli new as old. freeze_check also requires the sandbox side (version fields) and the deployed cli to agree, and checks the hashes at base_tag (old) and tag (new) with git, where only files lists differ in nasbench/cli and nasbench/agents. Anything else is a different harness version.",
+   "decided_by": "the maintainers, 2026-11-17 (v1.1 = v1 + the two roster entries + the C-c fix; round-1 and round-2 batches pool in one report)",
+   "date": "2026-11-17",
+   "evidence": "notes/ctrlc_fix.md",
+   "base_tag": "bench-openai-v1",
+   "tag": "bench-openai-v1.1",
+   "files": [
+    "nasbench/cli/nas.py",
+    "nasbench/agents/adaptations.py"
+   ],
+   "fingerprint": {
+    "version_fields_sha256": {
+     "old": "3756e88f0c06ec74a92032dc47d9b48f688833d5f42815ca92a9624cafb318dc",
+     "new": "42d361e05d8966a03e382b1aeb5eecd66c9ca47e172f94ba424f9a7d85a9df48"
+    },
+    "agents_code_sha256": {
+     "old": "82f090eaebeb0c0489981f80f0db9d8281508df2a041b7bff42bc0000237a7b6",
+     "new": "45fb316e083e404ff538de5c658ade87110e666ed1cdac16b92fd9f99c7d1b1a"
+    },
+    "code.cli": {
+     "old": "ccc7d848973f1febff85c7109f7cc81b8a0e26cd2d6c4a5a9a6aee0eb070654a",
+     "new": "f0f84b2ab7799f1a71ec41fd01bc053a59da20f077add4cc3aa0b0039e76fe24"
+    }
+   },
+   "version_fields": {
+    "agents_code_sha256": {
+     "old": "82f090eaebeb0c0489981f80f0db9d8281508df2a041b7bff42bc0000237a7b6",
+     "new": "45fb316e083e404ff538de5c658ade87110e666ed1cdac16b92fd9f99c7d1b1a"
+    },
+    "harness.agent_facing_changes": {
+     "old": "af1235f176b3d517ccc647103d9bfab43bb141ceaed7d51e178010259137f5fe",
+     "new": "fd3796992041ce51ccab4e7016cfa14cdd8812f00378632ea4285800ed9f1941",
+     "added": [
+      "6c9de24406c0018be96570db9f681ce4d2092eff24bc241e76bc58199b62225f"
+     ]
+    },
+    "render.nas_cli_sha256": {
+     "old": "563a75c94c9558e957502927a60aafc1de790452044d5296b28195b4fcfc8935",
+     "new": "aa3a3ec0599aaa068d60a18199a449dd3da102aa1015ee15ddcb57750287e94d"
+    },
+    "render.build_context_sha256": {
+     "old": "cfba037b86a3e93a6e536e0847fdfb5e53bcec910b2fd659098592cd348a43d3",
+     "new": "23f9f9d605d433541891e9063ed93727efbba085f5eceacd04802d68f92753db"
+    }
+   }
+  }
+ }
+}

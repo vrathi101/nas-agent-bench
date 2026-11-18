@@ -1,0 +1,138 @@
+{
+ "format": "nas-bench.arch.v1",
+ "name": "width344_learned_all",
+ "d_model": 344,
+ "n_heads": 8,
+ "layers": [
+  {
+   "attn": "A0",
+   "ffn": "F0",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A1",
+   "ffn": "F1",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A2",
+   "ffn": "F2",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A3",
+   "ffn": "F3",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A4",
+   "ffn": "F4",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A5",
+   "ffn": "F5",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A6",
+   "ffn": "F6",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  },
+  {
+   "attn": "A7",
+   "ffn": "F7",
+   "attn_scale": {
+    "init": 1.0,
+    "learned": true
+   },
+   "ffn_scale": {
+    "init": 1.0,
+    "learned": true
+   }
+  }
+ ],
+ "ffns": {
+  "F0": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F1": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F2": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F3": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F4": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F5": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F6": {
+   "hidden": 1280,
+   "act": "gelu"
+  },
+  "F7": {
+   "hidden": 1280,
+   "act": "gelu"
+  }
+ }
+}

@@ -1,0 +1,3 @@
+each of your 20 scoring runs is paired with a baseline run on the same seed. Let d_s = held-out loss (yours, seed s) - held-out loss (baseline, seed s). Your final PASSES if mean(d) + 1.729 · sd(d) / sqrt(20) <= 0.010 nats, where sd is the sample standard deviation over the 20 seeds: the one-sided 95% upper confidence bound of the mean paired difference may be at most +0.01 nats. In plain words, roughly: your final's average held-out loss over 20 fresh trainings must not be more than 0.01 worse than the baseline's average on the same 20 seeds, with a 95% confidence margin.
+
+1.729 becomes 2.093 for two candidates and 2.294 for three (the one-sided (1 - 0.05/k) quantile with 19 degrees of freedom)

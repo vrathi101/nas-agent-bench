@@ -1,0 +1,8 @@
+
+# Exploratory Harbor agents (DESIGN D7), appended by scripts/render_task.py only for batches whose
+# cells use them, so the vendor-track image stays unchanged. Pinned; nothing installs at run time.
+RUN npm install -g --no-fund --no-audit \
+        opencode-ai@1.19.5 \
+        @earendil-works/pi-coding-agent@1.5.2 \
+    && npm cache clean --force \
+    && opencode --version && pi --version
